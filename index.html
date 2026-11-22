@@ -1,5 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1005">
 <title>CiNegative Room Database</title>
 <meta name="description" content="CiNegative Room Database: il diario dei film visti, con giudizi, simboli e recensioni. Creato da Ethan.">
 <meta property="og:title" content="CiNegative Room Database">
@@ -12,26 +13,26 @@
 /* Layout: registro di sala. Intestazione a insegna, righe come biglietti numerati,
    scheda del film in un pannello laterale (a tutto schermo sul telefono). */
 :root{
-  --bg:#eceef2; --surface:#ffffff; --surface-2:#f4f5f8; --ink:#151821; --ink-2:#4a5162; --ink-3:#768093;
-  --line:#d7dbe3; --accent:#9b1730; --accent-ink:#ffffff; --accent-soft:#f5e1e5; --bar:#5a6377; --track:#e3e6ec;
-  --focus:#2b59c3; --ok:#1f7a3a;
+  --bg:#dde0d7; --surface:#f5f4f1; --surface-2:#e8e9e2; --ink:#141a0d; --ink-2:#3a4332; --ink-3:#59635a;
+  --line:#c4c8bd; --accent:#782a24; --accent-ink:#ffffff; --accent-soft:#efdcdf; --bar:#476a32; --track:#d0d4c8;
+  --focus:#2e5420; --ok:#2e5420;
   --cat-migliori:#ffd932; --cat-preferiti:#feae00; --cat-vita:#f27200; --cat-osceni:#ff95ca;
   --on-chip:#121212;
   --f-display:"Big Shoulders Display","Arial Narrow","Roboto Condensed",Impact,sans-serif;
   --f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji";
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
   --f-emoji:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
-  --r:10px; --shadow:0 12px 40px rgba(20,24,33,.18);
+  --r:10px; --shadow:0 12px 40px rgba(13,16,5,.2);
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#0d0f14; --surface:#161922; --surface-2:#1c202a; --ink:#eceef3; --ink-2:#b2b8c6; --ink-3:#7f8899;
-  --line:#2a2f3b; --accent:#ff7088; --accent-ink:#1b0a0e; --accent-soft:#3a1720; --bar:#9aa3b6; --track:#252a35;
-  --focus:#8fb0ff; --ok:#5fd07c; --shadow:0 12px 40px rgba(0,0,0,.5); color-scheme:dark;
+  --bg:#0d1005; --surface:#151c0f; --surface-2:#1b2614; --ink:#e8e3e6; --ink-2:#b9bdb6; --ink-3:#8b958a;
+  --line:#2c3522; --accent:#deacc1; --accent-ink:#1b0a0e; --accent-soft:#2c1a1a; --bar:#5b8a41; --track:#2c3522;
+  --focus:#5b8a41; --ok:#5b8a41; --shadow:0 12px 40px rgba(0,0,0,.55); color-scheme:dark;
 }}
 :root[data-theme="dark"]{
-  --bg:#0d0f14; --surface:#161922; --surface-2:#1c202a; --ink:#eceef3; --ink-2:#b2b8c6; --ink-3:#7f8899;
-  --line:#2a2f3b; --accent:#ff7088; --accent-ink:#1b0a0e; --accent-soft:#3a1720; --bar:#9aa3b6; --track:#252a35;
-  --focus:#8fb0ff; --ok:#5fd07c; --shadow:0 12px 40px rgba(0,0,0,.5); color-scheme:dark;
+  --bg:#0d1005; --surface:#151c0f; --surface-2:#1b2614; --ink:#e8e3e6; --ink-2:#b9bdb6; --ink-3:#8b958a;
+  --line:#2c3522; --accent:#deacc1; --accent-ink:#1b0a0e; --accent-soft:#2c1a1a; --bar:#5b8a41; --track:#2c3522;
+  --focus:#5b8a41; --ok:#5b8a41; --shadow:0 12px 40px rgba(0,0,0,.55); color-scheme:dark;
 }
 *{box-sizing:border-box}
 html,body{background:var(--bg)}
@@ -48,6 +49,7 @@ button{cursor:pointer}
 
 /* Intestazione */
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+header.top::after{content:"";display:block;height:4px;background:linear-gradient(90deg,#0d1005 0 14%,#2e5420 14% 30%,#5b8a41 30% 46%,#989b98 46% 60%,#cac0c8 60% 72%,#937769 72% 82%,#deacc1 82% 91%,#782a24 91% 100%)}
 .top .wrap{display:flex;align-items:center;gap:16px;padding-block:10px;flex-wrap:wrap}
 .brand{display:flex;flex-direction:column;line-height:1;min-width:0}
 .brand h1{margin:0;font-family:var(--f-display);font-weight:800;font-size:30px;letter-spacing:.02em}

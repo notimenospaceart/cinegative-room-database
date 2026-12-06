@@ -619,8 +619,7 @@ function render(){
   document.querySelectorAll('nav.tabs a').forEach(a => { if (a.dataset.v === UI.view) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   const main = $('#main');
   const n = live().length;
-  const nVis = n + live().reduce((s, e) => s + e.visioni.length, 0);
-  $('#sub').textContent = S.gotData ? `creato da Ethan · ${nVis.toLocaleString('it-IT')} visioni` : 'creato da Ethan';
+  $('#sub').textContent = S.gotData ? `creato da Ethan · ${n.toLocaleString('it-IT')} visioni` : 'creato da Ethan';
   if (UI.view === 'diario' && n && document.activeElement && document.activeElement.id === 'q') { renderList(); return; }
   if (S.noDb) { main.innerHTML = stateHTML('Diario non raggiungibile', 'Il diario si apre dentro Claude, con il tuo account. Da qui il salvataggio non è disponibile.'); return; }
   if (S.error && !S.gotData) { main.innerHTML = stateHTML('Diario non raggiungibile', 'Il collegamento con l’archivio si è interrotto. Ricarica la pagina tra poco.'); return; }
@@ -918,7 +917,7 @@ function statsHTML(){
   const gMax = 5;
   return `
   <div class="summary">
-    <div class="tile"><div class="v">${(N + all.reduce((s, e) => s + e.visioni.length, 0)).toLocaleString('it-IT')}</div><div class="l">visioni nel diario</div></div>
+    <div class="tile"><div class="v">${N.toLocaleString('it-IT')}</div><div class="l">visioni nel diario</div></div>
     <div class="tile"><div class="v">${film.toLocaleString('it-IT')}</div><div class="l">film · ${(N - film).toLocaleString('it-IT')} serie</div></div>
     <div class="tile"><div class="v">${cap}</div><div class="l">capolavori 🟩</div></div>
     <div class="tile"><div class="v">${riv}</div><div class="l">rivisti e rivalutati</div></div>

@@ -948,11 +948,13 @@ function scheduleRender(){ if (rq) return; rq = requestAnimationFrame(() => { rq
 function routeFromHash(){ const h = location.hash.replace('#', ''); const [v, ...rest] = h.split('/');
   if (v === 'film') { UI.pendingFilm = decodeURIComponent(rest[0] || ''); if (!views.includes(UI.view)) UI.view = 'diario'; return; }
   UI.pendingFilm = null; UI.view = views.includes(v) ? v : 'diario'; const l = UI.view === 'liste' && rest.length ? decodeURIComponent(rest.join('/')) : null; if (l !== UI.lista) { UI.lsf = 'tutti'; UI.lss = 'lista'; } UI.lista = l; }
-window.addEventListener('hashchange', () => { routeFromHash(); render(); if (!UI.open) window.scrollTo(0, 0); });
+window.addEventListener('hashchange', () => { if (location.pathname !== APP && location.pathname !== APP + 'index.html') setURL(APP + location.hash); routeFromHash(); render(); if (!UI.open) window.scrollTo(0, 0); });
 const TITOLO0 = document.title;
-const filmURL = id => location.origin + location.pathname + '#film/' + encodeURIComponent(id);
-const baseURL = () => UI.view === 'diario' ? location.pathname + location.search : '#' + UI.view + (UI.view === 'liste' && UI.lista ? '/' + encodeURIComponent(UI.lista) : '');
-function setURL(u){ try { history.replaceState(history.state, '', u); } catch (e) {} }
+const APP = location.pathname.replace(/[^/]*$/, '');                     // cartella del sito
+const filmPath = id => APP + 'film/' + encodeURIComponent(id) + '.html';  // pagina di anteprima del film
+const filmURL = id => new URL(filmPath(id), location.href).href;
+const baseURL = () => APP + (UI.view === 'diario' ? '' : '#' + UI.view + (UI.view === 'liste' && UI.lista ? '/' + encodeURIComponent(UI.lista) : ''));
+function setURL(u){ try { history.replaceState(history.state, '', u); return true; } catch (e) { return false; } }
 
 /* ---------- render principale ---------- */
 function render(){
@@ -1132,8 +1134,8 @@ function rowHTML(e){
 }
 
 /* ---------- Scheda film ---------- */
-function openDetail(id){ UI.open = id; refreshDetail(true); if (location.hash !== '#film/' + id) setURL('#film/' + encodeURIComponent(id)); const e = S.entries.get(id); if (e) document.title = e.titolo + ' · ' + TITOLO0; }
-function closeOverlay(){ UI.open = null; $('#overlay').innerHTML = ''; document.body.style.overflow = ''; if (location.hash.indexOf('#film/') === 0) setURL(baseURL()); document.title = TITOLO0; }
+function openDetail(id){ UI.open = id; refreshDetail(true); if (location.pathname !== filmPath(id) && !setURL(filmPath(id))) setURL('#film/' + encodeURIComponent(id)); const e = S.entries.get(id); if (e) document.title = e.titolo + ' · ' + TITOLO0; }
+function closeOverlay(){ UI.open = null; $('#overlay').innerHTML = ''; document.body.style.overflow = ''; if (location.pathname !== APP || location.hash.indexOf('#film/') === 0) setURL(baseURL()); document.title = TITOLO0; }
 function refreshDetail(first){
   const e = S.entries.get(UI.open);
   const ov = $('#overlay');

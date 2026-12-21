@@ -96,7 +96,7 @@ main{padding-block:20px 110px}
 .h-side-l .ic{width:13px;height:13px}
 .h-op{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
 .h-op-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
-.h-op h3{margin:0;font:600 10.5px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.h-op h3{margin:0;font:700 11px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
 .h-op-h .mono{font-size:10.5px;color:var(--ink-3);text-transform:uppercase}
 .h-op p{margin:0;font-size:13.5px;line-height:1.55;color:var(--ink-2);white-space:pre-wrap;overflow-wrap:anywhere}
 .h-car-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;min-height:26px}
@@ -490,6 +490,25 @@ footer.site a{color:inherit}
 @media (max-width:1140px) and (min-width:1101px){.brand h1{font-size:27px}}
 @media (max-width:1040px) and (min-width:921px){nav.tabs a{padding:0 7px}.brand h1{font-size:21px}.brand .logo{width:30px;height:30px}}
 @media (max-width:800px) and (min-width:761px){nav.tabs a{padding:0 3px}.brand h1{font-size:16px}.brand .logo{width:26px;height:26px}}
+/* Barattolo di vernice e pittura sotto il sito */
+main#main,footer.site{position:relative;z-index:1}
+#pittura{position:absolute;left:0;top:0;z-index:0;pointer-events:none;overflow:hidden}
+#getto{position:absolute;left:0;top:0;z-index:24;pointer-events:none;overflow:visible}
+#barattolo{position:absolute;left:0;top:0;z-index:25;pointer-events:none;opacity:0;will-change:transform,opacity}
+#barattolo img{display:block;width:100%;height:100%;filter:drop-shadow(0 5px 8px rgba(0,0,0,.25))}
+/* Glitch del titolo */
+@keyframes cnr-glitch{
+  0%,7%,100%{transform:none;text-shadow:none}
+  1%{transform:translateX(-2px) skewX(-8deg);text-shadow:2px 0 rgba(1,233,255,.9),-2px 0 rgba(226,36,94,.8)}
+  2%{transform:translateX(2px);text-shadow:-3px 0 rgba(1,233,255,.9),3px 0 rgba(226,36,94,.8)}
+  3%{transform:translate(-1px,1px) skewX(6deg);text-shadow:1px 0 rgba(1,233,255,.9),-1px 0 rgba(226,36,94,.8)}
+  4%{transform:translateX(1px);text-shadow:-2px 0 rgba(1,233,255,.7),2px 0 rgba(226,36,94,.6)}
+  5%{transform:none;text-shadow:none}
+  5.8%{transform:translateX(-2px);text-shadow:2px 0 rgba(1,233,255,.8),-2px 0 rgba(226,36,94,.7)}
+  6.4%{transform:none;text-shadow:none}
+}
+.brand h1{animation:cnr-glitch 8s steps(1,end) 3.6s infinite;transform-origin:left center}
+@media (prefers-reduced-motion: reduce){.brand h1{animation:none}}
 [hidden]{display:none!important}
 </style>
 
@@ -1560,5 +1579,114 @@ function toast(msg, err){
 }
 
 boot();
+})();
+</script>
+<script>
+/* ---------- Barattolo di vernice: all'apertura rovescia la pittura sotto il sito ---------- */
+(function(){
+  const SRC = 'barattolo.webp', AR = 321 / 340;                      // larghezza / altezza dell'immagine
+  const BL = 23 / 321, BR = 264 / 321, BB = 330 / 340, BH = 326 / 340; // corpo del barattolo, senza manico
+  const PAINT = '#01e9ff', LUCE = '#9ff7ff', TILT = 80, NS = 'http://www.w3.org/2000/svg';
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const can = document.createElement('div'); can.id = 'barattolo'; can.setAttribute('aria-hidden', 'true');
+  const img = new Image(); img.src = SRC; img.alt = ''; img.decoding = 'async'; can.appendChild(img);
+  const over = document.createElementNS(NS, 'svg'); over.id = 'getto'; over.setAttribute('aria-hidden', 'true');
+  const under = document.createElementNS(NS, 'svg'); under.id = 'pittura'; under.setAttribute('aria-hidden', 'true');
+  document.body.append(under, can, over);
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const out = t => 1 - Math.pow(1 - t, 3);
+  const seg = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+  const seed = s => () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
+  let G = null, start = 0, raf = 0, finito = false;
+
+  function geom(){
+    const sy = window.scrollY, vw = document.documentElement.clientWidth;
+    const hd = document.querySelector('header.top').getBoundingClientRect();
+    const br = document.querySelector('.brand h1').getBoundingClientRect();
+    const nv = document.querySelector('nav.tabs').getBoundingClientRect();
+    const mn = document.querySelector('#main'), mr = mn.getBoundingClientRect(), cs = getComputedStyle(mn);
+    const hB = hd.bottom + sy, top = mr.top + sy + (parseFloat(cs.paddingTop) || 0);
+    const inL = mr.left + (parseFloat(cs.paddingLeft) || 0), inR = mr.right - (parseFloat(cs.paddingRight) || 0);
+    const lipY = Math.min(top - 3, hB + (top - hB) * .6), cos = Math.cos(TILT * Math.PI / 180), sin = Math.sin(TILT * Math.PI / 180);
+    const gap = nv.left - br.right, stacked = nv.top >= br.bottom - 2;
+    let H = Math.min(106, (gap - 36) / AR), dir = 1, fisso = true;
+    if (stacked || H < 64) { H = 62; dir = -1; fisso = false; }                 // poco spazio: anima e poi sparisce
+    const W = H * AR, Hb = BH * H, pivotY = lipY + Hb * cos, y = pivotY - BB * H;
+    const x = fisso ? br.right + (gap - W) / 2 : vw - W - 10;
+    const pivotX = x + (dir > 0 ? BR : BL) * W, lipX = pivotX + dir * Hb * sin;
+    const g = {vw, hB, top, inL, inR, H, W, x, y, dir, fisso, pivotX, pivotY, lipX, lipY, land:lipX + dir * 5};
+    // colate: nei margini scendono libere, sotto il riquadro iniziale riaffiorano nello spazio sotto di esso
+    const r = seed(Math.round(vw) * 7 + 13), dr = [];
+    for (const [a, b] of [[0, inL], [inR, vw]]) {
+      const w = b - a; if (w < 12) continue;
+      const n = Math.max(1, Math.min(5, Math.round(w / 70))), wm = Math.min(12, w * .42);
+      for (let i = 0; i < n; i++) dr.push({x:a + w * (i + .3 + r() * .4) / n, w:Math.max(3, wm * (.45 + r() * .55)), len:60 + r() * 260, dentro:false});
+    }
+    const hero = document.querySelector('.hero');
+    if (hero) {
+      const hb = hero.getBoundingClientRect().bottom + sy, n = Math.max(2, Math.round((inR - inL) / 170));
+      for (let i = 0; i < n; i++) dr.push({x:inL + 24 + (inR - inL - 48) * (i + .2 + r() * .6) / n, w:5 + r() * 5, len:hb - (hB + 8) + 6 + r() * 9, dentro:true});
+    }
+    for (const d of dr) d.t0 = Math.abs(d.x - g.land) / Math.max(g.land, vw - g.land);
+    g.dr = dr; g.y0 = hB + 8; g.h = Math.max(...dr.map(d => g.y0 + d.len + d.w * 2 + 8), top + 40);
+    return g;
+  }
+  function build(){
+    G = geom();
+    can.style.width = G.W + 'px'; can.style.height = G.H + 'px'; can.style.left = G.x + 'px'; can.style.top = G.y + 'px';
+    can.style.transformOrigin = `${(G.dir > 0 ? BR : BL) * 100}% ${BB * 100}%`;
+    const r = seed(Math.round(G.vw) + 3), pts = [], sp = G.top - G.hB;
+    for (let x = G.vw + 30; x > -60; x -= 30 + r() * 26) pts.push([x, G.hB + sp * .35 + Math.pow(r(), .8) * (sp * .65 + 1)]);
+    let onda = `M-20 ${G.hB - 3} H${G.vw + 40} L${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; onda += ` Q${x0} ${y0} ${(x0 + x1) / 2} ${(y0 + y1) / 2}`; }
+    onda += ` L-20 ${pts[pts.length - 1][1]}`;
+    under.setAttribute('width', G.vw); under.setAttribute('height', G.h); under.style.height = G.h + 'px';
+    under.innerHTML = `<defs><clipPath id="pt-clip"><rect id="pt-r" x="${G.land}" y="0" width="0" height="${G.h}"/></clipPath></defs>
+      <g clip-path="url(#pt-clip)" fill="${PAINT}"><path d="${onda}Z"/>
+      ${G.dr.map((d, i) => `<g class="${d.dentro ? 'pt-in' : ''}"><rect id="pt-d${i}" x="${d.x - d.w / 2}" y="${G.y0}" width="${d.w}" height="0" rx="${d.w / 2}"/><circle id="pt-c${i}" cx="${d.x}" cy="${G.y0}" r="0"/></g>`).join('')}</g>
+      <path d="M0 ${G.hB + 2} H${G.vw}" stroke="${LUCE}" stroke-width="2" opacity=".55" clip-path="url(#pt-clip)"/>`;
+    over.setAttribute('width', G.vw); over.setAttribute('height', G.top + 30); over.style.height = (G.top + 30) + 'px';
+    over.innerHTML = `<path id="gt-p" fill="${PAINT}" d=""/><ellipse id="gt-e" fill="${PAINT}" cx="${G.land}" cy="${G.top}" rx="0" ry="0"/>`;
+    mostraDentro();
+  }
+  function mostraDentro(){ const vis = !!document.querySelector('.hero'); under.querySelectorAll('.pt-in').forEach(g => g.style.display = vis ? '' : 'none'); }
+  function draw(t){
+    const g = G, k = g.H / 106;
+    // barattolo: compare, si ribalta, versa, torna dritto (sul telefono poi sparisce)
+    const a = TILT * (ease(seg(t, 350, 1050)) - ease(seg(t, 2500, 3200)));
+    const op = seg(t, 0, 300) * (g.fisso ? 1 : 1 - seg(t, 3250, 3700));
+    can.style.opacity = op;
+    can.style.transform = `translateY(${(1 - out(seg(t, 0, 350))) * -14}px) rotate(${g.dir * a}deg)`;
+    // getto dal bordo del barattolo fino all'inizio del sito
+    const f = Math.min(seg(t, 900, 1100), 1 - seg(t, 2300, 2650)), th = 10 * k * f;
+    const P = document.getElementById('gt-p'), E = document.getElementById('gt-e');
+    if (f > 0) {
+      const x0 = g.lipX, y0 = g.lipY, x1 = g.land, y1 = g.top + 2;
+      P.setAttribute('d', `M${x0 - th / 2} ${y0} C${x0 - th / 2 + g.dir * 3} ${(y0 + y1) / 2} ${x1 - th * .8} ${y1 - 4} ${x1 - th} ${y1} L${x1 + th} ${y1} C${x1 + th * .8} ${y1 - 4} ${x0 + th / 2 + g.dir * 3} ${(y0 + y1) / 2} ${x0 + th / 2} ${y0} Z`);
+      E.setAttribute('rx', 16 * k * f); E.setAttribute('ry', 4 * k * f);
+    } else { P.setAttribute('d', ''); E.setAttribute('rx', 0); E.setAttribute('ry', 0); }
+    // la pittura corre sotto il sito, a destra e a sinistra, poi cola
+    const s = out(seg(t, 1000, 2600)), L = g.land - g.land * s, R = g.land + (g.vw - g.land) * s;
+    const rc = document.getElementById('pt-r'); rc.setAttribute('x', L); rc.setAttribute('width', Math.max(0, R - L));
+    g.dr.forEach((d, i) => {
+      const b = 1000 + d.t0 * 1600 + 120, q = out(seg(t, b, b + 700 + d.len * 1.6)), len = d.len * q;
+      document.getElementById('pt-d' + i).setAttribute('height', len);
+      const c = document.getElementById('pt-c' + i); c.setAttribute('cy', g.y0 + len); c.setAttribute('r', q > 0 ? d.w * .72 : 0);
+    });
+  }
+  function loop(now){
+    const t = now - start; draw(t);
+    if (t < 6500) raf = requestAnimationFrame(loop); else { finito = true; draw(1e9); }
+  }
+  function ridisegna(){ cancelAnimationFrame(raf); finito = true; build(); draw(1e9); }
+  let rt = 0;
+  window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(ridisegna, 150); });
+  window.addEventListener('hashchange', () => setTimeout(() => { if (finito) ridisegna(); else mostraDentro(); }, 0));
+  const pronto = () => new Promise(res => { const t0 = Date.now(); (function w(){ if (document.querySelector('.hero') || Date.now() - t0 > 2500) res(); else setTimeout(w, 60); })(); });
+  Promise.all([pronto(), document.fonts ? document.fonts.ready : 0, img.decode ? img.decode().catch(() => {}) : 0]).then(() => {
+    build();
+    if (RM) { finito = true; draw(1e9); return; }
+    setTimeout(() => { start = performance.now(); raf = requestAnimationFrame(loop); }, 250);
+  });
 })();
 </script>

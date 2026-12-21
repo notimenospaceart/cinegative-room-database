@@ -585,7 +585,7 @@ img.ic-can{display:inline-block;width:auto;height:18px;flex:none;vertical-align:
 <symbol id="i-precisione" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/></symbol>
 <symbol id="i-videoarte" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.6" rx="1.4"/><circle cx="12" cy="10.3" r="3.4"/><path d="M8.5 20.5h7M12 16.6v3.9"/></symbol>
 <symbol id="i-innovativo" viewBox="0 0 24 24"><path d="M12 12a1 1 0 0 1 1 1 2 2 0 0 1-2 2 3 3 0 0 1-3-3 4 4 0 0 1 4-4 5 5 0 0 1 5 5 6 6 0 0 1-6 6 7 7 0 0 1-7-7 8 8 0 0 1 8-8"/></symbol>
-<!-- Cosa ti fa -->
+<!-- Cosa fa -->
 <symbol id="i-paura" viewBox="0 0 24 24"><path d="M6 21V10a6 6 0 0 1 12 0v11l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5z"/><circle cx="9.8" cy="10.3" r="1.05" fill="currentColor" stroke="none"/><circle cx="14.2" cy="10.3" r="1.05" fill="currentColor" stroke="none"/></symbol>
 <symbol id="i-lacrime" viewBox="0 0 24 24"><path d="M12 3c3.6 4.4 6 7.6 6 10.6a6 6 0 0 1-12 0C6 10.6 8.4 7.4 12 3z"/><path d="M9.2 14.2a2.9 2.9 0 0 0 2.4 2.6" opacity=".6"/></symbol>
 <symbol id="i-ridere" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.6 13.2h8.8a4.4 4.4 0 0 1-8.8 0z"/><path d="M7.8 9.6 9.4 8.4 11 9.6M13 9.6l1.6-1.2 1.6 1.2"/></symbol>
@@ -593,7 +593,7 @@ img.ic-can{display:inline-block;width:auto;height:18px;flex:none;vertical-align:
 <symbol id="i-aura" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="6.4" stroke-dasharray="1.6 2.4"/><circle cx="12" cy="12" r="9.6" opacity=".45"/></symbol>
 <symbol id="i-grottesco" viewBox="0 0 24 24"><path d="M4 3.8h16v7.4a8 8 0 0 1-16 0z"/><path d="M7.6 9.2h2.8M13.6 9.2h2.8"/><path d="M7.8 15.4c1.4-1.3 2.8 1.3 4.2 0s2.8 1.3 4.2 0"/></symbol>
 <symbol id="i-meta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><rect x="7" y="7" width="10" height="10" rx=".8"/><rect x="10.4" y="10.4" width="3.2" height="3.2" fill="currentColor" stroke="none"/></symbol>
-<!-- Il tuo rapporto col film -->
+<!-- Il rapporto con il film -->
 <symbol id="i-cult" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12"/><path d="M7.6 3c0 4.6 4.4 6 4.4 9s-4.4 4.4-4.4 9M16.4 3c0 4.6-4.4 6-4.4 9s4.4 4.4 4.4 9"/><path d="M9.4 19.4h5.2" opacity=".6"/></symbol>
 <symbol id="i-rivedere" viewBox="0 0 24 24"><path d="M17 2.5 20 5.5 17 8.5"/><path d="M4 11.5v-2a4 4 0 0 1 4-4h12"/><path d="M7 21.5 4 18.5 7 15.5"/><path d="M20 12.5v2a4 4 0 0 1-4 4H4"/></symbol>
 <symbol id="i-blockbuster" viewBox="0 0 24 24"><path d="M5 9.4h14l-1.8 11.6H6.8z"/><path d="M9.5 9.4 10 21M14.5 9.4 14 21"/><path d="M5.6 9.4a2.5 2.5 0 0 1 2.1-4A3 3 0 0 1 12 4.2a3 3 0 0 1 4.3 1.2 2.5 2.5 0 0 1 2.1 4"/></symbol>
@@ -633,7 +633,7 @@ img.ic-can{display:inline-block;width:auto;height:18px;flex:none;vertical-align:
 </header>
 
 <main class="wrap" id="main">
-  <div class="state"><div class="reel" aria-hidden="true"></div><h2>Apro il diario</h2><p>Qui compaiono i film visti, con giudizio, simboli e appunti. Ci vuole un attimo.</p></div>
+  <div class="state"><div class="reel" aria-hidden="true"></div><h2>Apertura del diario</h2><p>Qui compaiono i film visti, con giudizio, simboli e appunti. Ci vuole un attimo.</p></div>
 </main>
 
 <footer class="wrap site">
@@ -719,7 +719,7 @@ if(on&&window.cnrAuthor.dirty()){var r=document.createElement('a');r.href='#';r.
     on: canEdit,
     toggle: function(){
       if (canEdit) { store.del(AK); location.reload(); return; }
-      if (confirm('Modalità autore: puoi aggiungere e modificare film, ma le modifiche restano solo su questo browser (non cambiano il sito pubblico). Attivarla?')) { store.set(AK, '1'); location.reload(); }
+      if (confirm('Modalità autore: permette di aggiungere e modificare film, ma le modifiche restano solo su questo browser (non cambiano il sito pubblico). Attivarla?')) { store.set(AK, '1'); location.reload(); }
     },
     reset: function(){ if (confirm('Cancellare le modifiche fatte su questo browser e tornare ai dati pubblicati?')) { store.del(KEY); location.reload(); } },
     dirty: function(){ return Object.keys(overlay.voci).length + Object.keys(overlay.docs).length; }
@@ -759,14 +759,14 @@ const SIMBOLI = [
   {k:'⏳',i:'cult',d:'⏳',n:'Cult',f:'rapporto'},
   {k:'🟫',i:'rivedere',d:'🟫',n:'Da rivedere più e più volte',f:'rapporto'},
   {k:'🍿',i:'blockbuster',d:'🍿',n:'Blockbusterone, per fare i biziordi',f:'rapporto'},
-  {k:'🔷',i:'piace',d:'🔷',n:'A me piace lo stesso',f:'rapporto'},
+  {k:'🔷',i:'piace',d:'🔷',n:'Piace lo stesso',f:'rapporto'},
   {k:'🫟',i:'barattolo',d:'🫟',n:'Premio barattolo',ds:'Tanto complesso e stratificato da divertirsi oltre il film',f:'premio'},
 ];
 const PREMIO = '🫟';
 const CAN_SRC = new URL('barattolo.webp', location.href).href;            // lo stesso barattolo dell'animazione
 const canImg = (cls, t) => `<img class="${cls || 'ic ic-can'}" src="${CAN_SRC}" alt="${t ? esc(t) : ''}"${t ? ` title="${esc(t)}"` : ''} decoding="async">`;
 const cansHTML = (n, max) => `<span class="cans" role="img" aria-label="${n} ${n === 1 ? 'barattolo' : 'barattoli'}">${canImg().repeat(Math.min(n, max))}${n > max ? `<span class="n">×${n}</span>` : ''}</span>`;
-const FAM = {premio:'Premio barattolo',difetti:'Difetti',mestiere:'Mestiere',effetto:'Cosa ti fa',rapporto:'Il tuo rapporto col film'};
+const FAM = {premio:'Premio barattolo',difetti:'Difetti',mestiere:'Mestiere',effetto:'Cosa fa',rapporto:'Il rapporto con il film'};
 const FAMORD = ['premio','mestiere','effetto','rapporto','difetti'];
 const SYM = Object.fromEntries(SIMBOLI.map(s => [s.k, s]));
 const ALIAS = {'✒':'🖋','🖊':'🖋','🔹':'🔷','⌛':'⏳','🎵':'🎶','🤣':'😂','😃':'😂','◾':'▪','🔠':'🔡','📸':'📷'};
@@ -942,9 +942,9 @@ async function saveClassifiche(liste){
 }
 function writeErr(err){
   const c = err && err.code;
-  if (c === 'quota_exceeded') toast('Spazio del diario esaurito: elimina qualche voce e riprova.', true);
-  else if (c === 'invalid_argument') toast('Non hai il permesso di modificare questo diario.', true);
-  else toast('Salvataggio non riuscito. Controlla la connessione e riprova.', true);
+  if (c === 'quota_exceeded') toast('Spazio del diario esaurito: eliminare qualche voce e riprovare.', true);
+  else if (c === 'invalid_argument') toast('Manca il permesso per modificare questo diario.', true);
+  else toast('Salvataggio non riuscito. Verificare la connessione e riprovare.', true);
 }
 
 /* ---------- avvio ---------- */
@@ -999,17 +999,17 @@ function render(){
   const n = live().length;
   $('#sub').textContent = S.gotData ? `creato da Ethan · ${n.toLocaleString('it-IT')} visioni` : 'creato da Ethan';
   if (UI.view === 'diario' && n && document.activeElement && document.activeElement.id === 'q') { renderList(); return; }
-  if (S.noDb) { main.innerHTML = stateHTML('Diario non raggiungibile', 'Il diario si apre dentro Claude, con il tuo account. Da qui il salvataggio non è disponibile.'); return; }
-  if (S.error && !S.gotData) { main.innerHTML = stateHTML('Diario non raggiungibile', 'Il collegamento con l’archivio si è interrotto. Ricarica la pagina tra poco.'); return; }
+  if (S.noDb) { main.innerHTML = stateHTML('Diario non raggiungibile', 'Il diario si apre dentro Claude, con l’account dell’autore. Da qui il salvataggio non è disponibile.'); return; }
+  if (S.error && !S.gotData) { main.innerHTML = stateHTML('Diario non raggiungibile', 'Il collegamento con l’archivio si è interrotto. Ricaricare la pagina tra poco.'); return; }
   if (!S.gotData) {
-    main.innerHTML = `<div class="state"><div class="reel" aria-hidden="true"></div><h2>Apro il diario</h2><p>${S.slow ? 'L’archivio non risponde ancora. Controlla la connessione: appena risponde i film compaiono qui.' : 'Qui compaiono i film visti, con giudizio, simboli e appunti. Ci vuole un attimo.'}</p></div>`;
+    main.innerHTML = `<div class="state"><div class="reel" aria-hidden="true"></div><h2>Apertura del diario</h2><p>${S.slow ? 'L’archivio non risponde ancora. Appena risponde, i film compaiono qui.' : 'Qui compaiono i film visti, con giudizio, simboli e appunti. Ci vuole un attimo.'}</p></div>`;
     return;
   }
   if (!n && UI.view !== 'legenda') {
-    main.innerHTML = stateHTML('Il diario è vuoto', CAN_EDIT ? 'Aggiungi il primo film con il pulsante in basso a destra.' : 'Non ci sono ancora film in questo diario.');
+    main.innerHTML = stateHTML('Il diario è vuoto', CAN_EDIT ? 'Il primo film si aggiunge con il pulsante in basso a destra.' : 'Non ci sono ancora film in questo diario.');
     return;
   }
-  const banner = S.slow ? '<div class="banner">L’archivio non risponde: quello che vedi potrebbe non essere aggiornato.</div>' : '';
+  const banner = S.slow ? '<div class="banner">L’archivio non risponde: i dati mostrati potrebbero non essere aggiornati.</div>' : '';
   if (UI.view === 'diario') renderDiario(main, banner);
   else if (UI.view === 'statistiche') main.innerHTML = banner + statsHTML();
   else if (UI.view === 'classifiche') main.innerHTML = banner + classificheHTML();
@@ -1071,7 +1071,7 @@ function premioHTML(){
   const cards = v.map(([e, n]) => `<button class="prc" data-id="${e.id}" title="${esc(e.titolo)}: ${n} ${n === 1 ? 'barattolo' : 'barattoli'}">${posterHTML(e, 120, 'vp')}<span class="prt">${esc(e.titolo)}</span><span class="prm"><span class="mono">${e.anno || ''}</span>${cansHTML(n, 3)}</span></button>`).join('');
   return `<section class="premio" aria-label="Premio barattolo"><div class="pr-head">${canImg('pr-big')}
     <div class="pr-tx"><h3>Premio barattolo</h3><p>${esc(SYM[PREMIO].ds)}. Più barattoli, più premio.</p></div>
-    <div class="pr-side"><span class="pr-n"><b>${v.length}</b> film premiati · <b>${tot}</b> barattoli</span><button class="btn small" data-premio-db>Vedi nel database</button>
+    <div class="pr-side"><span class="pr-n"><b>${v.length}</b> film premiati · <b>${tot}</b> barattoli</span><button class="btn small" data-premio-db>Tutti nel database</button>
     <span class="h-nav"><button class="x" data-prc="-1" aria-label="Scorri indietro">${svgI('i-sx')}</button><button class="x" data-prc="1" aria-label="Scorri avanti">${svgI('i-dx')}</button></span></div></div>
     <div class="pr-strip" id="pr-strip">${cards}</div></section>`;
 }
@@ -1213,8 +1213,8 @@ function refreshDetail(first){
         <div class="ladder" aria-hidden="true">${SCALA.map((s, i) => `<i class="${i === e._gradino ? 'me' : i < e._gradino ? 'on' : ''}" title="${esc(s.t)}"></i>`).join('')}</div>
         <div class="ladder-l"><span>pellicola sprecata</span><span>capolavoro da studiare</span></div>
       </section>
-      ${e.recensioni.length ? `<section class="sec"><h3>${e.recensioni.length > 1 ? 'Le tue recensioni' : 'La tua recensione'}</h3><div class="revs">${[...e.recensioni].sort((a, b) => (b.data || '').localeCompare(a.data || '')).map(revHTML).join('')}</div></section>` : ''}
-      ${(e.cat || e.pref || inRank) ? `<section class="sec"><h3>Posto nel tuo cuore</h3><div class="kv">${catPill(e.cat)}${e.pref ? `<span class="tag" style="color:#b38600">${svgI('i-pref').repeat(Math.min(e.pref, 7))}</span><span class="tag">potrebbe entrare tra i preferiti</span>` : ''}${inRank}</div></section>` : ''}
+      ${e.recensioni.length ? `<section class="sec"><h3>${e.recensioni.length > 1 ? 'Le recensioni' : 'La recensione'}</h3><div class="revs">${[...e.recensioni].sort((a, b) => (b.data || '').localeCompare(a.data || '')).map(revHTML).join('')}</div></section>` : ''}
+      ${(e.cat || e.pref || inRank) ? `<section class="sec"><h3>Posto nel cuore</h3><div class="kv">${catPill(e.cat)}${e.pref ? `<span class="tag" style="color:#b38600">${svgI('i-pref').repeat(Math.min(e.pref, 7))}</span><span class="tag">potrebbe entrare tra i preferiti</span>` : ''}${inRank}</div></section>` : ''}
       ${(S.listeDi && S.listeDi.get(e.id)) ? `<section class="sec"><h3>Film accomunati da…</h3><div class="lsl">${S.listeDi.get(e.id).map(x => `<button class="tag lk" data-golista="${esc(x.slug)}">${svgI('i-liste')} ${esc(x.nome)}</button>`).join('')}</div></section>` : ''}
       <section class="sec"><h3>Opinioni</h3>${famHTML || '<p class="muted" style="margin:0">Nessun simbolo.</p>'}${e.op_testo ? `<p style="margin:8px 0 0">Scritto: “${esc(e.op_testo)}”</p>` : ''}</section>
       ${e.appunti ? `<section class="sec"><h3>Appunti</h3><div class="note">${esc(e.appunti)}</div></section>` : ''}
@@ -1225,7 +1225,7 @@ function refreshDetail(first){
     ${CAN_EDIT ? `<div class="sh-foot" id="dfoot">
       <button class="btn danger small" data-act="del">Elimina</button>
       <span style="flex:1"></span>
-      <button class="btn" data-act="rewatch">${svgI('i-rivisto')} L’ho rivisto</button>
+      <button class="btn" data-act="rewatch">${svgI('i-rivisto')} Nuova visione</button>
       <button class="btn primary" data-act="edit">Modifica</button></div>` : ''}
   </aside>`;
   document.body.style.overflow = 'hidden';
@@ -1250,7 +1250,7 @@ function openEditor(mode, e, pre){
     <div class="sh-head"><div class="ttl"><div class="kick"><span>${title}</span>${e ? `<span>N° ${pad(e.seq)}</span>` : ''}</div><h2 id="et">${e ? esc(e.titolo) : 'Aggiungi al diario'}</h2></div>
       <button class="x" data-close-ed aria-label="Chiudi senza salvare">${svgI('i-chiudi')}</button></div>
     <form class="sh-body form" id="ef" novalidate>
-      ${mode === 'rewatch' ? `<p class="hint" style="margin:0">Cambia giudizio e simboli come li senti adesso. Il giudizio di prima resta nello storico.</p>` : ''}
+      ${mode === 'rewatch' ? `<p class="hint" style="margin:0">Giudizio e simboli aggiornati alla nuova visione. Il giudizio di prima resta nello storico.</p>` : ''}
       <div class="fld"><label for="f-tit">Titolo</label><input id="f-tit" type="text" value="${esc(F.v.titolo)}" required autocomplete="off"></div>
       <div class="three">
         <div class="fld"><label for="f-anno">Anno di uscita</label><input id="f-anno" type="number" inputmode="numeric" min="1880" max="2100" value="${F.v.anno ?? ''}"></div>
@@ -1267,7 +1267,7 @@ function openEditor(mode, e, pre){
         </div>
         <div class="preview" id="pv" aria-live="polite"></div>
       </div>
-      <div class="fld"><span class="lb">Opinioni · tocca un simbolo per aggiungerlo, toccalo ancora per intensificare</span>
+      <div class="fld"><span class="lb">Opinioni · un tocco aggiunge il simbolo, ogni tocco in più lo intensifica</span>
         <div class="picked" id="picked"></div>
         <div class="palette" id="pal">${FAMORD.map(f => `<div class="palf">${FAM[f]}</div>` + SIMBOLI.filter(s => s.f === f).map(s => `<button type="button" class="pal" data-add="${esc(s.k)}">${ico(s.k)}<span class="pn">${esc(s.n)}</span><span class="pc"></span></button>`).join('')).join('')}</div>
         <div class="fld" style="margin-top:6px"><label for="f-optxt">Altro scritto nelle opinioni (facoltativo)</label><input id="f-optxt" type="text" value="${esc(F.v.op_testo)}" placeholder="es. Il niente"></div>
@@ -1310,7 +1310,7 @@ async function submitEditor(){
   v.op_testo = $('#f-optxt').value.trim();
   v.appunti = $('#f-app').value.replace(/\s+$/, '');
   const d = $('#f-data').value;
-  if (!v.titolo) { $('#ferr').textContent = 'Scrivi il titolo per salvare.'; $('#f-tit').focus(); return; }
+  if (!v.titolo) { $('#ferr').textContent = 'Serve il titolo per salvare.'; $('#f-tit').focus(); return; }
   if (v.anno && (v.anno < 1880 || v.anno > 2100)) { $('#ferr').textContent = 'L’anno deve essere tra 1880 e 2100.'; $('#f-anno').focus(); return; }
   let e;
   if (F.mode === 'new') {
@@ -1327,7 +1327,7 @@ async function submitEditor(){
     v.data = d;
     e = prep(F.id, v, F.block);
   }
-  const btn = $('#fsave'); btn.disabled = true; btn.textContent = 'Salvo…';
+  const btn = $('#fsave'); btn.disabled = true; btn.textContent = 'Salvataggio…';
   try {
     await saveEntry(e);
     S.entries.set(e.id, e); if (e._block) S.blocks.add(e._block);
@@ -1373,12 +1373,12 @@ function statsHTML(){
     <div class="tile"><div class="v">${all.filter(e => e.recensioni.length).length}</div><div class="l">con recensione scritta</div></div>
   </div>
   <div class="grid2">
-    <section class="card"><h2>Categorie</h2><p class="cap">Il colore del titolo. I numeri si aggiornano da soli a ogni film che aggiungi.</p>
+    <section class="card"><h2>Categorie</h2><p class="cap">Il colore del titolo. I numeri si aggiornano da soli a ogni film aggiunto.</p>
       <div class="tscroll"><table class="t"><thead><tr><th>Categoria</th><th class="num">Film</th><th class="num">%</th></tr></thead><tbody>${catRows}</tbody>
       <tfoot><tr><td>Totale giudicati</td><td class="num">${N}</td><td class="num">100%</td></tr></tfoot></table></div></section>
-    <section class="card"><h2>Come giudichi</h2><p class="cap">Quante visioni cadono su ogni gradino della tua scala.</p>
+    <section class="card"><h2>Come si giudica</h2><p class="cap">Quante visioni cadono su ogni gradino della scala.</p>
       <div class="bars">${steps.slice().reverse().map(x => `<div class="bar" data-tip="${esc(x.s.t + ': ' + x.n + ' visioni (' + pct(x.n, N) + ')')}" data-goto-step="${x.i}" style="cursor:pointer"><span class="bl">${esc(x.s.t)}</span><span class="bt"><span class="bf" style="width:${x.n / maxStep * 100}%;display:block"></span></span><span class="bv">${x.n}</span></div>`).join('')}</div></section>
-    <section class="card"><h2>Per decennio</h2><p class="cap">Anno di uscita, con i colori della tua legenda. Accanto il grado medio.</p>
+    <section class="card"><h2>Per decennio</h2><p class="cap">Anno di uscita, con i colori della legenda. Accanto il grado medio.</p>
       <div class="bars">${decs.map(x => `<div class="bar" data-tip="${esc(DEC[x.d].l + ': ' + x.n + ' visioni, grado medio ' + fmt(x.g))}" data-goto-dec="${x.d}" style="cursor:pointer"><span class="bl">${DEC[x.d].l} <span class="muted mono">· ${fmt(x.g)}</span></span><span class="bt"><span class="bf" style="width:${x.n / maxDec * 100}%;display:block;background:${DEC[x.d].c}"></span></span><span class="bv">${x.n}</span></div>`).join('')}</div></section>
     <section class="card"><h2>Il giudizio nel tempo</h2><p class="cap">Grado medio ogni ${B} visioni, nell’ordine del diario.</p>
       <div class="cols" role="img" aria-label="Grado medio per gruppi di ${B} visioni">
@@ -1387,7 +1387,7 @@ function statsHTML(){
       </div>
       <div class="axis"><span>N° 1</span><span>N° ${seqd.length ? seqd[seqd.length - 1].seq : ''}</span></div></section>
   </div>
-  <section class="card" style="margin-top:16px"><h2>I simboli</h2><p class="cap">In quanti film compare ogni simbolo, quante volte in tutto, e il grado medio di quei film. Tocca una riga per vedere i film.</p>
+  <section class="card" style="margin-top:16px"><h2>I simboli</h2><p class="cap">In quanti film compare ogni simbolo, quante volte in tutto, e il grado medio di quei film. Ogni riga porta ai suoi film.</p>
     <div class="tscroll"><table class="t"><thead><tr><th></th><th>Significato</th><th class="num">Film</th><th style="min-width:120px"></th><th class="num">Volte</th><th class="num">Grado medio</th></tr></thead>
     <tbody>${symStats.map(x => `<tr class="click" data-goto-sym="${esc(x.s.k)}"><td class="ico">${ico(x.s.k)}</td><td>${esc(x.s.n)} <span class="muted" style="font-size:12px">· ${FAM[x.s.f]}</span></td><td class="num">${x.n}</td><td><span class="bt" style="display:block;height:10px;background:var(--track);border-radius:4px;overflow:hidden"><span style="display:block;height:100%;width:${x.n / maxSym * 100}%;background:var(--bar);border-radius:0 4px 4px 0"></span></span></td><td class="num">${x.tot}</td><td class="num">${fmt(x.g)}</td></tr>`).join('')}</tbody></table></div></section>`;
 }
@@ -1395,7 +1395,7 @@ function statsHTML(){
 /* ---------- Classifiche ---------- */
 function classificheHTML(){
   const L = S.classifiche;
-  if (L === null) return stateHTML('Carico le classifiche', 'Un attimo.');
+  if (L === null) return stateHTML('Caricamento delle classifiche', 'Un attimo.');
   const titles = live().map(e => e.titolo);
   const cards = L.map((c, ci) => {
     const ed = UI.editCls === ci;
@@ -1449,9 +1449,9 @@ function lsBar(st){
 }
 const lbLista = slug => `https://letterboxd.com/nerodeltanega/list/${encodeURIComponent(slug)}/`;
 function listeHTML(){
-  if (S.liste === undefined) return stateHTML('Carico le liste', 'Un attimo.');
+  if (S.liste === undefined) return stateHTML('Caricamento delle liste', 'Un attimo.');
   if (!S.liste || !S.liste.liste.length) return stateHTML('Nessuna lista', 'Le liste di Letterboxd compaiono qui dopo la prossima sincronizzazione.');
-  if (UI.lista) { const L = S.liste.liste.find(x => x.slug === UI.lista); return L ? listaHTML(L) : stateHTML('Lista non trovata', 'Forse è stata rinominata o tolta su Letterboxd. Torna a tutte le liste dal menu.'); }
+  if (UI.lista) { const L = S.liste.liste.find(x => x.slug === UI.lista); return L ? listaHTML(L) : stateHTML('Lista non trovata', 'Forse è stata rinominata o tolta su Letterboxd. Tutte le liste sono nel menu.'); }
   const tutte = S.liste.liste, film = Object.values(S.liste.film || {});
   const dentro = film.filter(f => f.id && S.entries.get(f.id)).length;
   const cards = tutte.map(L => {
@@ -1507,23 +1507,23 @@ function legendaHTML(){
   const altri = [...use.entries()].filter(([k]) => !SYM[k]);
   const del = [...S.entries.values()].filter(e => e.eliminato);
   return `<div class="legend">
-    ${FAMORD.map(f => `<section class="card"><h2>${FAM[f]}</h2><p class="cap">${f === 'premio' ? esc(SYM[PREMIO].ds) + '. Più barattoli, più premio.' : f === 'difetti' ? 'Cosa non funziona.' : f === 'mestiere' ? 'Il lavoro tecnico che ti colpisce.' : f === 'effetto' ? 'L’effetto che il film ti fa.' : 'Come ti ci rapporti.'} Ripetere un simbolo ne aumenta l’intensità. Accanto al numero, l’emoji che usi nel file Pages.</p>
-      ${SIMBOLI.filter(s => s.f === f).map(s => `<div class="lg-row">${ico(s.k)}<span>${esc(s.n)}</span><span class="n"><span class="pg" title="Come lo scrivi su Pages">${s.d}</span> ${use.get(s.k) || 0} film</span></div>`).join('')}</section>`).join('')}
-    <section class="card"><h2>La scala</h2><p class="cap">Il tuo giudizio a 12 gradini. + e − valgono mezzo gradino, ogni segno in più un decimo; il quadrato verde (capolavoro) vale un gradino sopra le cinque stelle.</p>
+    ${FAMORD.map(f => `<section class="card"><h2>${FAM[f]}</h2><p class="cap">${f === 'premio' ? esc(SYM[PREMIO].ds) + '. Più barattoli, più premio.' : f === 'difetti' ? 'Cosa non funziona.' : f === 'mestiere' ? 'Il lavoro tecnico che colpisce.' : f === 'effetto' ? 'L’effetto che il film fa.' : 'Come rapportarsi al film.'} Ripetere un simbolo ne aumenta l’intensità. Accanto al numero, l’emoji usata nel file Pages.</p>
+      ${SIMBOLI.filter(s => s.f === f).map(s => `<div class="lg-row">${ico(s.k)}<span>${esc(s.n)}</span><span class="n"><span class="pg" title="Come si scrive su Pages">${s.d}</span> ${use.get(s.k) || 0} film</span></div>`).join('')}</section>`).join('')}
+    <section class="card"><h2>La scala</h2><p class="cap">Il giudizio a 12 gradini. + e − valgono mezzo gradino, ogni segno in più un decimo; il quadrato verde (capolavoro) vale un gradino sopra le cinque stelle.</p>
       ${SCALA.map((s, i) => `<div class="scale-row"><span style="white-space:nowrap">${starsHTML({stelle:(s.g.match(/★/g) || []).length, verde:s.m.includes('🟩') ? 1 : 0, piu:s.m.includes('➕') ? 1 : 0, meno:s.m.includes('➖') ? 1 : 0})}</span><span>${esc(s.t)}</span><span class="mono muted" style="font-size:12px">${fmt(grado({stelle:(s.g.match(/★/g) || []).length, verde:s.m.includes('🟩') ? 1 : 0, piu:s.m.includes('➕') ? 1 : 0, meno:s.m.includes('➖') ? 1 : 0}))}</span></div>`).join('')}</section>
     <section class="card"><h2>Colori</h2><p class="cap">Colore del titolo = categoria. Colore dell’anno = decennio di uscita.</p>
       ${CATORD.map(c => `<div class="lg-row"><span class="sw" style="width:20px;height:20px;border-radius:5px;background:var(${CAT[c].v})"></span><span>${CAT[c].l}</span><span class="n">${all.filter(e => e.cat === c).length}</span></div>`).join('')}
       ${DECORD.map(d => `<div class="lg-row"><span class="sw" style="width:20px;height:20px;border-radius:5px;background:${DEC[d].c}"></span><span>${DEC[d].l}</span><span class="n">${all.filter(e => e._dec === d).length}</span></div>`).join('')}
-      <div class="lg-row"><span style="color:#b38600;display:inline-flex">${svgI('i-pref')}</span><span>Potrebbe rientrare tra i miei preferiti in assoluto (una o più) <span class="pg">⭐</span></span><span class="n">${all.filter(e => e.pref).length}</span></div></section>
+      <div class="lg-row"><span style="color:#b38600;display:inline-flex">${svgI('i-pref')}</span><span>Potrebbe rientrare tra i preferiti in assoluto (una o più) <span class="pg">⭐</span></span><span class="n">${all.filter(e => e.pref).length}</span></div></section>
     <section class="card"><h2>Uniformato all’importazione</h2><p class="cap">Varianti che nel file originale indicavano lo stesso simbolo.</p>
       <ul class="plain">${Object.entries(ALIAS).map(([a, b]) => `<li><span class="pg">${a}</span> letto come ${ico(b)} ${esc(SYM[b].n)}</li>`).join('')}
       <li>Più, meno, capolavoro e preferiti scritti nelle opinioni spostati nel giudizio o nei preferiti (8 voci, segnate nella loro scheda)</li>
       <li>Un anno scritto 2922 corretto in 2022 (La rete delle illusioni)</li></ul>
-      ${altri.length ? `<p class="cap" style="margin:12px 0 4px">Extra: i simboli in più che usi quando vuoi dire qualcos’altro. Sul sito compaiono tutti con lo stesso segno ${ico('?')}.</p>${altri.map(([k, n]) => `<div class="lg-row">${ico(k)}<span>Extra <span class="pg">${esc(k)}</span></span><span class="n">${n} film</span></div>`).join('')}` : ''}</section>
+      ${altri.length ? `<p class="cap" style="margin:12px 0 4px">Extra: i simboli in più, usati per dire qualcos’altro. Sul sito compaiono tutti con lo stesso segno ${ico('?')}.</p>${altri.map(([k, n]) => `<div class="lg-row">${ico(k)}<span>Extra <span class="pg">${esc(k)}</span></span><span class="n">${n} film</span></div>`).join('')}` : ''}</section>
     <section class="card"><h2>Locandine</h2><p class="cap">Ogni locandina è un rimando all’immagine su Wikipedia o Wikimedia Commons, trovata abbinando titolo e anno a Wikidata. Le voci senza un abbinamento sicuro restano senza locandina.</p>
       <div class="lg-row"><span></span><span>Voci con locandina</span><span class="n">${all.filter(e => e.poster).length} su ${all.length}</span></div>
       <div class="lg-row"><span></span><span>Voci con collegamento a Wikipedia</span><span class="n">${all.filter(e => e.wd).length} su ${all.length}</span></div></section>
-    ${S.lb && (S.lb.non_abbinate || []).length ? `<section class="card" style="grid-column:1/-1"><h2>Recensioni senza voce nel diario</h2><p class="cap">Film che hai recensito su Letterboxd ma che nel diario non ci sono. ${CAN_EDIT ? 'Con “Aggiungi al diario” crei la voce con la recensione già dentro: tu metti solo stelle e simboli.' : ''}</p>
+    ${S.lb && (S.lb.non_abbinate || []).length ? `<section class="card" style="grid-column:1/-1"><h2>Recensioni senza voce nel diario</h2><p class="cap">Film recensiti su Letterboxd ma assenti dal diario. ${CAN_EDIT ? 'Con “Aggiungi al diario” si crea la voce con la recensione già dentro: restano da mettere solo stelle e simboli.' : ''}</p>
       ${S.lb.non_abbinate.slice().sort((a, b) => (b.data || '').localeCompare(a.data || '')).map(r => `<details class="lbx"><summary><b>${esc(r.titolo_lb)}</b><span class="muted mono">${r.anno_lb || ''}</span><span class="muted">· ${esc(fmtData(r.data))}</span></summary>${revHTML(r)}${CAN_EDIT ? `<div style="margin-top:8px"><button class="btn small primary" data-lb-add="${esc(r.id)}">Aggiungi al diario</button></div>` : ''}</details>`).join('')}</section>` : ''}
     <section class="card"><h2>Esporta</h2><p class="cap">Una copia completa del diario: CSV per Numbers o Excel, JSON come backup.</p>
       <div class="frow"><button class="btn" data-export="csv">Scarica CSV</button><button class="btn" data-export="json">Scarica JSON</button></div>
@@ -1595,7 +1595,7 @@ document.addEventListener('click', ev => {
     else if (ds.act === 'rewatch') openEditor('rewatch', e);
     else if (ds.act === 'del') askDelete(e);
     else if (ds.act === 'del-no') refreshDetail(true);
-    else if (ds.act === 'del-yes') { const x = prep(e.id, {...stripE(e), eliminato:1}, e._block); saveEntry(x).then(() => { toast('Eliminato. Puoi ripristinarlo dalla Legenda.'); }).catch(writeErr); closeOverlay(); }
+    else if (ds.act === 'del-yes') { const x = prep(e.id, {...stripE(e), eliminato:1}, e._block); saveEntry(x).then(() => { toast('Eliminato. Si può ripristinare dalla Legenda.'); }).catch(writeErr); closeOverlay(); }
     return;
   }
   if (ds.gotoDb !== undefined) { const d = document.querySelector('.db'); if (d) window.scrollTo({top: d.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth'}); return; }
@@ -1632,7 +1632,7 @@ document.addEventListener('click', ev => {
   if (ds.clsDel !== undefined) {
     const ci = +ds.clsDel;
     if (t.dataset.armed) { UI.editCls = null; mutateCls(L => { L.splice(ci, 1); }); }
-    else { t.dataset.armed = '1'; t.textContent = 'Tocca ancora per eliminare'; }
+    else { t.dataset.armed = '1'; t.textContent = 'Un altro tocco per eliminare'; }
     return;
   }
   if (t.id === 'cls-new-btn') {

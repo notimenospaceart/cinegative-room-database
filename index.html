@@ -496,6 +496,7 @@ main#main,footer.site{position:relative;z-index:1}
 #getto{position:absolute;left:0;top:0;z-index:24;pointer-events:none;overflow:visible}
 #barattolo{position:absolute;left:0;top:0;z-index:25;pointer-events:none;opacity:0;will-change:transform,opacity}
 #barattolo img{display:block;width:100%;height:100%;filter:drop-shadow(0 5px 8px rgba(0,0,0,.25))}
+html.can-mob .hero h2{padding-right:calc(var(--can-w, 56px) + 12px)}
 /* Glitch del titolo */
 @keyframes cnr-glitch{
   0%,7%,100%{transform:none;text-shadow:none}
@@ -1636,11 +1637,13 @@ boot();
     const lipY = Math.min(top - 3, hB + (top - hB) * .6), cos = Math.cos(TILT * Math.PI / 180), sin = Math.sin(TILT * Math.PI / 180);
     const gap = nv.left - br.right, stacked = nv.top >= br.bottom - 2;
     let H = Math.min(106, (gap - 36) / AR), dir = 1, fisso = true;
-    if (stacked || H < 64) { H = 62; dir = -1; fisso = false; }                 // poco spazio: anima e poi sparisce
+    if (stacked || H < 64) { H = 58; dir = -1; fisso = false; }                 // poco spazio: versa da destra, poi scende nell'angolo del benvenuto
     const W = H * AR, Hb = BH * H, pivotY = lipY + Hb * cos, y = pivotY - BB * H;
     const x = fisso ? br.right + (gap - W) / 2 : vw - W - 10;
     const pivotX = x + (dir > 0 ? BR : BL) * W, lipX = pivotX + dir * Hb * sin;
-    const g = {vw, hB, top, inL, inR, H, W, x, y, dir, fisso, pivotX, pivotY, lipX, lipY, land:lipX + dir * 5};
+    const g = {vw, hB, top, inL, inR, H, W, x, y, dir, fisso, pivotX, pivotY, lipX, lipY, land:lipX + dir * 5, rx:x, ry:y, vis:true};
+    document.documentElement.classList.toggle('can-mob', !fisso);
+    document.documentElement.style.setProperty('--can-w', Math.round(W) + 'px');
     // colate: nei margini scendono libere, sotto il riquadro iniziale riaffiorano nello spazio sotto di esso
     const r = seed(Math.round(vw) * 7 + 13), dr = [];
     for (const [a, b] of [[0, inL], [inR, vw]]) {
@@ -1652,6 +1655,14 @@ boot();
     if (hero) {
       const hb = hero.getBoundingClientRect().bottom + sy, n = Math.max(2, Math.round((inR - inL) / 170));
       for (let i = 0; i < n; i++) dr.push({x:inL + 24 + (inR - inL - 48) * (i + .2 + r() * .6) / n, w:5 + r() * 5, len:hb - (hB + 8) + 6 + r() * 9, dentro:true});
+    }
+    if (!fisso) {                                                               // dove si posa alla fine
+      if (hero) {
+        const hr = hero.getBoundingClientRect(), ry = Math.max(hB + 2, hr.top + sy - 10); let rx = hr.right - W - 14;
+        const st = hero.querySelector('.h-stats');
+        if (st) { const s = st.getBoundingClientRect(); if (s.top + sy < ry + H && s.right > rx) rx = s.left - W - 12; }
+        g.rx = rx; g.ry = ry;
+      } else g.vis = false;                                                         // fuori dalla prima pagina non c'è posto
     }
     for (const d of dr) d.t0 = Math.abs(d.x - g.land) / Math.max(g.land, vw - g.land);
     g.dr = dr; g.y0 = hB + 8; g.h = Math.max(...dr.map(d => g.y0 + d.len + d.w * 2 + 8), top + 40);
@@ -1680,9 +1691,9 @@ boot();
     const g = G, k = g.H / 106;
     // barattolo: compare, si ribalta, versa, torna dritto (sul telefono poi sparisce)
     const a = TILT * (ease(seg(t, 350, 1050)) - ease(seg(t, 2500, 3200)));
-    const op = seg(t, 0, 300) * (g.fisso ? 1 : 1 - seg(t, 3250, 3700));
-    can.style.opacity = op;
-    can.style.transform = `translateY(${(1 - out(seg(t, 0, 350))) * -14}px) rotate(${g.dir * a}deg)`;
+    const sl = ease(seg(t, 3150, 3750));
+    can.style.opacity = seg(t, 0, 300) * (g.vis ? 1 : 1 - seg(t, 3250, 3700));
+    can.style.transform = `translate(${(g.rx - g.x) * sl}px, ${(g.ry - g.y) * sl + (1 - out(seg(t, 0, 350))) * -14}px) rotate(${g.dir * a}deg)`;
     // getto dal bordo del barattolo fino all'inizio del sito
     const f = Math.min(seg(t, 900, 1100), 1 - seg(t, 2300, 2650)), th = 10 * k * f;
     const P = document.getElementById('gt-p'), E = document.getElementById('gt-e');
@@ -1707,7 +1718,7 @@ boot();
   function ridisegna(){ cancelAnimationFrame(raf); finito = true; build(); draw(1e9); }
   let rt = 0;
   window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(ridisegna, 150); });
-  window.addEventListener('hashchange', () => setTimeout(() => { if (finito) ridisegna(); else mostraDentro(); }, 0));
+  window.addEventListener('hashchange', () => setTimeout(ridisegna, 0));        // cambiando sezione l'apertura si chiude subito
   const pronto = () => new Promise(res => { const t0 = Date.now(); (function w(){ if (document.querySelector('.hero') || Date.now() - t0 > 2500) res(); else setTimeout(w, 60); })(); });
   const entro = (pr, ms) => Promise.race([Promise.resolve(pr).catch(() => {}), new Promise(r => setTimeout(r, ms))]);
   const visibile = () => new Promise(res => { if (document.visibilityState !== 'hidden') return res(); const f = () => { if (document.visibilityState !== 'hidden') { document.removeEventListener('visibilitychange', f); res(); } }; document.addEventListener('visibilitychange', f); });

@@ -85,7 +85,13 @@ main{padding-block:20px 110px}
 .h-stats > div:last-child{border-right:0}
 .h-stats dt{font:600 10px var(--f-body);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
 .h-stats dd{margin:2px 0 0;font:500 22px/1.1 var(--f-mono)}
-.h-car{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.h-low{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;display:grid;grid-template-columns:minmax(0,auto) minmax(260px,1fr);gap:28px;align-items:stretch}
+.h-car{min-width:0}
+.h-side{border-left:1px solid var(--line);padding:6px 0 6px 28px;display:flex;flex-direction:column;justify-content:center;gap:6px;max-width:460px}
+.h-side p{margin:0;font-family:var(--f-cond);font-size:21px;line-height:1.22;font-weight:500;color:var(--ink)}
+.h-side .h-side-2{font-weight:600;color:var(--accent)}
+.h-side-l{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.h-side-l .ic{width:13px;height:13px}
 .h-car-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;min-height:26px}
 .h-car-h h3{margin:0;font:600 10.5px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
 .h-nav{display:flex;gap:6px}
@@ -114,6 +120,9 @@ main{padding-block:20px 110px}
   .h-stats > div{padding:7px 10px}
   .h-stats dd{font-size:18px}
   .car{grid-auto-columns:100px;gap:10px}
+  .h-low{grid-template-columns:1fr;gap:14px}
+  .h-side{border-left:0;border-top:1px solid var(--line);padding:12px 0 0;max-width:none}
+  .h-side p{font-size:18px}
   .vm .mono{display:none}
 }
 
@@ -388,6 +397,21 @@ ul.plain{margin:0;padding-left:18px;display:grid;gap:4px;font-size:13.5px}
 .banner{background:var(--accent-soft);border:1px solid var(--accent);border-radius:var(--r);padding:10px 14px;font-size:13.5px;margin-bottom:14px}
 footer.site{border-top:1px solid var(--line);padding:18px 0 40px;font-size:12px;color:var(--ink-3);display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center}
 footer.site a{color:inherit}
+@media (max-width:1100px) and (min-width:761px){
+  .brand h1{font-size:24px}
+  .brand .logo{width:34px;height:34px}
+}
+@media (max-width:920px) and (min-width:761px){
+  .top .wrap{gap:12px}
+  .brand h1{font-size:19px}
+  .brand .logo{width:28px;height:28px}
+  nav.tabs a{padding:0 8px}
+}
+@media (max-width:820px) and (min-width:761px){
+  .brand .sub{font-size:11px}
+  nav.tabs a{padding:0 6px;font-size:12.5px}
+  .theme-btn{padding:5px 8px;font-size:12px}
+}
 @media (max-width:760px){
   .top .wrap{gap:4px 12px;padding-top:8px}
   .brand{flex:1 1 0}
@@ -894,7 +918,9 @@ function heroHTML(){
   return `<section class="hero" aria-labelledby="hero-t">
     <div class="h-top"><div><h2 id="hero-t">Benvenuti in CiNegative Film Room</h2><p class="h-week">Settimana ${esc(range)}</p><p class="h-txt">${frase}</p></div>
       <dl class="h-stats"><div><dt>Nuove</dt><dd>${nuovi.length}</dd></div><div><dt>Rivisti</dt><dd>${rivisti.length}</dd></div><div><dt>Recensioni</dt><dd>${recs}</dd></div><div><dt>In archivio</dt><dd>${all.length}</dd></div></dl></div>
-    ${cards ? `<div class="h-car"><div class="h-car-h"><h3>Ultime visioni e revisioni</h3><span class="h-nav" id="car-nav"><button class="x" data-car="-1" aria-label="Scorri indietro">${svgI('i-sx')}</button><button class="x" data-car="1" aria-label="Scorri avanti">${svgI('i-dx')}</button></span></div><div class="car" id="car">${cards}</div></div>` : ''}
+    <div class="h-low">${cards ? `<div class="h-car"><div class="h-car-h"><h3>Ultime visioni e revisioni</h3><span class="h-nav" id="car-nav"><button class="x" data-car="-1" aria-label="Scorri indietro">${svgI('i-sx')}</button><button class="x" data-car="1" aria-label="Scorri avanti">${svgI('i-dx')}</button></span></div><div class="car" id="car">${cards}</div></div>` : ''}
+      <aside class="h-side"><p>Segui le ultime uscite settimanali e il database aggiornato.</p><p class="h-side-2">Entra nel mondo cinematografico globale.</p>
+        <div class="h-side-l"><a class="btn small" href="https://letterboxd.com/nerodeltanega/" target="_blank" rel="noopener">Segui su Letterboxd ${svgI('i-esterno')}</a><button class="btn small" data-goto-db>Esplora il database</button></div></aside></div>
   </section>`;
 }
 function fct(group, val, label, n, lead=''){
@@ -1306,6 +1332,7 @@ document.addEventListener('click', ev => {
     else if (ds.act === 'del-yes') { const x = prep(e.id, {...stripE(e), eliminato:1}, e._block); saveEntry(x).then(() => { toast('Eliminato. Puoi ripristinarlo dalla Legenda.'); }).catch(writeErr); closeOverlay(); }
     return;
   }
+  if (ds.gotoDb !== undefined) { const d = document.querySelector('.db'); if (d) window.scrollTo({top: d.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth'}); return; }
   if (ds.car) { const c = $('#car'); if (c) c.scrollBy({left: +ds.car * Math.max(180, c.clientWidth * .8), behavior: 'smooth'}); return; }
   if (ds.id && (t.classList.contains('row') || t.classList.contains('vcard') || t.closest('.rk'))) { openDetail(ds.id); return; }
   if (t.id === 'more') { UI.limit += 150; renderList(); return; }

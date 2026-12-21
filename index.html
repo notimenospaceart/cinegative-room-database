@@ -507,8 +507,30 @@ main#main,footer.site{position:relative;z-index:1}
   5.8%{transform:translateX(-2px);text-shadow:2px 0 rgba(1,233,255,.8),-2px 0 rgba(226,36,94,.7)}
   6.4%{transform:none;text-shadow:none}
 }
-.brand h1{animation:cnr-glitch 8s steps(1,end) 3.6s infinite;transform-origin:left center}
-@media (prefers-reduced-motion: reduce){.brand h1{animation:none}}
+.brand h1{position:relative;animation:cnr-glitch 7s steps(1,end) 3.3s infinite;transform-origin:left center}
+.brand h1 .gl{position:absolute;left:0;top:0;width:100%;height:100%;color:#01e9ff;pointer-events:none;white-space:inherit;clip-path:inset(0 0 100% 0)}
+.brand h1 .gl b,.brand h1 .gl span{color:#01e9ff}
+.brand h1 .gl1{animation:cnr-gl1 7s steps(1,end) 3.3s infinite}
+.brand h1 .gl2{animation:cnr-gl2 7s steps(1,end) 3.3s infinite;opacity:.75}
+@keyframes cnr-gl1{
+  0%,5%,100%{clip-path:inset(0 0 100% 0);transform:none}
+  .7%{clip-path:inset(8% 0 62% 0);transform:translateX(-7px)}
+  1.4%{clip-path:inset(58% 0 14% 0);transform:translateX(6px)}
+  2.1%{clip-path:inset(28% 0 46% 0);transform:translateX(-4px)}
+  2.8%{clip-path:inset(74% 0 4% 0);transform:translateX(8px)}
+  3.5%{clip-path:inset(2% 0 80% 0);transform:translateX(-5px)}
+  4.2%{clip-path:inset(40% 0 32% 0);transform:translateX(3px)}
+}
+@keyframes cnr-gl2{
+  0%,5%,100%{clip-path:inset(0 0 100% 0);transform:none}
+  .7%{clip-path:inset(66% 0 8% 0);transform:translateX(5px)}
+  1.4%{clip-path:inset(14% 0 60% 0);transform:translateX(-8px)}
+  2.1%{clip-path:inset(46% 0 26% 0);transform:translateX(4px)}
+  2.8%{clip-path:inset(4% 0 72% 0);transform:translateX(-6px)}
+  3.5%{clip-path:inset(52% 0 20% 0);transform:translateX(7px)}
+  4.2%{clip-path:inset(20% 0 56% 0);transform:translateX(-3px)}
+}
+@media (prefers-reduced-motion: reduce){.brand h1{animation:none}.brand h1 .gl{display:none}}
 [hidden]{display:none!important}
 </style>
 
@@ -1593,6 +1615,10 @@ boot();
   const over = document.createElementNS(NS, 'svg'); over.id = 'getto'; over.setAttribute('aria-hidden', 'true');
   const under = document.createElementNS(NS, 'svg'); under.id = 'pittura'; under.setAttribute('aria-hidden', 'true');
   document.body.append(under, can, over);
+  const tit = document.querySelector('.brand h1');
+  if (tit && !tit.querySelector('.gl')) { const base = tit.innerHTML; for (const k of ['gl1', 'gl2']) { const s = document.createElement('span'); s.className = 'gl ' + k; s.setAttribute('aria-hidden', 'true'); s.innerHTML = base; tit.appendChild(s); } }
+  // a ogni apertura o ricarica la pagina riparte dall'alto, così il barattolo si vede sempre
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const out = t => 1 - Math.pow(1 - t, 3);
   const seg = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
@@ -1683,10 +1709,16 @@ boot();
   window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(ridisegna, 150); });
   window.addEventListener('hashchange', () => setTimeout(() => { if (finito) ridisegna(); else mostraDentro(); }, 0));
   const pronto = () => new Promise(res => { const t0 = Date.now(); (function w(){ if (document.querySelector('.hero') || Date.now() - t0 > 2500) res(); else setTimeout(w, 60); })(); });
-  Promise.all([pronto(), document.fonts ? document.fonts.ready : 0, img.decode ? img.decode().catch(() => {}) : 0]).then(() => {
+  const entro = (pr, ms) => Promise.race([Promise.resolve(pr).catch(() => {}), new Promise(r => setTimeout(r, ms))]);
+  const visibile = () => new Promise(res => { if (document.visibilityState !== 'hidden') return res(); const f = () => { if (document.visibilityState !== 'hidden') { document.removeEventListener('visibilitychange', f); res(); } }; document.addEventListener('visibilitychange', f); });
+  function parti(){
+    cancelAnimationFrame(raf); finito = false;
     build();
     if (RM) { finito = true; draw(1e9); return; }
+    draw(0);
     setTimeout(() => { start = performance.now(); raf = requestAnimationFrame(loop); }, 250);
-  });
+  }
+  Promise.all([pronto(), entro(document.fonts && document.fonts.ready, 1500), entro(img.decode && img.decode(), 1500)]).then(visibile).then(parti);
+  window.addEventListener('pageshow', e => { if (e.persisted) { window.scrollTo(0, 0); visibile().then(parti); } });
 })();
 </script>

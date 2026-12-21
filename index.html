@@ -72,6 +72,47 @@ main{padding-block:20px 110px}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion: reduce){.reel{animation:none}}
 
+/* Benvenuto e settimana */
+.hero{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px 16px 25px;margin-bottom:22px;overflow:hidden}
+.hero::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent)}
+.h-top{display:flex;gap:16px 28px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.hero h2{margin:0;font-family:var(--f-cond);font-weight:600;font-size:26px;line-height:1.1;letter-spacing:.005em}
+.h-week{margin:5px 0 0;font:500 11px var(--f-mono);color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em}
+.h-txt{margin:10px 0 0;font-size:14px;color:var(--ink-2);max-width:64ch}
+.h-txt b{color:var(--ink);font-weight:600}
+.h-stats{display:grid;grid-template-columns:repeat(4,auto);margin:0;border:1px solid var(--line);border-radius:var(--r);background:var(--surface-2)}
+.h-stats > div{padding:8px 18px 9px;border-right:1px solid var(--line)}
+.h-stats > div:last-child{border-right:0}
+.h-stats dt{font:600 10px var(--f-body);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
+.h-stats dd{margin:2px 0 0;font:500 22px/1.1 var(--f-mono)}
+.h-car{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.h-car-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;min-height:30px}
+.h-car-h h3{margin:0;font:600 10.5px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.h-nav{display:flex;gap:6px}
+.h-nav .x{width:30px;height:30px}
+.car{display:grid;grid-auto-flow:column;grid-auto-columns:168px;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:2px;scrollbar-width:thin;padding:2px 2px 8px}
+.vcard{scroll-snap-align:start;display:flex;flex-direction:column;gap:5px;text-align:left;border:0;background:none;padding:0;color:var(--ink);min-width:0}
+.vp{position:relative;display:block;width:100%;aspect-ratio:2/3;border-radius:4px;overflow:hidden;background:var(--surface-3);box-shadow:0 0 0 1px var(--line)}
+.vp::before{content:attr(data-i);position:absolute;inset:0;display:grid;place-items:center;font:600 34px var(--f-cond);color:var(--ink-3);text-transform:uppercase}
+.vp img{position:relative;display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
+.vcard:hover .vp img{transform:scale(1.035)}
+.vcard:hover .vt{text-decoration:underline}
+.vk{margin-top:3px;font:500 10.5px var(--f-mono);color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em}
+.vk.riv{color:var(--accent)}
+.vt{font-weight:600;font-size:13.5px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.vm{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--ink-3)}
+.vm .stars svg{width:11px;height:11px}
+.vm .mods{margin-left:2px}
+@media (prefers-reduced-motion: reduce){.vp img{transition:none}}
+@media (max-width:760px){
+  .hero{padding:16px 14px 14px 17px}
+  .hero h2{font-size:22px}
+  .h-stats{grid-template-columns:repeat(4,1fr);width:100%}
+  .h-stats > div{padding:7px 10px}
+  .h-stats dd{font-size:18px}
+  .car{grid-auto-columns:136px;gap:12px}
+}
+
 /* Diario: filtri a sinistra, tabella a destra */
 .db{display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start}
 .facets{position:sticky;top:calc(var(--hh) + 16px);max-height:calc(100vh - var(--hh) - 32px);overflow:auto;scrollbar-width:thin;padding-right:4px}
@@ -402,6 +443,8 @@ footer.site a{color:inherit}
 <symbol id="i-esterno" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
 <symbol id="i-filtri" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
 <symbol id="i-pellicola" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="6.6" r="2"/><circle cx="12" cy="17.4" r="2"/><circle cx="6.6" cy="12" r="2"/><circle cx="17.4" cy="12" r="2"/></symbol>
+<symbol id="i-sx" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-dx" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
 </defs>
 </svg>
 
@@ -818,6 +861,38 @@ function chip(group, val, label, extra=''){
   const on = group === 'tipo' ? UI.tipo === val : UI[group].has(val);
   return `<button class="chip" data-f="${group}" data-val="${esc(val)}" aria-pressed="${on}">${extra}${label}</button>`;
 }
+const d10 = s => String(s || '').slice(0, 10);
+const dayISO = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+function actDate(e){ return [d10(e.creato), d10(e.modificato), ...e.recensioni.map(r => d10(r.data))].sort().pop() || ''; }
+function kindOf(e){
+  const a = actDate(e);
+  if ((e.rivisto || e.visioni.length) && (a === d10(e.creato) || a === d10(e.modificato))) return 'Rivisto';
+  if (a === d10(e.creato)) return 'Nuovo';
+  if (e.recensioni.some(r => d10(r.data) === a)) return 'Recensione';
+  return 'Aggiornato';
+}
+const dataCorta = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString('it-IT', {day:'numeric', month:'short'}) : ''; };
+function heroHTML(){
+  const all = live();
+  const now = new Date(), from = new Date(now); from.setDate(now.getDate() - 6);
+  const A = dayISO(from), B = dayISO(now);
+  const inW = s => { s = d10(s); return !!s && s >= A && s <= B; };
+  const nuovi = all.filter(e => inW(e.creato));
+  const rivisti = all.filter(e => (e.rivisto || e.visioni.length) && (inW(e.modificato) || inW(e.creato)));
+  const recs = all.reduce((n, e) => n + e.recensioni.filter(r => inW(r.data)).length, 0);
+  const top = [...new Set([...nuovi, ...rivisti])].sort((a, b) => b._grado - a._grado)[0];
+  const range = from.toLocaleDateString('it-IT', {day:'numeric', month:'long'}) + ' – ' + now.toLocaleDateString('it-IT', {day:'numeric', month:'long', year:'numeric'});
+  const parti = [nuovi.length ? `${nuovi.length} ${nuovi.length === 1 ? 'visione nuova' : 'visioni nuove'}` : '', rivisti.length ? `${rivisti.length} ${rivisti.length === 1 ? 'film rivisto' : 'film rivisti'}` : '', recs ? `${recs} ${recs === 1 ? 'recensione' : 'recensioni'}` : ''].filter(Boolean);
+  const elenco = parti.length > 1 ? parti.slice(0, -1).join(', ') + ' e ' + parti[parti.length - 1] : parti.join('');
+  const frase = parti.length ? `Questa settimana nel diario: ${elenco}.${top ? ` Il giudizio più alto va a <b>${esc(top.titolo)}</b>.` : ''}` : 'Questa settimana nessuna novità nel diario.';
+  const recent = all.filter(e => actDate(e)).sort((a, b) => actDate(b).localeCompare(actDate(a)) || b.seq - a.seq).slice(0, 6);
+  const cards = recent.map(e => { const k = kindOf(e); return `<button class="vcard" data-id="${e.id}">${posterHTML(e, 250, 'vp')}<span class="vk${k === 'Rivisto' ? ' riv' : ''}">${k} · ${esc(dataCorta(actDate(e)))}</span><span class="vt">${esc(e.titolo)}</span><span class="vm"><span class="mono">${e.anno || ''}</span>${starsHTML(e)}</span></button>`; }).join('');
+  return `<section class="hero" aria-labelledby="hero-t">
+    <div class="h-top"><div><h2 id="hero-t">Benvenuti in CiNegative Film Room</h2><p class="h-week">Settimana ${esc(range)}</p><p class="h-txt">${frase}</p></div>
+      <dl class="h-stats"><div><dt>Nuove</dt><dd>${nuovi.length}</dd></div><div><dt>Rivisti</dt><dd>${rivisti.length}</dd></div><div><dt>Recensioni</dt><dd>${recs}</dd></div><div><dt>In archivio</dt><dd>${all.length}</dd></div></dl></div>
+    ${cards ? `<div class="h-car"><div class="h-car-h"><h3>Ultime visioni e revisioni</h3><span class="h-nav" id="car-nav"><button class="x" data-car="-1" aria-label="Scorri indietro">${svgI('i-sx')}</button><button class="x" data-car="1" aria-label="Scorri avanti">${svgI('i-dx')}</button></span></div><div class="car" id="car">${cards}</div></div>` : ''}
+  </section>`;
+}
 function fct(group, val, label, n, lead=''){
   const on = UI[group].has(val);
   return `<button class="fct" data-f="${group}" data-val="${esc(val)}" aria-pressed="${on}">${lead || '<span></span>'}<span class="lb">${label}</span><span class="n">${n}</span></button>`;
@@ -835,7 +910,7 @@ function renderDiario(main, banner){
     const ss = SIMBOLI.filter(s => s.f === f && symUse.get(s.k));
     return ss.length ? `<div class="fam-h">${FAM[f]}</div>` + ss.map(s => `<button class="fct" data-sym="${esc(s.k)}" aria-pressed="${UI.sym === s.k}" title="${esc(s.n)}">${ico(s.k)}<span class="lb">${esc(s.n)}</span><span class="n">${symUse.get(s.k)}</span></button>`).join('') : '';
   }).join('');
-  main.innerHTML = banner + `<div class="db">
+  main.innerHTML = banner + heroHTML() + `<div class="db">
   <details class="facets" id="facets"${wide || UI.fopen ? ' open' : ''}><summary>${svgI('i-filtri')}Filtri${nAct ? ` · ${nAct} attivi` : ''}</summary><div class="fgs">
     <div class="fg"><h4>Categoria</h4>
       ${CATORD.map(c => fct('cats', c, CAT[c].l, cc.get(c) || 0, `<span class="sw" style="background:var(${CAT[c].v})"></span>`)).join('')}
@@ -866,6 +941,8 @@ function renderDiario(main, banner){
       <div id="morebox"></div>
     </div>
   </div></div>`;
+  const car = $('#car'), nav = $('#car-nav');
+  if (car && nav) nav.hidden = car.scrollWidth <= car.clientWidth + 4;
   renderList();
 }
 function renderList(){
@@ -1225,7 +1302,8 @@ document.addEventListener('click', ev => {
     else if (ds.act === 'del-yes') { const x = prep(e.id, {...stripE(e), eliminato:1}, e._block); saveEntry(x).then(() => { toast('Eliminato. Puoi ripristinarlo dalla Legenda.'); }).catch(writeErr); closeOverlay(); }
     return;
   }
-  if (ds.id && (t.classList.contains('row') || t.closest('.rk'))) { openDetail(ds.id); return; }
+  if (ds.car) { const c = $('#car'); if (c) c.scrollBy({left: +ds.car * Math.max(180, c.clientWidth * .8), behavior: 'smooth'}); return; }
+  if (ds.id && (t.classList.contains('row') || t.classList.contains('vcard') || t.closest('.rk'))) { openDetail(ds.id); return; }
   if (t.id === 'more') { UI.limit += 150; renderList(); return; }
   if (t.id === 'reset') { Object.assign(UI, {q:'', tipo:'tutti', sym:null, rivisti:false, recensite:false, limit:150}); UI.cats.clear(); UI.stelle.clear(); UI.dec.clear(); if (UI.sort === 'sym') UI.sort = 'seq-desc'; render(); return; }
   if (ds.f) {

@@ -578,6 +578,7 @@ html.can-mob .hero h2{padding-right:calc(var(--can-w, 56px) + 12px)}
 <symbol id="i-chiudi" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 <symbol id="i-luna" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
 <symbol id="i-sole" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></symbol>
 <symbol id="i-esterno" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
 <symbol id="i-filtri" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
 <symbol id="i-pellicola" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="6.6" r="2"/><circle cx="12" cy="17.4" r="2"/><circle cx="6.6" cy="12" r="2"/><circle cx="17.4" cy="12" r="2"/></symbol>
@@ -843,7 +844,8 @@ function linksHTML(e){
   const a = [];
   if (lb) a.push(`<a class="btn small" href="https://letterboxd.com/film/${esc(lb.slug)}/" target="_blank" rel="noopener">Letterboxd ${svgI('i-esterno')}</a>`);
   if (e.wd) a.push(`<a class="btn small" href="https://www.wikidata.org/wiki/Special:GoToLinkedPage/itwiki/${esc(e.wd)}" target="_blank" rel="noopener">Wikipedia ${svgI('i-esterno')}</a>`);
-  return a.length ? `<div class="links">${a.join('')}</div>` : '';
+  a.push(`<button class="btn small" data-copia="${esc(e.id)}">${svgI('i-link')} Copia link</button>`);
+  return `<div class="links">${a.join('')}</div>`;
 }
 function altreDate(e){ const ys = (String(e.anno_txt || '').match(/\d{4}/g) || []).map(Number); return ys[0] === e.anno ? ys.slice(1) : ys; }
 function catPill(c){
@@ -943,8 +945,14 @@ let rq = 0;
 function scheduleRender(){ if (rq) return; rq = requestAnimationFrame(() => { rq = 0; render(); if (UI.open) refreshDetail(); }); }
 
 /* ---------- routing ---------- */
-function routeFromHash(){ const h = location.hash.replace('#', ''); const [v, ...rest] = h.split('/'); UI.view = views.includes(v) ? v : 'diario'; const l = UI.view === 'liste' && rest.length ? decodeURIComponent(rest.join('/')) : null; if (l !== UI.lista) { UI.lsf = 'tutti'; UI.lss = 'lista'; } UI.lista = l; }
-window.addEventListener('hashchange', () => { routeFromHash(); render(); window.scrollTo(0, 0); });
+function routeFromHash(){ const h = location.hash.replace('#', ''); const [v, ...rest] = h.split('/');
+  if (v === 'film') { UI.pendingFilm = decodeURIComponent(rest[0] || ''); if (!views.includes(UI.view)) UI.view = 'diario'; return; }
+  UI.pendingFilm = null; UI.view = views.includes(v) ? v : 'diario'; const l = UI.view === 'liste' && rest.length ? decodeURIComponent(rest.join('/')) : null; if (l !== UI.lista) { UI.lsf = 'tutti'; UI.lss = 'lista'; } UI.lista = l; }
+window.addEventListener('hashchange', () => { routeFromHash(); render(); if (!UI.open) window.scrollTo(0, 0); });
+const TITOLO0 = document.title;
+const filmURL = id => location.origin + location.pathname + '#film/' + encodeURIComponent(id);
+const baseURL = () => UI.view === 'diario' ? location.pathname + location.search : '#' + UI.view + (UI.view === 'liste' && UI.lista ? '/' + encodeURIComponent(UI.lista) : '');
+function setURL(u){ try { history.replaceState(history.state, '', u); } catch (e) {} }
 
 /* ---------- render principale ---------- */
 function render(){
@@ -969,6 +977,7 @@ function render(){
   else if (UI.view === 'classifiche') main.innerHTML = banner + classificheHTML();
   else if (UI.view === 'liste') main.innerHTML = banner + listeHTML();
   else main.innerHTML = banner + legendaHTML();
+  if (UI.pendingFilm) { const id = UI.pendingFilm, e = S.entries.get(id); UI.pendingFilm = null; if (e && !e.eliminato) openDetail(id); else setURL(baseURL()); }
 }
 const stateHTML = (h, p) => `<div class="state"><h2>${esc(h)}</h2><p>${esc(p)}</p></div>`;
 
@@ -1123,8 +1132,8 @@ function rowHTML(e){
 }
 
 /* ---------- Scheda film ---------- */
-function openDetail(id){ UI.open = id; refreshDetail(true); }
-function closeOverlay(){ UI.open = null; $('#overlay').innerHTML = ''; document.body.style.overflow = ''; }
+function openDetail(id){ UI.open = id; refreshDetail(true); if (location.hash !== '#film/' + id) setURL('#film/' + encodeURIComponent(id)); const e = S.entries.get(id); if (e) document.title = e.titolo + ' · ' + TITOLO0; }
+function closeOverlay(){ UI.open = null; $('#overlay').innerHTML = ''; document.body.style.overflow = ''; if (location.hash.indexOf('#film/') === 0) setURL(baseURL()); document.title = TITOLO0; }
 function refreshDetail(first){
   const e = S.entries.get(UI.open);
   const ov = $('#overlay');
@@ -1523,6 +1532,12 @@ document.addEventListener('click', ev => {
   }
   if (ds.close !== undefined) { closeOverlay(); return; }
   if (ds.golista) { closeOverlay(); location.hash = 'liste/' + encodeURIComponent(ds.golista); return; }
+  if (ds.copia) {
+    const u = filmURL(ds.copia);
+    const vecchio = () => { const ta = document.createElement('textarea'); ta.value = u; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0'; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} ta.remove(); return ok; };
+    (navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast('Link copiato'), () => toast(vecchio() ? 'Link copiato' : 'Copia il link dalla barra degli indirizzi'));
+    return;
+  }
   if (ds.lsf) { UI.lsf = ds.lsf; render(); return; }
   if (ds.act) {
     const e = S.entries.get(UI.open); if (!e) return;

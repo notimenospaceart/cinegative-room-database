@@ -497,6 +497,9 @@ main#main,footer.site{position:relative;z-index:1}
 #barattolo{position:absolute;left:0;top:0;z-index:25;pointer-events:none;opacity:0;will-change:transform,opacity}
 #barattolo img{display:block;width:100%;height:100%;filter:drop-shadow(0 5px 8px rgba(0,0,0,.25))}
 html.can-mob .hero h2{padding-right:calc(var(--can-w, 56px) + 12px)}
+#bs-pittura{position:fixed;left:0;top:0;z-index:42;pointer-events:none;overflow:visible}
+#bs-can{position:fixed;left:0;top:0;z-index:43;pointer-events:none;opacity:0;will-change:transform,opacity}
+#bs-can img{display:block;width:100%;height:100%;filter:drop-shadow(0 3px 5px rgba(0,0,0,.25))}
 /* Glitch del titolo */
 @keyframes cnr-glitch{
   0%,7%,100%{transform:none;text-shadow:none}
@@ -1748,5 +1751,84 @@ boot();
   }
   Promise.all([pronto(), entro(document.fonts && document.fonts.ready, 1500), entro(img.decode && img.decode(), 1500)]).then(visibile).then(parti);
   window.addEventListener('pageshow', e => { if (e.persisted) { window.scrollTo(0, 0); visibile().then(parti); } });
+  /* ---------- Barattolo piccolo: lo stesso effetto a ogni apertura della scheda di un film ---------- */
+  const ovEl = document.getElementById('overlay');
+  const sCan = document.createElement('div'); sCan.id = 'bs-can'; sCan.setAttribute('aria-hidden', 'true');
+  const sImg = new Image(); sImg.src = SRC; sImg.alt = ''; sImg.decoding = 'async'; sCan.appendChild(sImg);
+  const sSvg = document.createElementNS(NS, 'svg'); sSvg.id = 'bs-pittura'; sSvg.setAttribute('aria-hidden', 'true');
+  document.body.append(sSvg, sCan);
+  let SG = null, sStart = 0, sRaf = 0, sFinito = true, sId = null, sAttesa = 0;
+  function sGeom(){
+    const sh = ovEl.querySelector('.sheet:not(.editor)'); if (!sh) return null;
+    const hd = sh.querySelector('.sh-head'), xb = sh.querySelector('.sh-head .x'); if (!hd) return null;
+    const r = sh.getBoundingClientRect(), hr = hd.getBoundingClientRect(), xr = xb ? xb.getBoundingClientRect() : null;
+    const cos = Math.cos(TILT * Math.PI / 180), sin = Math.sin(TILT * Math.PI / 180);
+    const H = r.width < 480 ? 38 : 44, W = H * AR, Hb = BH * H, pivotY = hr.bottom - 1, y = pivotY - BB * H;
+    let x = r.right - 14 - W;
+    if (xr && y < xr.bottom + 4) x = xr.left - W - 8;                          // testata bassa: accanto alla X
+    const pivotX = x + BL * W, lipX = pivotX - Hb * sin, lipY = pivotY - Hb * cos;
+    const g = {L:r.left, R:r.right, T:hr.bottom, H, W, x, y, pivotX, pivotY, lipX, lipY, land:lipX - 3, vw:innerWidth, vh:innerHeight};
+    const rnd = seed(Math.round(r.width) * 3 + Math.round(hr.bottom)), dr = [];
+    for (const [a, b] of [[r.left + 4, r.left + 15], [r.right - 15, r.right - 4]]) {        // colate nei margini della scheda, dove non c'è testo
+      const n = 1 + Math.floor(rnd() * 2);
+      for (let i = 0; i < n; i++) dr.push({x:a + (b - a) * (i + .3 + rnd() * .4) / n, w:3 + rnd() * 3, len:40 + rnd() * 170});
+    }
+    for (let i = 0; i < 5; i++) dr.push({x:r.left + 30 + (r.right - r.left - 60) * (i + .2 + rnd() * .6) / 5, w:3 + rnd() * 2.5, len:3 + rnd() * 8});
+    for (const d of dr) d.t0 = Math.abs(d.x - g.land) / Math.max(1, g.land - r.left, r.right - g.land);
+    const pts = [];
+    for (let x2 = r.right + 10; x2 > r.left - 20; x2 -= 18 + rnd() * 16) pts.push([x2, g.T + 3 + rnd() * 6]);
+    let onda = `M${r.left - 10} ${g.T - 1} H${r.right + 10} L${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; onda += ` Q${x0} ${y0} ${(x0 + x1) / 2} ${(y0 + y1) / 2}`; }
+    g.onda = onda + ` L${r.left - 10} ${pts[pts.length - 1][1]}Z`;
+    g.dr = dr; return g;
+  }
+  function sBuild(){
+    const g = SG;
+    sCan.style.width = g.W + 'px'; sCan.style.height = g.H + 'px'; sCan.style.left = g.x + 'px'; sCan.style.top = g.y + 'px';
+    sCan.style.transformOrigin = `${BL * 100}% ${BB * 100}%`;
+    sSvg.setAttribute('width', g.vw); sSvg.setAttribute('height', g.vh); sSvg.style.width = g.vw + 'px'; sSvg.style.height = g.vh + 'px';
+    sSvg.innerHTML = `<defs><clipPath id="bs-clip"><rect id="bs-r" x="${g.land}" y="0" width="0" height="${g.vh}"/></clipPath>
+      <clipPath id="bs-sheet"><rect x="${g.L}" y="0" width="${g.R - g.L}" height="${g.vh}"/></clipPath></defs>
+      <g clip-path="url(#bs-sheet)"><g clip-path="url(#bs-clip)" fill="${PAINT}"><path d="${g.onda}"/>
+      ${g.dr.map((d, i) => `<rect id="bs-d${i}" x="${d.x - d.w / 2}" y="${g.T + 2}" width="${d.w}" height="0" rx="${d.w / 2}"/><circle id="bs-c${i}" cx="${d.x}" cy="${g.T + 2}" r="0"/>`).join('')}</g>
+      <path d="M${g.L} ${g.T + 1} H${g.R}" stroke="${LUCE}" stroke-width="1.2" opacity=".6" clip-path="url(#bs-clip)"/>
+      <path id="bs-p" fill="${PAINT}" d=""/><ellipse id="bs-e" fill="${PAINT}" cx="${g.land}" cy="${g.T}" rx="0" ry="0"/></g>`;
+  }
+  function sDraw(t){
+    const g = SG; if (!g) return; const k = g.H / 106;
+    const a = TILT * (ease(seg(t, 200, 650)) - ease(seg(t, 1700, 2200)));
+    sCan.style.opacity = seg(t, 0, 220);
+    sCan.style.transform = `translateY(${(1 - out(seg(t, 0, 260))) * -8}px) rotate(${-a}deg)`;
+    const f = Math.min(seg(t, 560, 700), 1 - seg(t, 1600, 1850)), th = 10 * k * f;
+    const P = document.getElementById('bs-p'), E = document.getElementById('bs-e');
+    if (f > 0) {
+      const x0 = g.lipX, y0 = g.lipY, x1 = g.land, y1 = g.T + 1;
+      P.setAttribute('d', `M${x0 - th / 2} ${y0} C${x0 - th / 2 - 2} ${(y0 + y1) / 2} ${x1 - th * .8} ${y1 - 2} ${x1 - th} ${y1} L${x1 + th} ${y1} C${x1 + th * .8} ${y1 - 2} ${x0 + th / 2 - 2} ${(y0 + y1) / 2} ${x0 + th / 2} ${y0} Z`);
+      E.setAttribute('rx', 12 * k * f + 3 * f); E.setAttribute('ry', 2.5 * f);
+    } else { P.setAttribute('d', ''); E.setAttribute('rx', 0); E.setAttribute('ry', 0); }
+    const s = out(seg(t, 620, 1700)), L = g.land - (g.land - g.L + 10) * s, R = g.land + (g.R + 10 - g.land) * s;
+    const rc = document.getElementById('bs-r'); rc.setAttribute('x', L); rc.setAttribute('width', Math.max(0, R - L));
+    g.dr.forEach((d, i) => {
+      const b = 620 + d.t0 * 1080 + 80, q = out(seg(t, b, b + 500 + d.len * 2.2)), len = d.len * q;
+      document.getElementById('bs-d' + i).setAttribute('height', len);
+      const c = document.getElementById('bs-c' + i); c.setAttribute('cy', g.T + 2 + len); c.setAttribute('r', q > 0 ? d.w * .72 : 0);
+    });
+  }
+  function sLoop(now){ const t = now - sStart; sDraw(t); if (t < 4200) sRaf = requestAnimationFrame(sLoop); else { sFinito = true; sDraw(1e9); } }
+  function sChiudi(){ cancelAnimationFrame(sRaf); clearTimeout(sAttesa); sFinito = true; SG = null; sCan.style.opacity = 0; sSvg.innerHTML = ''; }
+  function sApri(){
+    SG = sGeom(); if (!SG) return; sBuild();
+    if (RM) { sFinito = true; sDraw(1e9); return; }
+    sFinito = false; sDraw(0); sStart = performance.now(); sRaf = requestAnimationFrame(sLoop);
+  }
+  function sFinale(){ if (!ovEl.querySelector('.sheet:not(.editor)')) return; cancelAnimationFrame(sRaf); sFinito = true; SG = sGeom(); if (SG) { sBuild(); sDraw(1e9); } }
+  new MutationObserver(() => {
+    const sh = ovEl.querySelector('.sheet:not(.editor)'), cp = sh && sh.querySelector('[data-copia]'), id = cp ? cp.dataset.copia : null;
+    if (!id) { sId = null; sChiudi(); return; }
+    if (id !== sId) { sId = id; sChiudi(); sAttesa = setTimeout(() => { if (sId === id) sApri(); }, 120); }   // film diverso (o scheda riaperta): si versa di nuovo
+    else if (sFinito) sFinale();                                                                         // stessa scheda ridisegnata: resta com'è
+  }).observe(ovEl, {childList:true});
+  let srt = 0;
+  window.addEventListener('resize', () => { clearTimeout(srt); srt = setTimeout(() => { if (sId) sFinale(); }, 150); });
 })();
 </script>

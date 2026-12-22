@@ -673,7 +673,7 @@ img.ic-can{display:inline-block;width:auto;height:18px;flex:none;vertical-align:
   .brand h1 span{font-size:15px}
 }
 @media (max-width:520px){
-  .brand h1 span{display:none}
+  .brand h1 span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 }
 @media (max-width:760px){
   .brand .sub{font-size:10.5px;margin-top:1px}
@@ -1962,6 +1962,7 @@ boot();
   }
   function mostraDentro(){ const vis = !!document.querySelector('.hero'); under.querySelectorAll('.pt-in').forEach(g => g.style.display = vis ? '' : 'none'); }
   function draw(t){
+    if (!G || !document.getElementById('gt-p') || !document.getElementById('pt-r')) { try { build(); } catch (e) { return; } }   // strati non pronti: si ricostruiscono
     const g = G, k = g.H / 106;
     // barattolo: compare, si ribalta, versa, torna dritto (sul telefono poi sparisce)
     const a = TILT * (ease(seg(t, 350, 1050)) - ease(seg(t, 2500, 3200)));
@@ -1986,10 +1987,10 @@ boot();
     });
   }
   function loop(now){
-    const t = now - start; draw(t);
+    const t = now - start; try { draw(t); } catch (e) {}
     if (t < 6500) raf = requestAnimationFrame(loop); else { finito = true; draw(1e9); }
   }
-  function ridisegna(){ cancelAnimationFrame(raf); finito = true; build(); draw(1e9); }
+  function ridisegna(){ cancelAnimationFrame(raf); finito = true; try { build(); draw(1e9); } catch (e) {} }
   let rt = 0;
   window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(ridisegna, 150); });
   window.addEventListener('hashchange', () => setTimeout(ridisegna, 0));        // cambiando sezione l'apertura si chiude subito

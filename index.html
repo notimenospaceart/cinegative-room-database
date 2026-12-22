@@ -2001,7 +2001,10 @@ boot();
       const c = document.getElementById('pt-c' + i); c.setAttribute('cy', g.y0 + len); c.setAttribute('r', q > 0 ? d.w * .72 : 0);
     });
   }
+  let ultimo = 0;
   function loop(now){
+    if (ultimo && now - ultimo > 120) start += now - ultimo - 16;      // telefono occupato o scheda nascosta: l'animazione aspetta invece di saltare
+    ultimo = now;
     const t = now - start; try { draw(t); } catch (e) {}
     if (t < 6500) raf = requestAnimationFrame(loop); else { finito = true; draw(1e9); }
   }
@@ -2029,7 +2032,7 @@ boot();
     build();
     if (RM) { finito = true; draw(1e9); return; }
     draw(0);
-    setTimeout(() => { if (mio !== gen) return; start = performance.now(); raf = requestAnimationFrame(loop); }, 250);
+    setTimeout(() => { if (mio !== gen) return; raf = requestAnimationFrame(t0 => { if (mio !== gen) return; start = t0; ultimo = 0; loop(t0); }); }, 250);   // parte dal primo fotogramma vero
   }
   Promise.all([pronto(), entro(document.fonts && document.fonts.ready, 1500), entro(img.decode && img.decode(), 1500)]).then(visibile).then(parti);
   window.addEventListener('pageshow', e => { if (e.persisted) { window.scrollTo(0, 0); visibile().then(parti); } });
@@ -2096,12 +2099,13 @@ boot();
       const c = document.getElementById('bs-c' + i); c.setAttribute('cy', g.T + 2 + len); c.setAttribute('r', q > 0 ? d.w * .72 : 0);
     });
   }
-  function sLoop(now){ const t = now - sStart; sDraw(t); if (t < 4200) sRaf = requestAnimationFrame(sLoop); else { sFinito = true; sDraw(1e9); } }
+  let sUlt = 0;
+  function sLoop(now){ if (sUlt && now - sUlt > 120) sStart += now - sUlt - 16; sUlt = now; const t = now - sStart; sDraw(t); if (t < 4200) sRaf = requestAnimationFrame(sLoop); else { sFinito = true; sDraw(1e9); } }
   function sChiudi(){ cancelAnimationFrame(sRaf); clearTimeout(sAttesa); sFinito = true; SG = null; sCan.style.opacity = 0; sSvg.innerHTML = ''; }
   function sApri(){
     SG = sGeom(); if (!SG) return; sBuild();
     if (RM) { sFinito = true; sDraw(1e9); return; }
-    sFinito = false; sDraw(0); sStart = performance.now(); sRaf = requestAnimationFrame(sLoop);
+    sFinito = false; sDraw(0); sRaf = requestAnimationFrame(t0 => { sStart = t0; sUlt = 0; sLoop(t0); });
   }
   function sFinale(){ if (!ovEl.querySelector('.sheet:not(.editor)')) return; cancelAnimationFrame(sRaf); sFinito = true; SG = sGeom(); if (SG) { sBuild(); sDraw(1e9); } }
   new MutationObserver(() => {

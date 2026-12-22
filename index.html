@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>
 /* CiNegative Film Room Database — layout da archivio: barra filtri laterale, tabella compatta,
-   icone a tratto unico per i simboli (le emoji restano solo nel file Pages). */
+   icone a tratto unico per i simboli. */
 :root{
   --bg:#f3f3ef; --surface:#ffffff; --surface-2:#f6f6f2; --surface-3:#ebebe4; --ink:#14170f; --ink-2:#3d4237; --ink-3:#6b7064;
   --line:#e1e2da; --line-2:#cbcdc2; --accent:#782a24; --accent-ink:#ffffff; --accent-soft:#f4e6e4; --bar:#476a32; --track:#e7e8e0;
@@ -535,7 +535,7 @@ html.can-mob .hero h2{padding-right:calc(var(--can-w, 56px) + 12px)}
   4.2%{clip-path:inset(20% 0 56% 0);transform:translateX(-3px)}
 }
 @media (prefers-reduced-motion: reduce){.brand h1{animation:none}.brand h1 .gl{display:none}}
-/* Premio barattolo: il simbolo 🫟 di Pages diventa un mini barattolo */
+/* Premio barattolo: mini barattolo fermo */
 img.ic-can{display:inline-block;width:auto;height:18px;flex:none;vertical-align:-4px;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.22))}
 .oi img.ic-can{height:17px}
 .symline img.ic-can{height:20px;justify-self:center}
@@ -630,7 +630,10 @@ img.ic-can{display:inline-block;width:auto;height:18px;flex:none;vertical-align:
 /* ===== A: opinione settimanale in un riquadro semplice ===== */
 .h-op{margin-top:16px;padding:12px 14px 13px;border:2px solid var(--ink);border-radius:0;background:var(--surface)}
 .h-op-h{margin-bottom:7px}
-.h-op h3{font-size:12px;letter-spacing:.12em;color:var(--accent)}
+.h-op h3{font:700 17px/1.2 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:#0090a9;
+  text-shadow:0 0 3px rgba(1,233,255,.75),0 0 10px rgba(1,233,255,.55),0 0 20px rgba(1,233,255,.35)}
+:root[data-theme="dark"] .h-op h3{color:#5ff1ff}
+:root[data-theme="barattolo"] .h-op h3{color:#08889f}
 .h-op p{font-size:14px;color:var(--ink)}
 
 /* ===== D: like e commenti ===== */
@@ -731,6 +734,54 @@ img.ic-can{display:inline-block;width:auto;height:18px;flex:none;vertical-align:
   .rev-f{flex-wrap:wrap}
   .like{padding:7px 12px}
 }
+/* ===== A: lato del benvenuto con il carattere del sito ===== */
+.h-side > p{font-family:var(--f-body);font-size:16px;line-height:1.45;font-weight:500;color:var(--ink);letter-spacing:0}
+.h-side .h-side-2{font-weight:600;color:var(--accent)}
+.h-side-l .btn .ic{width:13px;height:13px}
+/* ===== F: riga per l'opinione dei visitatori ===== */
+.opv{display:flex;gap:6px;margin-top:8px}
+.opv input{flex:1;min-width:0;border:1px solid var(--line-2);border-radius:var(--r);background:var(--surface);padding:7px 10px;font-size:13.5px}
+.opv input:focus{outline:2px solid var(--focus);outline-offset:0;border-color:transparent}
+.opv-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.opv-list:empty{display:none}
+.opv-it{font-size:13px;line-height:1.45;color:var(--ink-2);border-left:2px solid var(--line-2);padding-left:9px;overflow-wrap:anywhere}
+.opv-it b{font-weight:600;color:var(--ink)}
+.opv-it button{border:0;background:none;padding:0;margin-left:6px;color:var(--ink-3);font-size:11.5px;text-decoration:underline}
+.opv-tutte{align-self:flex-start;border:0;background:none;padding:0;color:var(--ink-3);font:500 12px var(--f-body);text-decoration:underline}
+/* ===== B: riepilogo della settimana ===== */
+.h-intro{min-width:0;flex:1 1 360px}
+.h-week{display:flex;align-items:center;gap:7px}
+.h-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.h-best{display:flex;align-items:center;gap:12px;margin-top:12px;padding:8px 12px 8px 8px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface-2);text-align:left;max-width:440px;width:100%;color:var(--ink)}
+.h-best:hover{border-color:var(--ink-3)}
+.h-best .ps{width:38px;height:57px;flex:none}
+.h-best-tx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.h-best-k{font:600 10px var(--f-body);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
+.h-best-t{font-family:var(--f-cond);font-weight:600;font-size:18px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h-best-m{display:flex;align-items:center;gap:8px}
+.h-best-m .mono{font-size:12px;color:var(--ink-3)}
+.h-best > .ic{width:16px;height:16px;color:var(--ink-3);flex:none}
+@media (max-width:760px){
+  .h-stats dt{font-size:9px;letter-spacing:.05em;white-space:nowrap}
+  .h-side > p{font-size:15px}
+  .h-best{max-width:none}
+}
+/* ===== C: modalità barattolo — fondo meno beige, dettagli dai campi teatrali (cielo dipinto, foglie a cuore, mattoni, alberi ocra, colline malva) ===== */
+:root[data-theme="barattolo"]{
+  --bg:#e8e6dd; --surface:#f8f7f1; --surface-2:#f0eee6; --surface-3:#e1dfd3; --line:#d6d3c4; --line-2:#bebaa6; --track:#dcd9cb;
+  --accent:#95543d; --accent-soft:#f1e0d8;
+}
+:root[data-theme="barattolo"] .hero{background:linear-gradient(180deg,rgba(189,206,216,.45) 0,rgba(189,206,216,0) 160px),var(--surface)}
+:root[data-theme="barattolo"] .hero::before{background:linear-gradient(180deg,#bdced8 0 18%,#81a655 18% 44%,#59752d 44% 60%,#95543d 60% 80%,#e0a76a 80% 91%,#b37f71 91% 100%)}
+:root[data-theme="barattolo"] .h-stats > div{border-top:3px solid #bdced8}
+:root[data-theme="barattolo"] .h-stats > div:nth-child(1){border-top-color:#81a655}
+:root[data-theme="barattolo"] .h-stats > div:nth-child(2){border-top-color:#e0a76a}
+:root[data-theme="barattolo"] .h-stats > div:nth-child(3){border-top-color:#95543d}
+:root[data-theme="barattolo"] .h-dot{background:#81a655}
+:root[data-theme="barattolo"] .h-best{background:linear-gradient(90deg,rgba(129,166,85,.16),rgba(129,166,85,0) 70%),var(--surface-2)}
+:root[data-theme="barattolo"] .premio{background:linear-gradient(180deg,rgba(189,206,216,.3),rgba(189,206,216,0) 120px),var(--surface)}
+:root[data-theme="barattolo"] .like[aria-pressed="true"]{color:#8a4a52;border-color:#d2a9a4;background:#f6e9e6}
+:root[data-theme="barattolo"] header.top::after{background:linear-gradient(90deg,#0f0b09 0 8%,#12323f 8% 17%,#287179 17% 25%,#bdced8 25% 34%,#59752d 34% 42%,#80a13e 42% 54%,#e0a76a 54% 62%,#f0e8a5 62% 71%,#b37f71 71% 74%,#95543d 74% 87%,#bf5f17 87% 100%)}
 [hidden]{display:none!important}
 </style>
 
@@ -1014,7 +1065,7 @@ function ico(k){
   const s = SYM[k];
   if (k === PREMIO) return canImg('ic ic-can', s.n + ': ' + s.ds);
   if (s) return `<svg class="ic f-${s.f}" role="img" aria-label="${esc(s.n)}"><title>${esc(s.n)}</title><use href="#i-${s.i}"/></svg>`;
-  return `<svg class="ic f-extra" role="img" aria-label="Simbolo extra"><title>${esc('Simbolo extra (su Pages: ' + k + ')')}</title><use href="#i-extra"/></svg>`;
+  return `<svg class="ic f-extra" role="img" aria-label="Simbolo extra"><title>Simbolo extra</title><use href="#i-extra"/></svg>`;
 }
 const starSvg = on => `<svg class="${on ? 'on' : 'off'}" aria-hidden="true"><use href="#i-star"/></svg>`;
 function symCounts(op){
@@ -1289,15 +1340,16 @@ function heroHTML(){
   const range = from.toLocaleDateString('it-IT', {day:'numeric', month:'long'}) + ' – ' + now.toLocaleDateString('it-IT', {day:'numeric', month:'long', year:'numeric'});
   const parti = [nuovi.length ? `${nuovi.length} ${nuovi.length === 1 ? 'visione nuova' : 'visioni nuove'}` : '', rivisti.length ? `${rivisti.length} ${rivisti.length === 1 ? 'film rivisto' : 'film rivisti'}` : '', recs ? `${recs} ${recs === 1 ? 'recensione' : 'recensioni'}` : ''].filter(Boolean);
   const elenco = parti.length > 1 ? parti.slice(0, -1).join(', ') + ' e ' + parti[parti.length - 1] : parti.join('');
-  const frase = parti.length ? `Questa settimana nel diario: ${elenco}.${top ? ` Il giudizio più alto va a <b>${esc(top.titolo)}</b>.` : ''}` : 'Questa settimana nessuna novità nel diario.';
+  const evid = top ? `<button type="button" class="h-best" data-id="${top.id}">${posterHTML(top, 120, 'ps')}<span class="h-best-tx"><span class="h-best-k">Il giudizio più alto della settimana</span><span class="h-best-t">${esc(top.titolo)}</span><span class="h-best-m"><span class="mono">${top.anno || ''}</span>${starsHTML(top)}</span></span>${svgI('i-dx')}</button>` : `<p class="h-txt">${parti.length ? 'Questa settimana nel diario: ' + elenco + '.' : 'Questa settimana nessuna novità nel diario.'}</p>`;
+  const sid = S.opinione && /^\d{4}-\d{2}-\d{2}$/.test(S.opinione.aggiornata || '') ? S.opinione.aggiornata : '';
   const recent = all.filter(e => actDate(e)).sort((a, b) => actDate(b).localeCompare(actDate(a)) || b.seq - a.seq).slice(0, 6);
   const cards = recent.map(e => { const k = kindOf(e); return `<button class="vcard" data-id="${e.id}">${posterHTML(e, 250, 'vp')}<span class="vk${k === 'Rivisto' ? ' riv' : ''}">${k} · ${esc(dataCorta(actDate(e)))}</span><span class="vt">${esc(e.titolo)}</span><span class="vm"><span class="mono">${e.anno || ''}</span>${starsHTML(e)}</span></button>`; }).join('');
   return `<section class="hero" aria-labelledby="hero-t">
-    <div class="h-top"><div><h2 id="hero-t">Benvenuti in CiNegative Film Room</h2><p class="h-week">Settimana ${esc(range)}</p><p class="h-txt">${frase}</p></div>
+    <div class="h-top"><div class="h-intro"><h2 id="hero-t">Benvenuti in CiNegative Film Room</h2><p class="h-week"><span class="h-dot" aria-hidden="true"></span>Settimana ${esc(range)}</p>${evid}</div>
       <dl class="h-stats"><div><dt>Nuove</dt><dd>${nuovi.length}</dd></div><div><dt>Rivisti</dt><dd>${rivisti.length}</dd></div><div><dt>Recensioni</dt><dd>${recs}</dd></div><div><dt>In archivio</dt><dd>${all.length}</dd></div></dl></div>
     <div class="h-low">${cards ? `<div class="h-car"><div class="h-car-h"><h3>Ultime visioni e revisioni</h3><span class="h-nav" id="car-nav"><button class="x" data-car="-1" aria-label="Scorri indietro">${svgI('i-sx')}</button><button class="x" data-car="1" aria-label="Scorri avanti">${svgI('i-dx')}</button></span></div><div class="car" id="car">${cards}</div></div>` : ''}
       <aside class="h-side"><p>Segui le ultime uscite settimanali e il database aggiornato.</p><p class="h-side-2">Entra nel mondo cinematografico globale.</p>
-        <div class="h-side-l"><a class="btn small" href="https://letterboxd.com/nerodeltanega/" target="_blank" rel="noopener">Segui su Letterboxd ${svgI('i-esterno')}</a><button class="btn small" data-goto-db>Esplora il database</button></div>${S.opinione && S.opinione.testo ? `<div class="h-op"><div class="h-op-h"><h3>Opinione settimanale</h3>${S.opinione.aggiornata ? `<span class="mono">${esc(dataCorta(S.opinione.aggiornata))}</span>` : ''}</div><p>${esc(S.opinione.testo)}</p></div>` : ''}</aside></div>
+        <div class="h-side-l"><button class="btn small" data-goto-db>Esplora il database ${svgI('i-dx')}</button></div>${S.opinione && S.opinione.testo ? `<div class="h-op"><div class="h-op-h"><h3>Opinione settimanale</h3>${S.opinione.aggiornata ? `<span class="mono">${esc(dataCorta(S.opinione.aggiornata))}</span>` : ''}</div><p>${esc(S.opinione.testo)}</p></div>${sid ? `<form class="opv" data-opv="${sid}" autocomplete="off"><label class="sr" for="opv-t">Lascia la tua opinione settimanale</label><input id="opv-t" name="testo" maxlength="300" placeholder="Lascia la tua opinione settimanale…" required><button type="submit" class="btn small primary">Invia</button></form><div class="opv-list" data-opvl="${sid}"></div>` : ''}` : ''}</aside></div>
   </section>`;
 }
 function fct(group, val, label, n, lead=''){
@@ -1438,7 +1490,7 @@ function refreshDetail(first){
       ${e.appunti ? `<section class="sec"><h3>Appunti</h3><div class="note">${esc(e.appunti)}</div></section>` : ''}
       ${(hist || e.rivisto) ? `<section class="sec"><h3>Rivisioni</h3><div class="hist">${e.rivisto && !e.visioni.length ? '<div class="h">Rivisto e rivalutato: lo storico è negli appunti.</div>' : ''}${hist}</div></section>` : ''}
       ${e.data ? `<section class="sec"><h3>Visto il</h3><div class="mono">${esc(e.data)}</div></section>` : ''}
-      ${e.import.length ? `<section class="sec"><h3>Sistemato all’importazione</h3><ul class="plain">${e.import.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>` : ''}
+      ${CAN_EDIT && e.import.length ? `<section class="sec"><h3>Sistemato all’importazione</h3><ul class="plain">${e.import.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>` : ''}
     </div>
     ${CAN_EDIT ? `<div class="sh-foot" id="dfoot">
       <button class="btn danger small" data-act="del">Elimina</button>
@@ -1725,20 +1777,15 @@ function legendaHTML(){
   const altri = [...use.entries()].filter(([k]) => !SYM[k]);
   const del = [...S.entries.values()].filter(e => e.eliminato);
   return `<div class="legend">
-    ${FAMORD.map(f => `<section class="card"><h2>${FAM[f]}</h2><p class="cap">${f === 'premio' ? esc(SYM[PREMIO].ds) + '. Più barattoli, più premio.' : f === 'difetti' ? 'Cosa non funziona.' : f === 'mestiere' ? 'Il lavoro tecnico che colpisce.' : f === 'effetto' ? 'L’effetto che il film fa.' : 'Come rapportarsi al film.'} Ripetere un simbolo ne aumenta l’intensità. Accanto al numero, l’emoji usata nel file Pages.</p>
-      ${SIMBOLI.filter(s => s.f === f).map(s => `<div class="lg-row">${ico(s.k)}<span>${esc(s.n)}</span><span class="n"><span class="pg" title="Come si scrive su Pages">${s.d}</span> ${use.get(s.k) || 0} film</span></div>`).join('')}</section>`).join('')}
+    ${FAMORD.map(f => `<section class="card"><h2>${FAM[f]}</h2><p class="cap">${f === 'premio' ? esc(SYM[PREMIO].ds) + '. Più barattoli, più premio.' : f === 'difetti' ? 'Cosa non funziona.' : f === 'mestiere' ? 'Il lavoro tecnico che colpisce.' : f === 'effetto' ? 'L’effetto che il film fa.' : 'Come rapportarsi al film.'} Ripetere un simbolo ne aumenta l’intensità.</p>
+      ${SIMBOLI.filter(s => s.f === f).map(s => `<div class="lg-row">${ico(s.k)}<span>${esc(s.n)}</span><span class="n">${use.get(s.k) || 0} film</span></div>`).join('')}</section>`).join('')}
     <section class="card"><h2>La scala</h2><p class="cap">Il giudizio a 12 gradini. + e − valgono mezzo gradino, ogni segno in più un decimo; il quadrato verde (capolavoro) vale un gradino sopra le cinque stelle.</p>
       ${SCALA.map((s, i) => `<div class="scale-row"><span style="white-space:nowrap">${starsHTML({stelle:(s.g.match(/★/g) || []).length, verde:s.m.includes('🟩') ? 1 : 0, piu:s.m.includes('➕') ? 1 : 0, meno:s.m.includes('➖') ? 1 : 0})}</span><span>${esc(s.t)}</span><span class="mono muted" style="font-size:12px">${fmt(grado({stelle:(s.g.match(/★/g) || []).length, verde:s.m.includes('🟩') ? 1 : 0, piu:s.m.includes('➕') ? 1 : 0, meno:s.m.includes('➖') ? 1 : 0}))}</span></div>`).join('')}</section>
     <section class="card"><h2>Colori</h2><p class="cap">Colore del titolo = categoria. Colore dell’anno = decennio di uscita.</p>
       ${CATORD.map(c => `<div class="lg-row"><span class="sw" style="width:20px;height:20px;border-radius:5px;background:var(${CAT[c].v})"></span><span>${CAT[c].l}</span><span class="n">${all.filter(e => e.cat === c).length}</span></div>`).join('')}
       ${DECORD.map(d => `<div class="lg-row"><span class="sw" style="width:20px;height:20px;border-radius:5px;background:${DEC[d].c}"></span><span>${DEC[d].l}</span><span class="n">${all.filter(e => e._dec === d).length}</span></div>`).join('')}
-      <div class="lg-row"><span style="color:#b38600;display:inline-flex">${svgI('i-pref')}</span><span>Potrebbe rientrare tra i preferiti in assoluto (una o più) <span class="pg">⭐</span></span><span class="n">${all.filter(e => e.pref).length}</span></div></section>
-    <section class="card"><h2>Uniformato all’importazione</h2><p class="cap">Varianti che nel file originale indicavano lo stesso simbolo.</p>
-      <ul class="plain">${Object.entries(ALIAS).map(([a, b]) => `<li><span class="pg">${a}</span> letto come ${ico(b)} ${esc(SYM[b].n)}</li>`).join('')}
-      <li>Più, meno, capolavoro e preferiti scritti nelle opinioni spostati nel giudizio o nei preferiti (8 voci, segnate nella loro scheda)</li>
-      <li>Un anno scritto 2922 corretto in 2022 (La rete delle illusioni)</li></ul>
-      ${altri.length ? `<p class="cap" style="margin:12px 0 4px">Extra: i simboli in più, usati per dire qualcos’altro. Sul sito compaiono tutti con lo stesso segno ${ico('?')}.</p>${altri.map(([k, n]) => `<div class="lg-row">${ico(k)}<span>Extra <span class="pg">${esc(k)}</span></span><span class="n">${n} film</span></div>`).join('')}` : ''}</section>
-    <section class="card"><h2>Modalità barattolo</h2><p class="cap">Il terzo aspetto del sito, accanto a chiaro e scuro, usa i colori di Beau ha paura (Ari Aster, 2023), ricavati misurando 93 fotogrammi e immagini ufficiali del film. Il barattolo del sito è quello di vernice azzurra che Toni beve nel film.</p><div class="lg-row"><span class="pal-sw" style="background:#12323f"></span><span><b>Blu notte</b> · il cielo del manifesto</span><span class="n">#12323f</span></div><div class="lg-row"><span class="pal-sw" style="background:#287179"></span><span><b>Verde vasca</b> · la vasca da bagno</span><span class="n">#287179</span></div><div class="lg-row"><span class="pal-sw" style="background:#73823e"></span><span><b>Oliva</b> · i campi dello spettacolo nel bosco</span><span class="n">#73823e</span></div><div class="lg-row"><span class="pal-sw" style="background:#80a13e"></span><span><b>Verde pisello</b> · i campi teatrali, la parte metafisica del racconto</span><span class="n">#80a13e</span></div><div class="lg-row"><span class="pal-sw" style="background:#d89436"></span><span><b>Ocra</b> · le luci del palcoscenico nel bosco</span><span class="n">#d89436</span></div><div class="lg-row"><span class="pal-sw" style="background:#f0e8a5"></span><span><b>Crema</b> · la carta dipinta del bosco</span><span class="n">#f0e8a5</span></div><div class="lg-row"><span class="pal-sw" style="background:#d3a68c"></span><span><b>Rosa teatro</b> · i fondali dei campi, in piccole dosi</span><span class="n">#d3a68c</span></div><div class="lg-row"><span class="pal-sw" style="background:#c2aeab"></span><span><b>Rosa cipria</b> · la camera di Toni</span><span class="n">#c2aeab</span></div><div class="lg-row"><span class="pal-sw" style="background:#bf5f17"></span><span><b>Arancio bruciato</b> · gli ombrelloni della crociera</span><span class="n">#bf5f17</span></div><div class="lg-row"><span class="pal-sw" style="background:#0f0b09"></span><span><b>Nero</b> · il buio: un quarto di tutti i fotogrammi</span><span class="n">#0f0b09</span></div><div class="lg-row"><span class="pal-sw" style="background:#01e9ff"></span><span><b>Vernice azzurra</b> · il barattolo «Deluxe» di Toni</span><span class="n">#01e9ff</span></div></section>
+      <div class="lg-row"><span style="color:#b38600;display:inline-flex">${svgI('i-pref')}</span><span>Potrebbe rientrare tra i preferiti in assoluto (una o più stelle)</span><span class="n">${all.filter(e => e.pref).length}</span></div></section>
+    ${altri.length ? `<section class="card"><h2>Simboli extra</h2><p class="cap">Segni usati di rado per dire qualcos’altro: compaiono tutti con lo stesso segno ${ico('?')}.</p>${altri.map(([k, n]) => `<div class="lg-row">${ico(k)}<span>Extra</span><span class="n">${n} film</span></div>`).join('')}</section>` : ''}
     <section class="card"><h2>Locandine</h2><p class="cap">Ogni locandina è un rimando all’immagine su Wikipedia o Wikimedia Commons, trovata abbinando titolo e anno a Wikidata; quando lì manca, la locandina arriva da TMDB (The Movie Database). Un titolo senza immagine mostra una copertina con titolo e anno.</p>
       <div class="lg-row"><span></span><span>Voci con locandina</span><span class="n">${all.filter(e => e.poster).length} su ${all.length}</span></div>
       <div class="lg-row"><span></span><span>Voci con collegamento a Wikipedia</span><span class="n">${all.filter(e => e.wd).length} su ${all.length}</span></div></section>
@@ -1819,7 +1866,7 @@ document.addEventListener('click', ev => {
   }
   if (ds.gotoDb !== undefined) { const d = document.querySelector('.db'); if (d) window.scrollTo({top: d.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth'}); return; }
   if (ds.car) { const c = $('#car'); if (c) c.scrollBy({left: +ds.car * Math.max(180, c.clientWidth * .8), behavior: 'smooth'}); return; }
-  if (ds.id && (t.classList.contains('row') || t.classList.contains('vcard') || t.classList.contains('ptile') || t.classList.contains('prc') || t.closest('.rk'))) { openDetail(ds.id); return; }
+  if (ds.id && (t.classList.contains('row') || t.classList.contains('vcard') || t.classList.contains('h-best') || t.classList.contains('ptile') || t.classList.contains('prc') || t.closest('.rk'))) { openDetail(ds.id); return; }
   if (ds.prc) { const s = $('#pr-strip'); if (s) s.scrollBy({left:+ds.prc * Math.max(200, s.clientWidth * .8), behavior:'smooth'}); return; }
   if (ds.premioDb !== undefined) { UI.sym = PREMIO; UI.sort = 'sym'; UI.limit = 150; render(); const d = $('.db'); if (d) d.scrollIntoView({behavior:'smooth', block:'start'}); return; }
   if (t.id === 'more') { UI.limit += 150; renderList(); return; }
@@ -2203,6 +2250,53 @@ boot();
   }
   const ov = document.getElementById('overlay');
   new MutationObserver(monta).observe(ov, {childList:true});
+
+  /* Opinione settimanale dei visitatori: settimane/<data dell'opinione>/opinioni */
+  const OPV = {};      // per settimana: {lista, quando, tutte}
+  async function caricaOp(sid){
+    const j = await fetch(`${FS}/settimane/${sid}/opinioni?pageSize=300&orderBy=creato`).then(r => r.ok ? r.json() : Promise.reject());
+    const o = OPV[sid] || (OPV[sid] = {tutte:false});
+    o.lista = (j.documents || []).map(d => ({id:d.name.split('/').pop(), nome:(d.fields.nome || {}).stringValue || '', testo:(d.fields.testo || {}).stringValue || '', uid:(d.fields.uid || {}).stringValue || ''})).reverse();
+    o.quando = Date.now();
+  }
+  function disegnaOp(sid){
+    const el = document.querySelector(`.opv-list[data-opvl="${sid}"]`), o = OPV[sid]; if (!el || !o || !o.lista) return;
+    const uid = sess && sess.uid, vis = o.tutte ? o.lista : o.lista.slice(0, 3);
+    el.innerHTML = vis.map(x => `<div class="opv-it"><b>${esc(x.nome || 'Anonimo')}</b> · ${esc(x.testo)}${uid && x.uid === uid ? `<button type="button" data-opdel="${esc(x.id)}">Elimina</button>` : ''}</div>`).join('')
+      + (o.lista.length > 3 ? `<button type="button" class="opv-tutte" data-optutte>${o.tutte ? 'Mostra meno' : 'Mostra tutte (' + o.lista.length + ')'}</button>` : '');
+  }
+  function montaOp(){
+    const f = document.querySelector('.opv[data-opv]'); if (!f || f.dataset.montato) return;
+    f.dataset.montato = '1'; const sid = f.dataset.opv;
+    if (OPV[sid] && OPV[sid].lista) disegnaOp(sid);
+    if (!OPV[sid] || !OPV[sid].quando || Date.now() - OPV[sid].quando > 60000) caricaOp(sid).then(() => disegnaOp(sid), () => {});
+  }
+  const mainEl = document.querySelector('main');
+  if (mainEl) { new MutationObserver(montaOp).observe(mainEl, {childList:true}); montaOp(); }
+  document.addEventListener('submit', async ev => {
+    const f = ev.target; if (!f.matches || !f.matches('.opv')) return;
+    ev.preventDefault();
+    const sid = f.dataset.opv, testo = f.testo.value.trim().slice(0, 300), b = f.querySelector('[type=submit]');
+    if (!testo) return;
+    const ultimo = +(LS('cnr-ultimo') || 0); if (Date.now() - ultimo < 20000) { toast('Un attimo prima della prossima opinione'); return; }
+    b.disabled = true; b.textContent = 'Invio…';
+    try {
+      const s = await token(), id = idCasuale(), nome = (LS('cnr-nome') || '').slice(0, 40);
+      await commit([{update:{name:`${DOCS}/settimane/${sid}/opinioni/${id}`, fields:{nome:{stringValue:nome}, testo:{stringValue:testo}, uid:{stringValue:s.uid}}}, updateTransforms:[{fieldPath:'creato', setToServerValue:'REQUEST_TIME'}], currentDocument:{exists:false}}]);
+      LS('cnr-ultimo', String(Date.now()));
+      const o = OPV[sid] || (OPV[sid] = {tutte:false, lista:[]}); (o.lista = o.lista || []).unshift({id, nome, testo, uid:s.uid});
+      f.testo.value = ''; disegnaOp(sid); toast('Opinione pubblicata');
+    } catch (e) { toast('Opinione non inviata: riprova tra poco', true); }
+    b.disabled = false; b.textContent = 'Invia';
+  });
+  document.addEventListener('click', async ev => {
+    const t = ev.target.closest && ev.target.closest('[data-optutte],[data-opdel]'); if (!t) return;
+    const f = document.querySelector('.opv[data-opv]'); if (!f) return; const sid = f.dataset.opv, o = OPV[sid]; if (!o) return;
+    if (t.dataset.optutte !== undefined) { o.tutte = !o.tutte; disegnaOp(sid); return; }
+    t.disabled = true;
+    try { await commit([{delete:`${DOCS}/settimane/${sid}/opinioni/${t.dataset.opdel}`}]); o.lista = o.lista.filter(x => x.id !== t.dataset.opdel); disegnaOp(sid); toast('Opinione eliminata'); }
+    catch (e) { t.disabled = false; toast('Non eliminata: riprova tra poco', true); }
+  });
 
   document.addEventListener('input', ev => { const t = ev.target; if (t && t.name === 'testo' && t.closest('.soc-form')) t.closest('.soc-form').querySelector('.soc-c').textContent = t.value.length + '/800'; });
   document.addEventListener('submit', async ev => {

@@ -468,8 +468,10 @@ footer.site a{color:inherit}
 .ptile.out .vp{opacity:.82}
 .ptile.out .vp img{filter:grayscale(.35)}
 .ptile.out .vt{color:var(--ink-2);font-weight:500}
-.ptile .fuori{font:500 9.5px var(--f-mono);text-transform:uppercase;color:var(--ink-3);display:inline-flex;align-items:center;gap:3px}
-.ptile .fuori .ic{width:11px;height:11px}
+.ptile .fuori{font:500 9.5px var(--f-mono);text-transform:uppercase;color:var(--ink-3);display:block;line-height:1.3;letter-spacing:.01em}
+.ptile .fuori .ic{width:10px;height:10px;vertical-align:-1px;margin-left:2px}
+.ls-tools .seg{height:auto;min-height:36px;max-width:100%}
+.ls-tools .seg button{white-space:normal;line-height:1.2;padding:7px 12px;text-align:left}
 .sec .lsl{display:flex;flex-wrap:wrap;gap:6px}
 .tag.lk{cursor:pointer;background:var(--surface);font:inherit;font-size:12px;color:var(--ink)}
 .tag.lk:hover{border-color:var(--ink-3)}
@@ -1682,7 +1684,7 @@ function classificheHTML(){
     return `<section class="card rk"><div class="rk-head"><div style="min-width:0"><h2>${esc(c.nome)}</h2><p class="cap">${c.voci.length} titoli</p></div>
       ${CAN_EDIT ? `<button class="btn small" data-cls-edit="${ci}">${ed ? 'Fatto' : 'Modifica'}</button>` : ''}</div>
       <ol>${c.voci.map((v, vi) => { const e = v.rif ? S.entries.get(v.rif) : null; return `<li><span class="p">${vi + 1}</span>${posterHTML(e || {titolo:v.titolo, poster:v.poster || '', poster_w:v.poster_w || 0})}
-        <span class="nm">${e && !e.eliminato ? `<button data-id="${e.id}">${esc(v.titolo)}</button>` : esc(v.titolo)}${!e ? ' <span class="muted" style="font-size:12px">· non nel diario</span>' : ''}</span>
+        <span class="nm">${e && !e.eliminato ? `<button data-id="${e.id}">${esc(v.titolo)}</button>` : esc(v.titolo)}${!e ? ' <span class="muted" style="font-size:12px">· film visto ma non recensito nel diario</span>' : ''}</span>
         ${ed ? `<span class="ed"><button data-cls-mv="${ci},${vi},-1" aria-label="Sposta su" ${vi === 0 ? 'disabled' : ''}>↑</button><button data-cls-mv="${ci},${vi},1" aria-label="Sposta giù" ${vi === c.voci.length - 1 ? 'disabled' : ''}>↓</button><button data-cls-rm="${ci},${vi}" aria-label="Togli">×</button></span>` : `<span class="s">${e ? starsHTML(e) : ''}</span>`}</li>`; }).join('')}</ol>
       ${ed ? `<div class="addrow"><label class="sr" for="cls-add-${ci}">Aggiungi titolo</label><input id="cls-add-${ci}" list="dl-titles" placeholder="Aggiungi un titolo del diario"><button class="btn small" data-cls-add="${ci}">Aggiungi</button></div>
         <div class="addrow"><button class="btn small danger" data-cls-del="${ci}">Elimina classifica</button></div>` : ''}
@@ -1745,7 +1747,7 @@ function listeHTML(){
     </a>`;
   }).join('');
   return `<header class="ls-head"><div><p class="ls-kick">Le liste di NeroDeltaNegativo su Letterboxd</p><h2>Film accomunati da…</h2>
-      <p class="ls-sub">Raccolte tematiche: ogni lista mette insieme film legati da un filo comune. I titoli presenti nel diario portano giudizio, simboli e recensione; gli altri rimandano alla scheda su Letterboxd.</p></div>
+      <p class="ls-sub">Raccolte tematiche: ogni lista mette insieme film legati da un filo comune. I titoli presenti nel diario portano giudizio, simboli e recensione; i film visti ma non recensiti nel diario rimandano alla scheda su Letterboxd.</p></div>
     <div class="ls-meta"><dl class="ls-nums"><div><dt>Liste</dt><dd>${tutte.length}</dd></div><div><dt>Film</dt><dd>${film.length}</dd></div><div><dt>Nel diario</dt><dd>${dentro}</dd></div></dl>
       <a class="btn small" href="${esc(S.liste.profilo || 'https://letterboxd.com/nerodeltanega/lists/')}" target="_blank" rel="noopener">Liste su Letterboxd ${svgI('i-esterno')}</a></div></header>
     <div class="ls-grid">${cards}</div>
@@ -1767,14 +1769,14 @@ function listaHTML(L){
   const tiles = v.map(x => {
     if (x.e) { const e = x.e; return `<button class="ptile" data-id="${e.id}">${posterHTML(e, 250, 'vp')}<span class="vt">${esc(e.titolo)}</span><span class="vm"><span class="mono">${e.anno || ''}</span>${starsHTML(e)}</span></button>`; }
     const f = x.f;
-    return `<a class="ptile out" href="https://letterboxd.com/film/${encodeURIComponent(x.s)}/" target="_blank" rel="noopener" title="Non nel diario: apri su Letterboxd">${posterHTML(f, 250, 'vp')}<span class="vt">${esc(f.titolo)}</span><span class="vm"><span class="mono">${f.anno || ''}</span></span><span class="fuori">Fuori dal diario ${svgI('i-esterno')}</span></a>`;
+    return `<a class="ptile out" href="https://letterboxd.com/film/${encodeURIComponent(x.s)}/" target="_blank" rel="noopener" title="Film visto ma non recensito nel diario: apri su Letterboxd">${posterHTML(f, 250, 'vp')}<span class="vt">${esc(f.titolo)}</span><span class="vm"><span class="mono">${f.anno || ''}</span></span><span class="fuori">Film visto ma non recensito nel diario ${svgI('i-esterno')}</span></a>`;
   }).join('');
   const seg = (val, lab, n) => `<button data-lsf="${val}" aria-pressed="${UI.lsf === val}">${lab} <span class="mono muted">${n}</span></button>`;
   const opts = [['lista', 'Ordine della lista'], ['giudizio', 'Giudizio'], ['anno-desc', 'Anno, dal più recente'], ['anno-asc', 'Anno, dal più vecchio'], ['titolo', 'Titolo A–Z']];
   return `<header class="ls-head"><div><p class="ls-kick"><a href="#liste">${svgI('i-sx')} Film accomunati da…</a></p><h2>${esc(L.nome)}</h2>${L.descr ? `<p class="ls-sub">${esc(L.descr)}</p>` : ''}</div>
     <div class="ls-meta"><dl class="ls-nums"><div><dt>Film</dt><dd>${st.n}</dd></div><div><dt>Nel diario</dt><dd>${st.dentro}</dd></div>${st.media !== null ? `<div><dt>Media stelle</dt><dd>${fmt(st.media)}<small>★</small></dd></div>` : ''}</dl>
       <a class="btn small" href="${lbLista(L.slug)}" target="_blank" rel="noopener">Lista su Letterboxd ${svgI('i-esterno')}</a></div></header>
-  <div class="ls-tools"><div class="seg" role="group" aria-label="Quali film">${seg('tutti', 'Tutti', st.n)}${seg('dentro', 'Nel diario', st.dentro)}${seg('fuori', 'Fuori dal diario', st.n - st.dentro)}</div>
+  <div class="ls-tools"><div class="seg" role="group" aria-label="Quali film">${seg('tutti', 'Tutti', st.n)}${seg('dentro', 'Nel diario', st.dentro)}${seg('fuori', 'Film visti ma non recensiti nel diario', st.n - st.dentro)}</div>
     <label class="sr" for="lss">Ordina</label><select id="lss" class="sel">${opts.map(([k, l]) => `<option value="${k}" ${UI.lss === k ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
 </div>
   ${tiles ? `<div class="pgrid">${tiles}</div>` : '<p class="muted">Nessun film con questo filtro.</p>'}`;
@@ -1799,7 +1801,7 @@ function legendaHTML(){
     <section class="card"><h2>Locandine</h2><p class="cap">Ogni locandina è un rimando all’immagine su Wikipedia o Wikimedia Commons, trovata abbinando titolo e anno a Wikidata; quando lì manca, la locandina arriva da TMDB (The Movie Database). Un titolo senza immagine mostra una copertina con titolo e anno.</p>
       <div class="lg-row"><span></span><span>Voci con locandina</span><span class="n">${all.filter(e => e.poster).length} su ${all.length}</span></div>
       <div class="lg-row"><span></span><span>Voci con collegamento a Wikipedia</span><span class="n">${all.filter(e => e.wd).length} su ${all.length}</span></div></section>
-    ${S.lb && (S.lb.non_abbinate || []).length ? `<section class="card" style="grid-column:1/-1"><h2>Recensioni senza voce nel diario</h2><p class="cap">Film recensiti su Letterboxd ma assenti dal diario. ${CAN_EDIT ? 'Con “Aggiungi al diario” si crea la voce con la recensione già dentro: restano da mettere solo stelle e simboli.' : ''}</p>
+    ${S.lb && (S.lb.non_abbinate || []).length ? `<section class="card" style="grid-column:1/-1"><h2>Film visti ma non recensiti nel diario</h2><p class="cap">Hanno una recensione su Letterboxd ma non ancora una voce nel diario. ${CAN_EDIT ? 'Con “Aggiungi al diario” si crea la voce con la recensione già dentro: restano da mettere solo stelle e simboli.' : ''}</p>
       ${S.lb.non_abbinate.slice().sort((a, b) => (b.data || '').localeCompare(a.data || '')).map(r => `<details class="lbx"><summary><b>${esc(r.titolo_lb)}</b><span class="muted mono">${r.anno_lb || ''}</span><span class="muted">· ${esc(fmtData(r.data))}</span></summary>${revHTML(r)}${CAN_EDIT ? `<div style="margin-top:8px"><button class="btn small primary" data-lb-add="${esc(r.id)}">Aggiungi al diario</button></div>` : ''}</details>`).join('')}</section>` : ''}
     <section class="card"><h2>Esporta</h2><p class="cap">Una copia completa del diario: CSV per Numbers o Excel, JSON come backup.</p>
       <div class="frow"><button class="btn" data-export="csv">Scarica CSV</button><button class="btn" data-export="json">Scarica JSON</button></div>

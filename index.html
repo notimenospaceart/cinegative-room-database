@@ -958,6 +958,7 @@ button.altro-v{border:0;border-top:1px solid var(--line);background:none;width:1
 .pz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
 .pz{display:flex;flex-direction:column;gap:6px}
 .pz-k{margin:0;font:600 10.5px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.pz-k .pz-can{width:15px;height:15px;vertical-align:-3px}
 /* caricamento più leggero: le righe fuori schermo si disegnano quando servono */
 #list .row{content-visibility:auto;contain-intrinsic-size:auto 74px}
 .premio,footer.site{content-visibility:auto;contain-intrinsic-size:auto 320px}
@@ -1056,7 +1057,7 @@ footer.site{contain-intrinsic-size:auto 60px}
   <a href="#anno" id="f-anno" hidden></a>
   <a href="#opinioni">Opinioni passate</a>
   <a href="#rassegne" id="f-rassegne" hidden>Rassegne</a>
-  <a href="#premi" id="f-premi" hidden>Premi barattolo</a>
+  <a href="#premi" id="f-premi" hidden>I migliori dell’anno</a>
   <a href="https://letterboxd.com/nerodeltanega/" target="_blank" rel="noopener">Letterboxd</a>
   <a href="feed.xml">Feed RSS</a>
   <a href="#" id="author-link" style="margin-left:auto"></a>
@@ -1086,7 +1087,7 @@ if(on&&window.cnrAuthor.dirty()){var r=document.createElement('a');r.href='#';r.
     <a class="altro-v" href="#statistiche" data-altro-v="statistiche"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Statistiche</a>
     <a class="altro-v" href="#legenda" data-altro-v="legenda"><svg class="ic" aria-hidden="true"><use href="#i-filtri"/></svg>Legenda</a>
     <a class="altro-v" href="#rassegne" id="altro-rassegne" data-altro-v="rassegne" hidden><svg class="ic" aria-hidden="true"><use href="#i-liste"/></svg>Rassegne</a>
-    <a class="altro-v" href="#premi" id="altro-premi" data-altro-v="premi" hidden><svg class="ic" aria-hidden="true"><use href="#i-coppa"/></svg>Premi barattolo</a>
+    <a class="altro-v" href="#premi" id="altro-premi" data-altro-v="premi" hidden><svg class="ic" aria-hidden="true"><use href="#i-coppa"/></svg>I migliori dell’anno</a>
     <a class="altro-v" href="#registi" data-altro-v="registi"><svg class="ic" aria-hidden="true"><use href="#i-regia"/></svg>Registi</a>
     <a class="altro-v" href="#anno" id="altro-anno" data-altro-v="anno" hidden><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><span>Il riepilogo dell’anno</span></a>
     <a class="altro-v" href="#opinioni" data-altro-v="opinioni"><svg class="ic" aria-hidden="true"><use href="#i-fumetto"/></svg>Opinioni passate</a>
@@ -2010,7 +2011,7 @@ function listaHTML(L){
 function normT(s){ return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
 function aggiornato(){ const xs = [S.sito && S.sito.aggiornato, S.opinione && S.opinione.aggiornata, ...live().map(actDate)].map(d10).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x)).sort(); return xs.pop() || ''; }
 function titoloVista(){
-  const T = {rassegne:'Rassegne', premi:'Premi barattolo', statistiche:'Statistiche', classifiche:'Classifiche', registi:'Registi', liste:'Film accomunati da…', legenda:'Legenda', opinioni:'Opinioni settimanali', progetto:'Il progetto'};
+  const T = {rassegne:'Rassegne', premi:'I migliori dell’anno', statistiche:'Statistiche', classifiche:'Classifiche', registi:'Registi', liste:'Film accomunati da…', legenda:'Legenda', opinioni:'Opinioni settimanali', progetto:'Il progetto'};
   let t = T[UI.view] || '';
   if (UI.view === 'classifiche' && UI.cls) { const c = (S.classifiche || []).find(x => clsSlug(x.nome) === UI.cls); if (c) t = 'Classifica ' + c.nome; }
   if (UI.view === 'liste' && UI.lista && S.liste) { const L = S.liste.liste.find(x => x.slug === UI.lista); if (L) t = L.nome; }
@@ -2133,7 +2134,7 @@ function annoHTML(){
   const sw = A.length > 1 ? `<nav class="yr-sw" aria-label="Anni">${A.map(x => `<a href="#anno/${x.y}"${x.y === Y.y ? ' aria-current="page"' : ''}>${x.y}</a>`).join('')}</nav>` : '';
   const finito = Y.a !== Infinity;
   return `<header class="ls-head"><div><p class="ls-kick">Riepilogo dell’anno</p><h2>Il ${Y.y} in CiNegative</h2>
-      ${premiAnno(Y.y) ? `<p style="margin:10px 0 0"><a class="btn small" href="#premi/${Y.y}">${canImg('pz-can')} I premi barattolo ${Y.y}</a></p>` : ''}
+      ${premiAnno(Y.y) ? `<p style="margin:10px 0 0"><a class="btn small" href="#premi/${Y.y}">${svgI('i-coppa')} I migliori del ${Y.y}</a></p>` : ''}
       <p class="ls-sub">${N} visioni ${finito ? `dell’anno, dalla voce n° ${Y.da} alla n° ${Y.a}` : `da gennaio a oggi, dalla voce n° ${Y.da} in poi`}.</p>${sw}</div></header>
   <div class="summary">
     <div class="tile"><div class="v">${N}</div><div class="l">visioni</div></div>
@@ -2230,7 +2231,7 @@ function cercaRes(q){
   const n = normT(q).trim();
   if (!n) {
     const A = anniDisponibili(), y = A.length ? A[A.length - 1].y : null;
-    const pag = [...(rassegne().length ? [['rassegne', 'Rassegne']] : []), ...(anniPremi().length ? [['premi/' + anniPremi().slice(-1)[0], 'Premi barattolo']] : []), ['registi', 'Registi'], ...(y ? [['anno/' + y, 'Il ' + y + ' in CiNegative']] : []), ['classifiche', 'Classifiche'], ['liste', 'Film accomunati da…'], ['statistiche', 'Statistiche'], ['opinioni', 'Opinioni passate'], ['legenda', 'Legenda'], ['progetto', 'Il progetto']];
+    const pag = [...(rassegne().length ? [['rassegne', 'Rassegne']] : []), ...(anniPremi().length ? [['premi/' + anniPremi().slice(-1)[0], 'I migliori dell’anno']] : []), ['registi', 'Registi'], ...(y ? [['anno/' + y, 'Il ' + y + ' in CiNegative']] : []), ['classifiche', 'Classifiche'], ['liste', 'Film accomunati da…'], ['statistiche', 'Statistiche'], ['opinioni', 'Opinioni passate'], ['legenda', 'Legenda'], ['progetto', 'Il progetto']];
     box.innerHTML = `<div class="cr-g"><h4>Pagine</h4><div class="cr-chips">${pag.map(([h, l]) => `<button type="button" class="cr-chip" data-gohash="${esc(h)}">${esc(l)}</button>`).join('')}</div></div>`;
     return;
   }
@@ -2254,7 +2255,7 @@ function cercaRes(q){
   box.innerHTML = html || `<p class="cr-vuoto">Nessun risultato per “${esc(q.trim())}”.</p>`;
 }
 
-/* ---------- Film del giorno, filtri per paese e durata, rassegne, premi barattolo ---------- */
+/* ---------- Film del giorno, filtri per paese e durata, rassegne, i migliori dell'anno ---------- */
 var DURL = {a:'Meno di 1 h 30', b:'Da 1 h 30 a 2 h', c:'Da 2 h a 2 h 30', d:'Oltre 2 h 30'};
 function paesiDi(e){ const s = schedaDi(e); return s && s.p ? s.p.slice(0, 3).map(q => PAESE_CORTO[q] || nomeWD(q)).filter(Boolean) : []; }
 function durDi(e){ const s = schedaDi(e); if (!s || !s.d || e.tipo === 'serie') return '-'; return s.d < 90 ? 'a' : s.d < 120 ? 'b' : s.d < 150 ? 'c' : 'd'; }
@@ -2309,15 +2310,15 @@ function rassegneHTML(){
 
 function premiHTML(){
   const anni = anniPremi();
-  if (!anni.length) return stateHTML('Premi non ancora assegnati', 'I premi barattolo compaiono qui quando vengono pubblicati.');
+  if (!anni.length) return stateHTML('Ancora da scegliere', 'I migliori dell’anno compaiono qui quando vengono pubblicati.');
   const y = anni.includes(String(UI.sub)) ? String(UI.sub) : anni[anni.length - 1];
   const P = premiAnno(y);
   const sw = anni.length > 1 ? `<nav class="yr-sw" aria-label="Anni">${anni.map(a => `<a href="#premi/${a}"${a === y ? ' aria-current="page"' : ''}>${a}</a>`).join('')}</nav>` : '';
   const premi = (P.premi || []).filter(p => p.titolo);
-  return `<header class="ls-head pz-head"><div><p class="ls-kick">${canImg('pz-can')} Premi barattolo</p><h2>I premi barattolo ${y}</h2><p class="ls-sub">La top 10 dell’anno e i premi, scelti da Ethan.</p>${sw}</div>
+  return `<header class="ls-head pz-head"><div><p class="ls-kick">${svgI('i-coppa')} I migliori dell’anno</p><h2>I migliori del ${y}</h2><p class="ls-sub">I 5 film migliori dell’anno e i premi, scelti da Ethan.</p>${sw}</div>
     ${anniDisponibili().some(x => String(x.y) === y) ? `<div class="ls-meta"><a class="btn small" href="#anno/${y}">Il ${y} in CiNegative ›</a></div>` : ''}</header>
-    ${(P.top || []).length ? `<h3 class="yr-h">La top 10 del ${y}</h3><div class="pgrid num">${P.top.map((v, i) => tileVoce(v, i)).join('')}</div>` : ''}
-    ${premi.length ? `<h3 class="yr-h">I premi</h3><div class="pz-grid">${premi.map(p => `<div class="pz"><p class="pz-k">${esc(p.nome)}</p>${tileVoce(p)}</div>`).join('')}</div>` : ''}`;
+    ${(P.top || []).length ? `<h3 class="yr-h">I 5 migliori del ${y}</h3><div class="pgrid num">${P.top.map((v, i) => tileVoce(v, i)).join('')}</div>` : ''}
+    ${premi.length ? `<h3 class="yr-h">I premi</h3><div class="pz-grid">${premi.map(p => `<div class="pz"><p class="pz-k">${/barattolo/i.test(p.nome) ? canImg('pz-can') + ' ' : ''}${esc(p.nome)}</p>${tileVoce(p)}</div>`).join('')}</div>` : ''}`;
 }
 
 /* ---------- Legenda ---------- */

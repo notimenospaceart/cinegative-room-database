@@ -761,6 +761,10 @@ img.ic-can{display:inline-block;width:auto;height:18px;flex:none;vertical-align:
 .h-best-m{display:flex;align-items:center;gap:8px}
 .h-best-m .mono{font-size:12px;color:var(--ink-3)}
 .h-best > .ic{width:16px;height:16px;color:var(--ink-3);flex:none}
+.h-entra{margin-top:0;max-width:none;padding:11px 12px 11px 14px}
+.h-entra .h-best-k{line-height:1.4}
+.h-entra .h-best-t{white-space:normal;margin-top:2px}
+.h-entra .h-best-m{margin-top:1px}
 @media (max-width:760px){
   .h-stats dt{font-size:9px;letter-spacing:.05em;white-space:nowrap}
   .h-side > p{font-size:15px}
@@ -778,7 +782,7 @@ img.ic-can{display:inline-block;width:auto;height:18px;flex:none;vertical-align:
 :root[data-theme="barattolo"] .h-stats > div:nth-child(2){border-top-color:#e0a76a}
 :root[data-theme="barattolo"] .h-stats > div:nth-child(3){border-top-color:#95543d}
 :root[data-theme="barattolo"] .h-dot{background:#81a655}
-:root[data-theme="barattolo"] .h-best{background:linear-gradient(90deg,rgba(129,166,85,.16),rgba(129,166,85,0) 70%),var(--surface-2)}
+:root[data-theme="barattolo"] .h-best,:root[data-theme="barattolo"] .h-entra{background:linear-gradient(90deg,rgba(129,166,85,.16),rgba(129,166,85,0) 70%),var(--surface-2)}
 :root[data-theme="barattolo"] .premio{background:linear-gradient(180deg,rgba(189,206,216,.3),rgba(189,206,216,0) 120px),var(--surface)}
 :root[data-theme="barattolo"] .like[aria-pressed="true"]{color:#8a4a52;border-color:#d2a9a4;background:#f6e9e6}
 :root[data-theme="barattolo"] header.top::after{background:linear-gradient(90deg,#0f0b09 0 8%,#12323f 8% 17%,#287179 17% 25%,#bdced8 25% 34%,#59752d 34% 42%,#80a13e 42% 54%,#e0a76a 54% 62%,#f0e8a5 62% 71%,#b37f71 71% 74%,#95543d 74% 87%,#bf5f17 87% 100%)}
@@ -1355,8 +1359,7 @@ function heroHTML(){
     <div class="h-top"><div class="h-intro"><h2 id="hero-t">Benvenuti in CiNegative Film Room</h2><p class="h-week"><span class="h-dot" aria-hidden="true"></span>Settimana ${esc(range)}</p>${evid}</div>
       <dl class="h-stats"><div><dt>Nuove</dt><dd>${nuovi.length}</dd></div><div><dt>Rivisti</dt><dd>${rivisti.length}</dd></div><div><dt>Recensioni</dt><dd>${recs}</dd></div><div><dt>In archivio</dt><dd>${all.length}</dd></div></dl></div>
     <div class="h-low">${cards ? `<div class="h-car"><div class="h-car-h"><h3>Ultime visioni e revisioni</h3><span class="h-nav" id="car-nav"><button class="x" data-car="-1" aria-label="Scorri indietro">${svgI('i-sx')}</button><button class="x" data-car="1" aria-label="Scorri avanti">${svgI('i-dx')}</button></span></div><div class="car" id="car">${cards}</div></div>` : ''}
-      <aside class="h-side"><p>Segui le ultime uscite settimanali e il database aggiornato.</p><p class="h-side-2">Entra nel mondo cinematografico globale.</p>
-        <div class="h-side-l"><button class="btn small" data-goto-db>Esplora il database ${svgI('i-dx')}</button></div>${S.opinione && S.opinione.testo ? `<div class="h-op"><div class="h-op-h"><h3>Opinione settimanale</h3>${S.opinione.aggiornata ? `<span class="mono">${esc(dataCorta(S.opinione.aggiornata))}</span>` : ''}</div><p>${esc(S.opinione.testo)}</p></div>${sid ? `<form class="opv" data-opv="${sid}" autocomplete="off"><label class="sr" for="opv-t">Lascia la tua opinione settimanale</label><input id="opv-t" name="testo" maxlength="300" placeholder="Lascia la tua opinione settimanale…" required><button type="submit" class="btn small primary">Invia</button></form><div class="opv-list" data-opvl="${sid}"></div>` : ''}` : ''}</aside></div>
+      <aside class="h-side"><button type="button" class="h-best h-entra" data-goto-db><span class="h-best-tx"><span class="h-best-k">Segui le ultime uscite settimanali e il database aggiornato.</span><span class="h-best-t">Entra nel mondo cinematografico globale.</span><span class="h-best-m"><span class="mono">Esplora il database</span></span></span>${svgI('i-dx')}</button>${S.opinione && S.opinione.testo ? `<div class="h-op"><div class="h-op-h"><h3>Opinione settimanale</h3>${S.opinione.aggiornata ? `<span class="mono">${esc(dataCorta(S.opinione.aggiornata))}</span>` : ''}</div><p>${esc(S.opinione.testo)}</p></div>${sid ? `<form class="opv" data-opv="${sid}" autocomplete="off"><label class="sr" for="opv-t">Lascia la tua opinione settimanale</label><input id="opv-t" name="testo" maxlength="300" placeholder="Lascia la tua opinione settimanale…" required><button type="submit" class="btn small primary">Invia</button></form><div class="opv-list" data-opvl="${sid}"></div>` : ''}` : ''}</aside></div>
   </section>`;
 }
 function fct(group, val, label, n, lead=''){

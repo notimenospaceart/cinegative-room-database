@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#dde0d7">
-<script>try{if(localStorage.getItem("cnr-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<script>try{var t=localStorage.getItem("cnr-theme");if(t==="dark"||t==="barattolo")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <title>CiNegative Film Room Database</title>
 <meta name="description" content="CiNegative Film Room Database: il diario dei film visti, con giudizi, simboli, locandine e recensioni. Creato da Ethan.">
 <meta property="og:title" content="CiNegative Film Room Database">
@@ -595,6 +595,132 @@ img.ic-can{display:inline-block;width:auto;height:18px;flex:none;vertical-align:
   42%,46%{text-shadow:0 0 2px rgba(1,233,255,.35),0 0 5px rgba(1,233,255,.2),0 0 0 transparent}
   70%{text-shadow:0 0 4px rgba(1,233,255,.85),0 0 12px rgba(1,233,255,.6),0 0 24px rgba(1,233,255,.4)}}
 @media (prefers-reduced-motion:reduce){.brand .sub{animation:none}}
+/* ===== B: modalità barattolo · palette di Beau ha paura (A24, 2023) ===== */
+:root[data-theme="barattolo"]{
+  --bg:#ebe4c6; --surface:#f8f3df; --surface-2:#f2ecd4; --surface-3:#e3d9b7; --ink:#12323f; --ink-2:#2f4a52; --ink-3:#66594f;
+  --line:#d9cea8; --line-2:#c3b58a; --accent:#a3461b; --accent-ink:#fffaf0; --accent-soft:#f3dcc6; --bar:#73823e; --track:#ded3ae;
+  --focus:#287179; --ok:#5d6e2c; --cap:#73823e;
+  --fam-mestiere:#55652a; --fam-effetto:#8a4f6a; --fam-rapporto:#7a5340; --fam-difetti:#a3461b; --fam-extra:#66594f; --fam-premio:#1f7f8a;
+  --shadow:0 18px 50px rgba(18,50,63,.22);
+}
+:root[data-theme="barattolo"] body::before{background:#12323f}
+:root[data-theme="barattolo"] header.top,:root[data-theme="barattolo"] .bnav{
+  --surface:#12323f; --ink:#f0e8a5; --ink-2:#dcd3a6; --ink-3:#a8bab4; --line:#24474f; --line-2:#3b5f66; --accent:#d89436; --focus:#f0e8a5;
+  background:#12323f; border-color:#0b2530; color:#f0e8a5}
+:root[data-theme="barattolo"] header.top::after{background:linear-gradient(90deg,#0f0b09 0 12%,#12323f 12% 24%,#287179 24% 36%,#73823e 36% 48%,#d89436 48% 60%,#f0e8a5 60% 72%,#c2aeab 72% 84%,#bf5f17 84% 100%)}
+:root[data-theme="barattolo"] .brand .logo{color:#d89436}
+:root[data-theme="barattolo"] .brand .sub{color:#f4fdff}
+:root[data-theme="barattolo"] .hero{border-color:#c3b58a}
+.pal-sw{width:18px;height:18px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+
+/* aspetto: chiara · scura · barattolo */
+.tema{flex:none;display:inline-flex;align-items:center;gap:2px;padding:2px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.tema button{display:grid;place-items:center;width:30px;height:28px;border:0;border-radius:4px;background:none;color:var(--ink-3);padding:0}
+.tema button:hover{color:var(--ink)}
+.tema button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.tema .tema-can{width:17px;height:auto;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.tema button[aria-pressed="true"] .tema-can{filter:drop-shadow(0 0 3px rgba(1,233,255,.9))}
+.tema.grande{width:100%;display:grid;grid-template-columns:repeat(3,1fr);padding:3px}
+.tema.grande button{width:auto;height:40px}
+.tema.grande .ic{width:20px;height:20px}
+.tema.grande .tema-can{width:22px}
+
+/* ===== A: opinione settimanale in un riquadro semplice ===== */
+.h-op{margin-top:16px;padding:12px 14px 13px;border:2px solid var(--ink);border-radius:0;background:var(--surface)}
+.h-op-h{margin-bottom:7px}
+.h-op h3{font-size:12px;letter-spacing:.12em;color:var(--accent)}
+.h-op p{font-size:14px;color:var(--ink)}
+
+/* ===== D: like e commenti ===== */
+.rev-f{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.rev-f .rev-l{margin-top:0}
+.like{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink-2);font:500 12.5px var(--f-body)}
+.like:hover{border-color:var(--ink-3)}
+.like .ic{width:15px;height:15px}
+.like[aria-pressed="true"]{color:#c2255c;border-color:#e8a4bd;background:#fdf0f4}
+.like[aria-pressed="true"] .ic{fill:currentColor}
+:root[data-theme="dark"] .like[aria-pressed="true"]{background:#3a1724;border-color:#7a3550;color:#ff8fb6}
+.like .lk-n:empty{display:none}
+.like .lk-n{font-family:var(--f-mono);font-weight:600}
+.like[disabled]{opacity:.6}
+.soc h3{display:flex;align-items:center;gap:6px}
+.soc h3 .ic{width:14px;height:14px}
+.soc-n{font-family:var(--f-mono);color:var(--ink-3)}
+.soc-list{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.soc-st{margin:0;font-size:13px}
+.cm{border-left:3px solid var(--line-2);padding:2px 0 2px 11px}
+.cm-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:12.5px}
+.cm-h b{font-weight:600}
+.cm-h .mono{font-size:11px;color:var(--ink-3)}
+.cm-h button{margin-left:auto;border:0;background:none;color:var(--ink-3);font-size:11.5px;text-decoration:underline;padding:0}
+.cm p{margin:3px 0 0;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.soc-form{display:flex;flex-direction:column;gap:7px}
+.soc-form input,.soc-form textarea{width:100%;border:1px solid var(--line-2);border-radius:var(--r);background:var(--surface);padding:8px 10px;font-size:14px;resize:vertical}
+.soc-form input:focus,.soc-form textarea:focus{outline:2px solid var(--focus);outline-offset:0;border-color:transparent}
+.soc-row{display:flex;align-items:center;gap:10px}
+.soc-c{font-size:11px;color:var(--ink-3)}
+.soc-p{font-size:11.5px;color:var(--ink-3);margin-right:auto}
+
+/* ===== C: versione telefono ===== */
+.bnav,.altro,.ftbtn,.fgs-h{display:none}
+@media (max-width:760px){
+  :root{--hm:58px}
+  header.top .wrap{min-height:54px;flex-wrap:nowrap;gap:10px;padding-top:0}
+  .brand{flex:1 1 auto;min-width:0;gap:9px}
+  .brand .logo{width:28px;height:28px}
+  .brand > div{min-width:0}
+  .brand h1{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand h1 span{font-size:15px}
+}
+@media (max-width:520px){
+  .brand h1 span{display:none}
+}
+@media (max-width:760px){
+  .brand .sub{font-size:10.5px;margin-top:1px}
+  nav.tabs{display:none}
+  .tema{margin-left:auto}
+  .tema button{width:28px;height:26px}
+  main{padding-top:12px}
+  footer.site{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+  .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--surface);border-top:1px solid var(--line);
+    padding:2px max(4px,env(safe-area-inset-left,0px)) env(safe-area-inset-bottom,0px) max(4px,env(safe-area-inset-right,0px));box-shadow:0 -8px 22px rgba(0,0,0,.07)}
+  .bnav a,.bnav button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;padding:4px 0;border:0;background:none;color:var(--ink-3);text-decoration:none;font:500 10.5px var(--f-body);-webkit-tap-highlight-color:transparent}
+  .bnav .ic{width:22px;height:22px;stroke-width:1.6}
+  .bnav [aria-current="page"],.bnav .on{color:var(--ink);font-weight:600}
+  .bnav [aria-current="page"]::before,.bnav .on::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--accent)}
+  .bnav [aria-current="page"] .ic,.bnav .on .ic{color:var(--accent)}
+  .altro:not([hidden]){display:block}
+  .altro-scrim{position:fixed;inset:0;z-index:60;background:rgba(8,10,5,.45)}
+  .altro-sh{position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--surface);border-radius:16px 16px 0 0;padding:8px 16px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 34px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:2px;animation:cnr-su .22s ease-out}
+  .altro-sh::before{content:"";align-self:center;width:38px;height:4px;border-radius:2px;background:var(--line-2);margin:0 0 6px}
+  .altro-h{display:flex;align-items:center;justify-content:space-between;padding:2px 0 6px;font-size:16px}
+  .altro-v{display:flex;align-items:center;gap:12px;padding:13px 4px;border-top:1px solid var(--line);text-decoration:none;font-size:15px;font-weight:500;color:var(--ink)}
+  .altro-v .ic{width:19px;height:19px;color:var(--accent)}
+  .altro-t{display:flex;flex-direction:column;gap:6px;padding:12px 4px 2px;border-top:1px solid var(--line)}
+  .altro-t > span{font:600 11px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
+  .altro-nomi{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:11.5px;color:var(--ink-3);padding:0 4px 8px}
+  @keyframes cnr-su{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+  /* ricerca sempre a portata: la barra resta in alto mentre si scorre la lista */
+  .toolbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hm));z-index:15;background:var(--bg);margin:0 -2px 8px;padding:8px 2px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px}
+  .toolbar .search{grid-column:1 / -1}
+  .toolbar .seg{justify-self:start}
+  .toolbar .sel{min-width:0;width:100%}
+  .ftbtn{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;font-weight:600}
+  .ftbtn .ftn{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--accent);color:var(--accent-ink);font:600 11px var(--f-mono)}
+  .search input{font-size:16px}
+  /* filtri in un pannello che sale dal basso */
+  .facets{border:0!important;padding:0!important;background:none!important}
+  .facets > summary{display:none!important}
+  .facets[open]::before{content:"";position:fixed;inset:0;z-index:58;background:rgba(8,10,5,.45)}
+  .facets[open] > .fgs{display:block;position:fixed;left:0;right:0;bottom:0;z-index:59;max-height:80vh;overflow:auto;overscroll-behavior:contain;background:var(--surface);border-radius:16px 16px 0 0;
+    padding:0 16px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 34px rgba(0,0,0,.25);animation:cnr-su .22s ease-out}
+  .fgs-h{display:flex;position:sticky;top:0;z-index:2;align-items:center;justify-content:space-between;gap:10px;margin:0 -16px 4px;padding:14px 16px 10px;background:var(--surface);border-bottom:1px solid var(--line);font-size:16px}
+  /* scheda del film a tutto schermo, con l'indietro del telefono che la chiude */
+  .sheet{width:100%;border-left:0}
+  .sh-head .x{width:38px;height:38px}
+  .rev-f{flex-wrap:wrap}
+  .like{padding:7px 12px}
+}
 [hidden]{display:none!important}
 </style>
 
@@ -648,6 +774,11 @@ img.ic-can{display:inline-block;width:auto;height:18px;flex:none;vertical-align:
 <symbol id="i-liste" viewBox="0 0 24 24"><rect x="2.8" y="6" width="7.4" height="12.5" rx="1.2"/><path d="M12 6.4h.8a1.2 1.2 0 0 1 1.2 1.2v9.3a1.2 1.2 0 0 1-1.2 1.2H12"/><path d="M15.8 7h.8a1.2 1.2 0 0 1 1.2 1.2v8.1a1.2 1.2 0 0 1-1.2 1.2h-.8"/><path d="M19.6 7.8h.4a1.2 1.2 0 0 1 1.2 1.2v6.5a1.2 1.2 0 0 1-1.2 1.2h-.4"/></symbol>
 <symbol id="i-sx" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
 <symbol id="i-dx" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-casa" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/></symbol>
+<symbol id="i-coppa" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M9 20h6M10 17h4"/></symbol>
+<symbol id="i-altro" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></symbol>
+<symbol id="i-cuore" viewBox="0 0 24 24"><path d="M12 20s-7.2-4.5-8.7-8.8A4.7 4.7 0 0 1 12 7.3a4.7 4.7 0 0 1 8.7 3.9C19.2 15.5 12 20 12 20z"/></symbol>
+<symbol id="i-fumetto" viewBox="0 0 24 24"><path d="M4 5h16v11H9.5L4 20z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
 </defs>
 </svg>
 
@@ -661,7 +792,7 @@ img.ic-can{display:inline-block;width:auto;height:18px;flex:none;vertical-align:
       <a href="#liste" data-v="liste" title="Film accomunati da… (le liste di Letterboxd)"><span class="tl-l">Film accomunati da…</span><span class="tl-s">Accomunati</span></a>
       <a href="#legenda" data-v="legenda">Legenda</a>
     </nav>
-    <button type="button" class="theme-btn" id="theme-btn" aria-pressed="false">Dark mode</button>
+    <div class="tema" role="group" aria-label="Aspetto del sito"><button type="button" data-tema="light" aria-pressed="true" title="Modalità chiara" aria-label="Modalità chiara"><svg class="ic" aria-hidden="true"><use href="#i-sole"/></svg></button><button type="button" data-tema="dark" aria-pressed="false" title="Modalità scura" aria-label="Modalità scura"><svg class="ic" aria-hidden="true"><use href="#i-luna"/></svg></button><button type="button" data-tema="barattolo" aria-pressed="false" title="Modalità barattolo: i colori di Beau ha paura" aria-label="Modalità barattolo"><img src="barattolo.webp" alt="" class="tema-can"></button></div>
   </div>
 </header>
 
@@ -677,11 +808,32 @@ img.ic-can{display:inline-block;width:auto;height:18px;flex:none;vertical-align:
   <a href="#" id="author-link" style="margin-left:auto"></a>
 </footer>
 <script>
-document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('theme-btn');if(!b)return;var r=document.documentElement,m=document.querySelector('meta[name=theme-color]');function set(d){if(d)r.setAttribute('data-theme','dark');else r.removeAttribute('data-theme');b.textContent=d?'Light mode':'Dark mode';b.setAttribute('aria-pressed',d?'true':'false');if(m)m.setAttribute('content',d?'#0d1005':'#dde0d7');try{localStorage.setItem('cnr-theme',d?'dark':'light')}catch(e){}}set(r.getAttribute('data-theme')==='dark');b.addEventListener('click',function(){set(r.getAttribute('data-theme')!=='dark')});});
+document.addEventListener('DOMContentLoaded',function(){var r=document.documentElement,m=document.querySelector('meta[name=theme-color]'),C={light:'#dde0d7',dark:'#0d1005',barattolo:'#12323f'};
+function set(t,salva){if(!C[t])t='light';if(t==='light')r.removeAttribute('data-theme');else r.setAttribute('data-theme',t);document.querySelectorAll('[data-tema]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-tema')===t?'true':'false')});if(m)m.setAttribute('content',C[t]);if(salva){try{localStorage.setItem('cnr-theme',t)}catch(e){}}}
+window.cnrTema=function(){return r.getAttribute('data-theme')||'light'};set(window.cnrTema(),false);
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-tema]');if(!b)return;set(b.getAttribute('data-tema'),true);window.dispatchEvent(new Event('resize'))});});
 document.addEventListener('DOMContentLoaded',function(){var a=document.getElementById('author-link');if(!a)return;var on=window.cnrAuthor.on;a.textContent=on?'Esci dalla modalità autore':'Modalità autore';
 a.addEventListener('click',function(e){e.preventDefault();window.cnrAuthor.toggle();});
 if(on&&window.cnrAuthor.dirty()){var r=document.createElement('a');r.href='#';r.textContent='Annulla modifiche locali';r.style.cssText='color:inherit';r.addEventListener('click',function(e){e.preventDefault();window.cnrAuthor.reset();});a.parentNode.insertBefore(r,a);}});
 </script>
+<nav class="bnav" aria-label="Navigazione">
+  <a href="#diario" data-bv="diario"><svg class="ic" aria-hidden="true"><use href="#i-casa"/></svg><span>Diario</span></a>
+  <button type="button" data-bcerca><svg class="ic" aria-hidden="true"><use href="#i-cerca"/></svg><span>Cerca</span></button>
+  <a href="#classifiche" data-bv="classifiche"><svg class="ic" aria-hidden="true"><use href="#i-coppa"/></svg><span>Classifiche</span></a>
+  <a href="#liste" data-bv="liste"><svg class="ic" aria-hidden="true"><use href="#i-liste"/></svg><span>Liste</span></a>
+  <button type="button" data-baltro aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-altro"/></svg><span>Altro</span></button>
+</nav>
+<div class="altro" id="altro" hidden>
+  <div class="altro-scrim" data-altro-chiudi></div>
+  <div class="altro-sh" role="dialog" aria-modal="true" aria-label="Altro">
+    <div class="altro-h"><b>Altro</b><button type="button" class="x" data-altro-chiudi aria-label="Chiudi"><svg class="ic" aria-hidden="true"><use href="#i-chiudi"/></svg></button></div>
+    <a class="altro-v" href="#statistiche" data-altro-v="statistiche"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Statistiche</a>
+    <a class="altro-v" href="#legenda" data-altro-v="legenda"><svg class="ic" aria-hidden="true"><use href="#i-filtri"/></svg>Legenda</a>
+    <div class="altro-t"><span>Aspetto</span><div class="tema grande" role="group" aria-label="Aspetto del sito"><button type="button" data-tema="light" aria-pressed="true" title="Modalità chiara" aria-label="Modalità chiara"><svg class="ic" aria-hidden="true"><use href="#i-sole"/></svg></button><button type="button" data-tema="dark" aria-pressed="false" title="Modalità scura" aria-label="Modalità scura"><svg class="ic" aria-hidden="true"><use href="#i-luna"/></svg></button><button type="button" data-tema="barattolo" aria-pressed="false" title="Modalità barattolo: i colori di Beau ha paura" aria-label="Modalità barattolo"><img src="barattolo.webp" alt="" class="tema-can"></button></div></div>
+    <div class="altro-nomi"><span>Chiara</span><span>Scura</span><span>Barattolo</span></div>
+    <a class="altro-v" href="https://letterboxd.com/nerodeltanega/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-esterno"/></svg>Recensioni su Letterboxd</a>
+  </div>
+</div>
 <div id="overlay"></div>
 <div id="tip" hidden></div>
 <button class="fab" id="fab" hidden><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Aggiungi film</button>
@@ -925,9 +1077,10 @@ function catPill(c){
 }
 function fmtData(s){ const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); if (!m) return s || ''; return new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString('it-IT', {day:'numeric', month:'long', year:'numeric'}); }
 const lbStars = v => v ? '★'.repeat(Math.floor(v)) + (v % 1 ? '½' : '') : '';
+const socRid = r => { const d = String((r && r.id) || '').replace(/\D/g, '').slice(0, 15); return d ? 'v' + d : ''; };
 function revHTML(r){
   return `<article class="rev"><div class="rev-h"><span class="mono">${esc(fmtData(r.data))}</span>${r.rewatch ? `<span class="tag">${svgI('i-rivisto')} rivisione</span>` : ''}${r.spoiler ? '<span class="tag">spoiler</span>' : ''}</div>
-    <div class="rev-t">${esc(r.testo)}</div>${r.url ? `<a class="rev-l" href="${esc(r.url)}" target="_blank" rel="noopener">Apri su Letterboxd ${svgI('i-esterno')}</a>` : ''}</article>`;
+    <div class="rev-t">${esc(r.testo)}</div><div class="rev-f">${r.url ? `<a class="rev-l" href="${esc(r.url)}" target="_blank" rel="noopener">Apri su Letterboxd ${svgI('i-esterno')}</a>` : '<span></span>'}${socRid(r) ? `<button type="button" class="like" data-like="${socRid(r)}" aria-pressed="false" aria-label="Like alla recensione">${svgI('i-cuore')}<span class="lk-n"></span><span class="lk-l">Like</span></button>` : ''}</div></article>`;
 }
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const blockFor = seq => 'blocco-' + String(Math.floor((seq - 1) / 100)).padStart(2, '0');
@@ -1019,7 +1172,7 @@ function scheduleRender(){ if (rq) return; rq = requestAnimationFrame(() => { rq
 function routeFromHash(){ const h = location.hash.replace('#', ''); const [v, ...rest] = h.split('/');
   if (v === 'film') { UI.pendingFilm = decodeURIComponent(rest[0] || ''); if (!views.includes(UI.view)) UI.view = 'diario'; return; }
   UI.pendingFilm = null; UI.view = views.includes(v) ? v : 'diario'; const l = UI.view === 'liste' && rest.length ? decodeURIComponent(rest.join('/')) : null; if (l !== UI.lista) { UI.lsf = 'tutti'; UI.lss = 'lista'; } UI.lista = l; }
-window.addEventListener('hashchange', () => { if (location.pathname !== APP && location.pathname !== APP + 'index.html') setURL(APP + location.hash); routeFromHash(); render(); if (!UI.open) window.scrollTo(0, 0); });
+window.addEventListener('hashchange', () => { if (UI.skipHashUntil && Date.now() < UI.skipHashUntil && location.hash === (UI.hashAtOpen || '')) { UI.skipHashUntil = 0; return; } if (location.pathname !== APP && location.pathname !== APP + 'index.html') setURL(APP + location.hash); routeFromHash(); render(); if (!UI.open) window.scrollTo(0, 0); });
 const TITOLO0 = document.title;
 const APP = location.pathname.replace(/[^/]*$/, '');                     // cartella del sito
 const filmPath = id => APP + 'film/' + encodeURIComponent(id) + '.html';  // pagina di anteprima del film
@@ -1030,6 +1183,8 @@ function setURL(u){ try { history.replaceState(history.state, '', u); return tru
 /* ---------- render principale ---------- */
 function render(){
   document.querySelectorAll('nav.tabs a').forEach(a => { if (a.dataset.v === UI.view) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  document.querySelectorAll('.bnav [data-bv]').forEach(a => { if (a.dataset.bv === UI.view) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  { const ba = document.querySelector('[data-baltro]'); if (ba) ba.classList.toggle('on', UI.view === 'statistiche' || UI.view === 'legenda'); }
   const main = $('#main');
   const n = live().length;
   if (UI.view === 'diario' && n && document.activeElement && document.activeElement.id === 'q') { renderList(); return; }
@@ -1150,7 +1305,7 @@ function renderDiario(main, banner){
     return ss.length ? `<div class="fam-h">${FAM[f]}</div>` + ss.map(s => `<button class="fct" data-sym="${esc(s.k)}" aria-pressed="${UI.sym === s.k}" title="${esc(s.n)}">${ico(s.k)}<span class="lb">${esc(s.n)}</span><span class="n">${symUse.get(s.k)}</span></button>`).join('') : '';
   }).join('');
   main.innerHTML = banner + heroHTML() + premioHTML() + `<div class="db">
-  <details class="facets" id="facets"${wide || UI.fopen ? ' open' : ''}><summary>${svgI('i-filtri')}Filtri${nAct ? ` · ${nAct} attivi` : ''}</summary><div class="fgs">
+  <details class="facets" id="facets"${wide || UI.fopen ? ' open' : ''}><summary>${svgI('i-filtri')}Filtri${nAct ? ` · ${nAct} attivi` : ''}</summary><div class="fgs"><div class="fgs-h"><b>Filtri${nAct ? ` · ${nAct} attivi` : ''}</b><button type="button" class="btn small primary" data-fchiudi>Mostra i risultati</button></div>
     <div class="fg"><h4>Categoria</h4>
       ${CATORD.map(c => fct('cats', c, CAT[c].l, cc.get(c) || 0, `<span class="sw" style="background:var(${CAT[c].v})"></span>`)).join('')}
       <button class="fct" data-f="rivisti" aria-pressed="${UI.rivisti}">${svgI('i-rivisto')}<span class="lb">Rivisti</span><span class="n">${all.filter(e => e.rivisto || e.visioni.length).length}</span></button>
@@ -1172,6 +1327,7 @@ function renderDiario(main, banner){
       </div>
       <label class="sr" for="sort">Ordina</label>
       <select id="sort" class="sel">${sortOpts.map(([v,l]) => `<option value="${v}" ${UI.sort === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
+      <button type="button" class="btn ftbtn" data-ftoggle aria-controls="facets">${svgI('i-filtri')}Filtri${nAct ? `<b class="ftn">${nAct}</b>` : ''}</button>
     </div>
     <div class="resbar" id="resbar"></div>
     <div class="tbl">
@@ -1216,7 +1372,15 @@ function rowHTML(e){
 }
 
 /* ---------- Scheda film ---------- */
-function openDetail(id){ UI.open = id; refreshDetail(true); if (location.pathname !== filmPath(id) && !setURL(filmPath(id))) setURL('#film/' + encodeURIComponent(id)); const e = S.entries.get(id); if (e) document.title = e.titolo + ' · ' + TITOLO0; }
+function openDetail(id){ const era = UI.open; UI.open = id; refreshDetail(true);
+  if (!era && location.hash.indexOf('#film/') !== 0 && location.pathname !== filmPath(id)) { try { UI.hashAtOpen = location.hash; history.pushState({cnrSheet:1}, '', filmPath(id)); } catch (e) { setURL('#film/' + encodeURIComponent(id)); } }
+  else if (location.pathname !== filmPath(id) && !setURL(filmPath(id))) setURL('#film/' + encodeURIComponent(id)); const e = S.entries.get(id); if (e) document.title = e.titolo + ' · ' + TITOLO0; }
+function chiudiScheda(){ if (UI.open && history.state && history.state.cnrSheet) { UI.skipHashUntil = Date.now() + 1200; history.back(); return; } closeOverlay(); }
+window.addEventListener('popstate', ev => {
+  const st = ev.state || {};
+  if (UI.open && !st.cnrSheet) { UI.skipHashUntil = Date.now() + 1200; closeOverlay(); return; }
+  if (!UI.open && st.cnrSheet) { const m = /film\/(f\d{4})\.html$/.exec(location.pathname); if (m && S.entries.get(m[1])) { UI.open = m[1]; refreshDetail(true); } }
+});
 function closeOverlay(){ UI.open = null; $('#overlay').innerHTML = ''; document.body.style.overflow = ''; if (location.pathname !== APP || location.hash.indexOf('#film/') === 0) setURL(baseURL()); document.title = TITOLO0; }
 function refreshDetail(first){
   const e = S.entries.get(UI.open);
@@ -1247,7 +1411,14 @@ function refreshDetail(first){
         <div class="ladder" aria-hidden="true">${SCALA.map((s, i) => `<i class="${i === e._gradino ? 'me' : i < e._gradino ? 'on' : ''}" title="${esc(s.t)}"></i>`).join('')}</div>
         <div class="ladder-l"><span>pellicola sprecata</span><span>capolavoro da studiare</span></div>
       </section>
-      ${e.recensioni.length ? `<section class="sec"><h3>${e.recensioni.length > 1 ? 'Le recensioni' : 'La recensione'}</h3><div class="revs">${[...e.recensioni].sort((a, b) => (b.data || '').localeCompare(a.data || '')).map(revHTML).join('')}</div></section>` : ''}
+      ${e.recensioni.length ? `<section class="sec"><h3>${e.recensioni.length > 1 ? 'Le recensioni' : 'La recensione'}</h3><div class="revs">${[...e.recensioni].sort((a, b) => (b.data || '').localeCompare(a.data || '')).map(revHTML).join('')}</div></section>
+      <section class="sec soc" data-soc="${e.id}" aria-label="Commenti"><h3>${svgI('i-fumetto')} Commenti <span class="soc-n"></span></h3>
+        <div class="soc-list"><p class="muted soc-st">Caricamento dei commenti…</p></div>
+        <form class="soc-form" data-socf="${e.id}" autocomplete="off">
+          <label class="sr" for="soc-nome">Nome</label><input id="soc-nome" name="nome" maxlength="40" placeholder="Nome (facoltativo)">
+          <label class="sr" for="soc-testo">Commento</label><textarea id="soc-testo" name="testo" maxlength="800" rows="3" placeholder="Scrivi un commento…" required></textarea>
+          <div class="soc-row"><span class="soc-c mono">0/800</span><span class="soc-p">Commenti pubblici</span><button type="submit" class="btn primary small">Pubblica</button></div>
+        </form></section>` : ''}
       ${(e.cat || e.pref || inRank) ? `<section class="sec"><h3>Posto nel cuore</h3><div class="kv">${catPill(e.cat)}${e.pref ? `<span class="tag" style="color:#b38600">${svgI('i-pref').repeat(Math.min(e.pref, 7))}</span><span class="tag">potrebbe entrare tra i preferiti</span>` : ''}${inRank}</div></section>` : ''}
       ${(S.listeDi && S.listeDi.get(e.id)) ? `<section class="sec"><h3>Film accomunati da…</h3><div class="lsl">${S.listeDi.get(e.id).map(x => `<button class="tag lk" data-golista="${esc(x.slug)}">${svgI('i-liste')} ${esc(x.nome)}</button>`).join('')}</div></section>` : ''}
       <section class="sec"><h3>Opinioni</h3>${famHTML || '<p class="muted" style="margin:0">Nessun simbolo.</p>'}${e.op_testo ? `<p style="margin:8px 0 0">Scritto: “${esc(e.op_testo)}”</p>` : ''}</section>
@@ -1554,6 +1725,7 @@ function legendaHTML(){
       <li>Più, meno, capolavoro e preferiti scritti nelle opinioni spostati nel giudizio o nei preferiti (8 voci, segnate nella loro scheda)</li>
       <li>Un anno scritto 2922 corretto in 2022 (La rete delle illusioni)</li></ul>
       ${altri.length ? `<p class="cap" style="margin:12px 0 4px">Extra: i simboli in più, usati per dire qualcos’altro. Sul sito compaiono tutti con lo stesso segno ${ico('?')}.</p>${altri.map(([k, n]) => `<div class="lg-row">${ico(k)}<span>Extra <span class="pg">${esc(k)}</span></span><span class="n">${n} film</span></div>`).join('')}` : ''}</section>
+    <section class="card"><h2>Modalità barattolo</h2><p class="cap">Il terzo aspetto del sito, accanto a chiaro e scuro, usa i colori di Beau ha paura (Ari Aster, 2023), ricavati misurando 93 fotogrammi e immagini ufficiali del film. Il barattolo del sito è quello di vernice azzurra che Toni beve nel film.</p><div class="lg-row"><span class="pal-sw" style="background:#12323f"></span><span><b>Blu notte</b> · il cielo del manifesto</span><span class="n">#12323f</span></div><div class="lg-row"><span class="pal-sw" style="background:#287179"></span><span><b>Verde vasca</b> · la vasca da bagno</span><span class="n">#287179</span></div><div class="lg-row"><span class="pal-sw" style="background:#73823e"></span><span><b>Oliva</b> · i campi dello spettacolo nel bosco</span><span class="n">#73823e</span></div><div class="lg-row"><span class="pal-sw" style="background:#d89436"></span><span><b>Ocra</b> · le luci del palcoscenico nel bosco</span><span class="n">#d89436</span></div><div class="lg-row"><span class="pal-sw" style="background:#f0e8a5"></span><span><b>Crema</b> · la carta dipinta del bosco</span><span class="n">#f0e8a5</span></div><div class="lg-row"><span class="pal-sw" style="background:#c2aeab"></span><span><b>Rosa cipria</b> · la camera di Toni</span><span class="n">#c2aeab</span></div><div class="lg-row"><span class="pal-sw" style="background:#bf5f17"></span><span><b>Arancio bruciato</b> · gli ombrelloni della crociera</span><span class="n">#bf5f17</span></div><div class="lg-row"><span class="pal-sw" style="background:#0f0b09"></span><span><b>Nero</b> · il buio: un quarto di tutti i fotogrammi</span><span class="n">#0f0b09</span></div><div class="lg-row"><span class="pal-sw" style="background:#01e9ff"></span><span><b>Vernice azzurra</b> · il barattolo «Deluxe» di Toni</span><span class="n">#01e9ff</span></div></section>
     <section class="card"><h2>Locandine</h2><p class="cap">Ogni locandina è un rimando all’immagine su Wikipedia o Wikimedia Commons, trovata abbinando titolo e anno a Wikidata; quando lì manca, la locandina arriva da TMDB (The Movie Database). Un titolo senza immagine mostra una copertina con titolo e anno.</p>
       <div class="lg-row"><span></span><span>Voci con locandina</span><span class="n">${all.filter(e => e.poster).length} su ${all.length}</span></div>
       <div class="lg-row"><span></span><span>Voci con collegamento a Wikipedia</span><span class="n">${all.filter(e => e.wd).length} su ${all.length}</span></div></section>
@@ -1593,7 +1765,7 @@ document.addEventListener('change', ev => {
 document.addEventListener('toggle', ev => { if (ev.target && ev.target.id === 'facets') UI.fopen = ev.target.open; }, true);
 document.addEventListener('submit', ev => { ev.preventDefault(); if (F) submitEditor(); });
 document.addEventListener('keydown', ev => {
-  if (ev.key === 'Escape') { if (F) { F = null; if (UI.open && S.entries.get(UI.open)) refreshDetail(true); else closeOverlay(); } else if (UI.open) closeOverlay(); }
+  if (ev.key === 'Escape') { if (F) { F = null; if (UI.open && S.entries.get(UI.open)) refreshDetail(true); else closeOverlay(); } else if (UI.open) chiudiScheda(); }
   if (ev.key === 'Enter' && ev.target.id === 'cls-new') { ev.preventDefault(); $('#cls-new-btn')?.click(); }
   if (ev.key === 'Enter' && ev.target.id && ev.target.id.startsWith('cls-add-')) { ev.preventDefault(); document.querySelector(`[data-cls-add="${ev.target.id.slice(8)}"]`)?.click(); }
 });
@@ -1614,7 +1786,7 @@ document.addEventListener('click', ev => {
     if (t.id === 'fsave') { submitEditor(); return; }
     return;
   }
-  if (ds.close !== undefined) { closeOverlay(); return; }
+  if (ds.close !== undefined) { chiudiScheda(); return; }
   if (ds.golista) { closeOverlay(); location.hash = 'liste/' + encodeURIComponent(ds.golista); return; }
   if (ds.copia) {
     const u = filmURL(ds.copia);
@@ -1702,6 +1874,7 @@ function toast(msg, err){
   clearTimeout(tT); tT = setTimeout(() => { el.hidden = true; }, err ? 5000 : 2600);
 }
 
+window.cnrApp = { UI, S, APP, esc, toast, setURL, render: () => render() };
 boot();
 })();
 </script>
@@ -1911,5 +2084,132 @@ boot();
   }).observe(ovEl, {childList:true});
   let srt = 0;
   window.addEventListener('resize', () => { clearTimeout(srt); srt = setTimeout(() => { if (sId) sFinale(); }, 150); });
+})();
+</script>
+<script>
+/* Barra in basso del telefono, ricerca, pannello filtri, pannello Altro */
+(function(){
+  const A = window.cnrApp; if (!A) return;
+  const hdr = () => { const h = document.querySelector('header.top'); return h ? h.getBoundingClientRect().height : 60; };
+  function vaiCerca(){
+    if (A.UI.view !== 'diario' || A.UI.lista) { A.UI.view = 'diario'; A.UI.lista = null; A.setURL(A.APP); A.render(); }
+    const q = document.getElementById('q'); if (!q) return;
+    const tb = q.closest('.toolbar') || q, y = tb.getBoundingClientRect().top + window.scrollY - hdr() - 4;
+    window.scrollTo({top: Math.max(0, y), behavior: 'smooth'});
+    try { q.focus({preventScroll: true}); } catch (e) { q.focus(); }
+  }
+  const altro = () => document.getElementById('altro');
+  function apriAltro(on){ const a = altro(); if (!a) return; a.hidden = !on; }
+  document.addEventListener('click', ev => {
+    const t = ev.target.closest && ev.target.closest('[data-bv],[data-bcerca],[data-baltro],[data-altro-chiudi],[data-altro-v],[data-ftoggle],[data-fchiudi],details.facets');
+    if (!t) return;
+    if (t.matches('details.facets')) { if (ev.target === t && t.open && window.matchMedia('(max-width:760px)').matches) { t.open = false; } return; }
+    if (t.dataset.bv !== undefined) { if (t.dataset.bv === A.UI.view && !A.UI.lista) { ev.preventDefault(); window.scrollTo({top: 0, behavior: 'smooth'}); } return; }
+    if (t.dataset.bcerca !== undefined) { ev.preventDefault(); vaiCerca(); return; }
+    if (t.dataset.baltro !== undefined) { apriAltro(true); return; }
+    if (t.dataset.altroChiudi !== undefined) { apriAltro(false); return; }
+    if (t.dataset.altroV !== undefined) { apriAltro(false); return; }
+    if (t.dataset.ftoggle !== undefined) { const f = document.getElementById('facets'); if (f) f.open = !f.open; return; }
+    if (t.dataset.fchiudi !== undefined) { const f = document.getElementById('facets'); if (f) f.open = false; const d = document.querySelector('.dbmain'); if (d && window.matchMedia('(max-width:760px)').matches) window.scrollTo({top: d.getBoundingClientRect().top + window.scrollY - hdr() - 4, behavior: 'smooth'}); return; }
+  });
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { apriAltro(false); const f = document.getElementById('facets'); if (f && f.open && window.matchMedia('(max-width:760px)').matches) f.open = false; } });
+  window.addEventListener('hashchange', () => apriAltro(false));
+})();
+
+/* Like e commenti: Firebase (progetto cinegative), accesso anonimo, solo REST */
+(function(){
+  const A = window.cnrApp; if (!A) return;
+  const esc = A.esc, toast = A.toast;
+  const KEY = 'AIzaSyACLz0DWuwOPvD4BKjvGU2Otuj_l4NG5zc', PRJ = 'cinegative';
+  const DOCS = `projects/${PRJ}/databases/(default)/documents`, FS = 'https://firestore.googleapis.com/v1/' + DOCS;
+  const LS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; };
+  let sess = null; try { sess = JSON.parse(LS('cnr-fb') || 'null'); } catch (e) {}
+  const salva = s => { sess = s; LS('cnr-fb', JSON.stringify(s)); };
+  async function token(){
+    if (sess && sess.t && sess.exp > Date.now() + 60000) return sess;
+    if (sess && sess.rt) {
+      const r = await fetch('https://securetoken.googleapis.com/v1/token?key=' + KEY, {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:'grant_type=refresh_token&refresh_token=' + encodeURIComponent(sess.rt)}).catch(() => null);
+      if (r && r.ok) { const j = await r.json(); salva({t:j.id_token, rt:j.refresh_token, uid:j.user_id, exp:Date.now() + (+j.expires_in || 3600) * 1000}); return sess; }
+    }
+    const r = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=' + KEY, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({returnSecureToken:true})});
+    if (!r.ok) throw new Error('accesso');
+    const j = await r.json(); salva({t:j.idToken, rt:j.refreshToken, uid:j.localId, exp:Date.now() + (+j.expiresIn || 3600) * 1000}); return sess;
+  }
+  async function commit(writes){
+    const s = await token();
+    const r = await fetch(FS + ':commit', {method:'POST', headers:{'Content-Type':'application/json', 'Authorization':'Bearer ' + s.t}, body:JSON.stringify({writes})});
+    if (!r.ok) throw new Error('scrittura ' + r.status);
+    return s;
+  }
+  const idCasuale = () => { const a = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'; let s = ''; const v = new Uint8Array(20); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(v) : v.forEach((_, i) => v[i] = Math.random() * 256); v.forEach(n => s += a[n % 62]); return s; };
+  const giorno = ts => { const d = ts ? new Date(ts) : null; return d && !isNaN(d) ? d.toLocaleDateString('it-IT', {day:'numeric', month:'short', year:'numeric'}) : ''; };
+  const STATO = {};   // per film: {commenti:[], like:{r:{n, mio}}}
+
+  async function carica(fid){
+    const [c, l] = await Promise.all([
+      fetch(`${FS}/film/${fid}/commenti?pageSize=300&orderBy=creato`).then(r => r.ok ? r.json() : Promise.reject()),
+      fetch(`${FS}/film/${fid}/like?pageSize=1000&mask.fieldPaths=r`).then(r => r.ok ? r.json() : Promise.reject())]);
+    const commenti = (c.documents || []).map(d => ({id:d.name.split('/').pop(), nome:(d.fields.nome || {}).stringValue || '', testo:(d.fields.testo || {}).stringValue || '', uid:(d.fields.uid || {}).stringValue || '', creato:(d.fields.creato || {}).timestampValue || ''}));
+    const like = {}, uid = sess && sess.uid;
+    for (const d of (l.documents || [])) { const id = d.name.split('/').pop(), r = id.split('_')[0]; const x = like[r] || (like[r] = {n:0, mio:false}); x.n++; if (uid && id === r + '_' + uid) x.mio = true; }
+    STATO[fid] = {commenti, like};
+  }
+  function disegna(fid){
+    const sec = document.querySelector(`.soc[data-soc="${fid}"]`), st = STATO[fid]; if (!sec || !st) return;
+    const uid = sess && sess.uid;
+    sec.querySelector('.soc-n').textContent = st.commenti.length ? '· ' + st.commenti.length : '';
+    sec.querySelector('.soc-list').innerHTML = st.commenti.length ? st.commenti.map(c => `<div class="cm"><div class="cm-h"><b>${esc(c.nome || 'Anonimo')}</b><span class="mono">${esc(giorno(c.creato))}</span>${uid && c.uid === uid ? `<button type="button" data-cmdel="${esc(c.id)}">Elimina</button>` : ''}</div><p>${esc(c.testo)}</p></div>`).join('') : '<p class="muted soc-st">Nessun commento per ora.</p>';
+    document.querySelectorAll('.sheet .like[data-like]').forEach(b => { const x = st.like[b.dataset.like] || {n:0, mio:false}; b.setAttribute('aria-pressed', x.mio ? 'true' : 'false'); b.querySelector('.lk-n').textContent = x.n ? x.n : ''; });
+  }
+  function errore(fid){ const sec = document.querySelector(`.soc[data-soc="${fid}"]`); if (sec) sec.querySelector('.soc-list').innerHTML = '<p class="muted soc-st">Commenti non raggiungibili in questo momento.</p>'; }
+  function monta(){
+    const sec = document.querySelector('.sheet .soc[data-soc]'); if (!sec || sec.dataset.montato) return;
+    sec.dataset.montato = '1'; const fid = sec.dataset.soc;
+    const n = LS('cnr-nome'); if (n) sec.querySelector('[name=nome]').value = n;
+    if (STATO[fid]) disegna(fid);
+    carica(fid).then(() => disegna(fid), () => errore(fid));
+  }
+  const ov = document.getElementById('overlay');
+  new MutationObserver(monta).observe(ov, {childList:true});
+
+  document.addEventListener('input', ev => { const t = ev.target; if (t && t.name === 'testo' && t.closest('.soc-form')) t.closest('.soc-form').querySelector('.soc-c').textContent = t.value.length + '/800'; });
+  document.addEventListener('submit', async ev => {
+    const f = ev.target; if (!f.matches || !f.matches('.soc-form')) return;
+    ev.preventDefault();
+    const fid = f.dataset.socf, nome = f.nome.value.trim().slice(0, 40), testo = f.testo.value.trim().slice(0, 800), b = f.querySelector('[type=submit]');
+    if (!testo) { f.testo.focus(); return; }
+    const ultimo = +(LS('cnr-ultimo') || 0); if (Date.now() - ultimo < 20000) { toast('Un attimo prima del prossimo commento'); return; }
+    b.disabled = true; b.textContent = 'Invio…';
+    try {
+      const id = idCasuale();
+      const s = await commit([{update:{name:`${DOCS}/film/${fid}/commenti/${id}`, fields:{nome:{stringValue:nome}, testo:{stringValue:testo}, uid:{stringValue:(await token()).uid}}}, updateTransforms:[{fieldPath:'creato', setToServerValue:'REQUEST_TIME'}], currentDocument:{exists:false}}]);
+      LS('cnr-nome', nome || null); LS('cnr-ultimo', String(Date.now()));
+      (STATO[fid] = STATO[fid] || {commenti:[], like:{}}).commenti.push({id, nome, testo, uid:s.uid, creato:new Date().toISOString()});
+      f.testo.value = ''; f.querySelector('.soc-c').textContent = '0/800'; disegna(fid); toast('Commento pubblicato');
+      carica(fid).then(() => disegna(fid), () => {});
+    } catch (e) { toast('Commento non inviato: riprova tra poco', true); }
+    b.disabled = false; b.textContent = 'Pubblica';
+  });
+  document.addEventListener('click', async ev => {
+    const lk = ev.target.closest && ev.target.closest('.like[data-like]');
+    const del = ev.target.closest && ev.target.closest('[data-cmdel]');
+    if (!lk && !del) return;
+    const sec = document.querySelector('.sheet .soc[data-soc]'); if (!sec) return;
+    const fid = sec.dataset.soc, st = STATO[fid] || (STATO[fid] = {commenti:[], like:{}});
+    if (lk) {
+      const r = lk.dataset.like, x = st.like[r] || (st.like[r] = {n:0, mio:false}), mio = x.mio;
+      x.mio = !mio; x.n = Math.max(0, x.n + (mio ? -1 : 1)); disegna(fid); lk.disabled = true;
+      try {
+        const s = await token(), name = `${DOCS}/film/${fid}/like/${r}_${s.uid}`;
+        await commit(mio ? [{delete:name}] : [{update:{name, fields:{r:{stringValue:r}, uid:{stringValue:s.uid}}}, updateTransforms:[{fieldPath:'creato', setToServerValue:'REQUEST_TIME'}], currentDocument:{exists:false}}]);
+      } catch (e) { x.mio = mio; x.n = Math.max(0, x.n + (mio ? 1 : -1)); disegna(fid); toast('Like non registrato: riprova tra poco', true); }
+      lk.disabled = false; return;
+    }
+    if (del) {
+      const id = del.dataset.cmdel; del.disabled = true;
+      try { await commit([{delete:`${DOCS}/film/${fid}/commenti/${id}`}]); st.commenti = st.commenti.filter(c => c.id !== id); disegna(fid); toast('Commento eliminato'); }
+      catch (e) { del.disabled = false; toast('Non eliminato: riprova tra poco', true); }
+    }
+  });
 })();
 </script>

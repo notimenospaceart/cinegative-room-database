@@ -1,7 +1,7 @@
 {
   "name": "CiNegative Film Room Database",
   "short_name": "CiNegative",
-  "description": "Il diario dei film visti, con giudizi, simboli, classifiche e recensioni. Creato da Ethan.",
+  "description": "Il diario dei film visti, con giudizi e recensioni. Creato da Ethan.",
   "lang": "it",
   "start_url": "./",
   "scope": "./",

@@ -383,6 +383,27 @@ table.t td.ico svg.ic{width:18px;height:18px}
 .rk .addrow{display:flex;gap:6px;margin-top:10px}
 .rk .addrow input{flex:1;min-width:0;padding:7px 10px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--surface)}
 .rk-head{display:flex;align-items:flex-start;gap:8px;justify-content:space-between;margin-bottom:8px}
+.rk-t{color:inherit;text-decoration:none}
+.rk-t:hover{text-decoration:underline;text-underline-offset:3px}
+.rk-az{display:flex;gap:6px;flex:none;align-items:center}
+.rk-az .btn .ic{width:13px;height:13px}
+.rk-back{margin-bottom:10px}
+.rk-solo{max-width:760px}
+.rk-k{margin:0 0 3px;font:600 10px var(--f-body);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
+.rk-1 h2{font-size:30px;line-height:1.08}
+.rk-1 .rk-head{margin-bottom:14px}
+.rk-1 li{grid-template-columns:30px 36px minmax(0,1fr) auto;gap:12px;padding:8px 0}
+.rk-1 li .ps{width:36px;height:54px}
+.rk-1 li .p{font-size:14px}
+.rk-1 li .nm{font-size:15px}
+.rk-altre{margin-top:22px;max-width:760px}
+.rk-altre h3{margin:0 0 8px;font:600 10.5px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.rk-altre div{display:flex;flex-wrap:wrap;gap:6px}
+.rk-altre a{padding:5px 11px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface);color:var(--ink-2);font-size:12.5px;text-decoration:none}
+.rk-altre a:hover{border-color:var(--ink-3);color:var(--ink)}
+button.tag-cls{font-family:inherit;background:transparent;cursor:pointer}
+button.tag-cls:hover{border-color:var(--ink-3);color:var(--ink)}
+@media (max-width:560px){.rk-1 h2{font-size:24px}.rk-1 li{grid-template-columns:24px 30px minmax(0,1fr) auto;gap:9px}.rk-1 li .ps{width:30px;height:45px}}
 
 /* Legenda */
 .legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;align-items:start}
@@ -1248,13 +1269,16 @@ function scheduleRender(){ if (rq) return; rq = requestAnimationFrame(() => { rq
 /* ---------- routing ---------- */
 function routeFromHash(){ const h = location.hash.replace('#', ''); const [v, ...rest] = h.split('/');
   if (v === 'film') { UI.pendingFilm = decodeURIComponent(rest[0] || ''); if (!views.includes(UI.view)) UI.view = 'diario'; return; }
-  UI.pendingFilm = null; UI.view = views.includes(v) ? v : 'diario'; const l = UI.view === 'liste' && rest.length ? decodeURIComponent(rest.join('/')) : null; if (l !== UI.lista) { UI.lsf = 'tutti'; UI.lss = 'lista'; } UI.lista = l; }
+  UI.pendingFilm = null; UI.view = views.includes(v) ? v : 'diario'; const l = UI.view === 'liste' && rest.length ? decodeURIComponent(rest.join('/')) : null; if (l !== UI.lista) { UI.lsf = 'tutti'; UI.lss = 'lista'; } UI.lista = l;
+  UI.cls = UI.view === 'classifiche' && rest.length ? decodeURIComponent(rest.join('/')) : null; }
 window.addEventListener('hashchange', () => { if (UI.skipHashUntil && Date.now() < UI.skipHashUntil && location.hash === (UI.hashAtOpen || '')) { UI.skipHashUntil = 0; return; } if (location.pathname !== APP && location.pathname !== APP + 'index.html') setURL(APP + location.hash); routeFromHash(); render(); if (!UI.open) window.scrollTo(0, 0); });
 const TITOLO0 = document.title;
 const APP = location.pathname.replace(/[^/]*$/, '');                     // cartella del sito
 const filmPath = id => APP + 'film/' + encodeURIComponent(id) + '.html';  // pagina di anteprima del film
 const filmURL = id => new URL(filmPath(id), location.href).href;
-const baseURL = () => APP + (UI.view === 'diario' ? '' : '#' + UI.view + (UI.view === 'liste' && UI.lista ? '/' + encodeURIComponent(UI.lista) : ''));
+const baseURL = () => APP + (UI.view === 'diario' ? '' : '#' + UI.view + (UI.view === 'liste' && UI.lista ? '/' + encodeURIComponent(UI.lista) : '') + (UI.view === 'classifiche' && UI.cls ? '/' + encodeURIComponent(UI.cls) : ''));
+const clsSlug = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');   // nome della classifica → indirizzo
+const clsURL = slug => new URL(APP + 'classifica/' + encodeURIComponent(slug) + '.html', location.href).href;           // pagina di anteprima della classifica
 function setURL(u){ try { history.replaceState(history.state, '', u); return true; } catch (e) { return false; } }
 
 /* ---------- render principale ---------- */
@@ -1263,6 +1287,7 @@ function render(){
   document.querySelectorAll('.bnav [data-bv]').forEach(a => { if (a.dataset.bv === UI.view) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   { const ba = document.querySelector('[data-baltro]'); if (ba) ba.classList.toggle('on', UI.view === 'statistiche' || UI.view === 'legenda'); }
   const main = $('#main');
+  if (!UI.open) document.title = TITOLO0;
   const n = live().length;
   if (UI.view === 'diario' && n && document.activeElement && document.activeElement.id === 'q') { renderList(); return; }
   if (S.noDb) { main.innerHTML = stateHTML('Diario non raggiungibile', 'Il diario si apre dentro Claude, con l’account dell’autore. Da qui il salvataggio non è disponibile.'); return; }
@@ -1470,7 +1495,7 @@ function refreshDetail(first){
   for (const [k, n] of e._syms) { const f = SYM[k]?.f || 'altro'; (fams[f] = fams[f] || []).push([k, n]); }
   const famHTML = [...FAMORD, 'altro'].filter(f => fams[f]).map(f => `<div class="fam"><div class="fl">${f === 'altro' ? 'Extra' : FAM[f]}</div>
     ${fams[f].map(([k, n]) => `<div class="symline">${ico(k)}<span class="nm">${esc(SYM[k]?.n || 'Simbolo extra, per dire altro')}</span>${k === PREMIO ? cansHTML(n, 12) : `<span class="dots f-${SYM[k]?.f || 'extra'}" aria-label="intensità ${n}">${'<i></i>'.repeat(Math.min(n, 12))}${n > 1 ? `<span class="n">×${n}</span>` : ''}</span>`}</div>`).join('')}</div>`).join('');
-  const inRank = (S.classifiche || []).map(c => { const i = c.voci.findIndex(v => v.rif === e.id); return i >= 0 ? `<span class="tag">#${i + 1} in ${esc(c.nome)}</span>` : ''; }).filter(Boolean).join('');
+  const inRank = (S.classifiche || []).map(c => { const i = c.voci.findIndex(v => v.rif === e.id); return i >= 0 ? `<button type="button" class="tag tag-cls" data-gocls="${esc(clsSlug(c.nome))}" title="Apri la classifica">#${i + 1} in ${esc(c.nome)}</button>` : ''; }).filter(Boolean).join('');
   const hist = e.visioni.map(v => `<div class="h"><div class="d">${esc(v.data || '')}</div>
     ${v.prima ? `<div>Prima: ${starsHTML(v.prima)} → dopo: ${starsHTML(v.dopo || e)}</div>` : ''}${v.nota ? `<div>${esc(v.nota)}</div>` : ''}</div>`).join('');
   ov.innerHTML = `<div class="scrim" data-close></div>
@@ -1679,20 +1704,31 @@ function classificheHTML(){
   const L = S.classifiche;
   if (L === null) return stateHTML('Caricamento delle classifiche', 'Un attimo.');
   const titles = live().map(e => e.titolo);
-  const cards = L.map((c, ci) => {
-    const ed = UI.editCls === ci;
-    return `<section class="card rk"><div class="rk-head"><div style="min-width:0"><h2>${esc(c.nome)}</h2><p class="cap">${c.voci.length} titoli</p></div>
-      ${CAN_EDIT ? `<button class="btn small" data-cls-edit="${ci}">${ed ? 'Fatto' : 'Modifica'}</button>` : ''}</div>
+  const rkCard = (c, ci, solo) => {
+    const ed = UI.editCls === ci, sl = clsSlug(c.nome), href = '#classifiche/' + encodeURIComponent(sl);
+    return `<section class="card rk${solo ? ' rk-1' : ''}"><div class="rk-head"><div style="min-width:0">${solo ? '<p class="rk-k">Classifica</p>' : ''}<h2>${solo ? esc(c.nome) : `<a class="rk-t" href="${href}">${esc(c.nome)}</a>`}</h2><p class="cap">${c.voci.length} titoli</p></div>
+      <div class="rk-az">${solo ? `<button class="btn small" data-copia-cls="${esc(sl)}">${svgI('i-link')} Copia link</button>` : `<a class="btn small" href="${href}" aria-label="Apri la classifica ${esc(c.nome)}">Apri ${svgI('i-dx')}</a>`}${CAN_EDIT ? `<button class="btn small" data-cls-edit="${ci}">${ed ? 'Fatto' : 'Modifica'}</button>` : ''}</div></div>
       <ol>${c.voci.map((v, vi) => { const e = v.rif ? S.entries.get(v.rif) : null; return `<li><span class="p">${vi + 1}</span>${posterHTML(e || {titolo:v.titolo, poster:v.poster || '', poster_w:v.poster_w || 0})}
         <span class="nm">${e && !e.eliminato ? `<button data-id="${e.id}">${esc(v.titolo)}</button>` : esc(v.titolo)}${!e ? ' <span class="muted" style="font-size:12px">· film visto ma non recensito nel diario</span>' : ''}</span>
         ${ed ? `<span class="ed"><button data-cls-mv="${ci},${vi},-1" aria-label="Sposta su" ${vi === 0 ? 'disabled' : ''}>↑</button><button data-cls-mv="${ci},${vi},1" aria-label="Sposta giù" ${vi === c.voci.length - 1 ? 'disabled' : ''}>↓</button><button data-cls-rm="${ci},${vi}" aria-label="Togli">×</button></span>` : `<span class="s">${e ? starsHTML(e) : ''}</span>`}</li>`; }).join('')}</ol>
       ${ed ? `<div class="addrow"><label class="sr" for="cls-add-${ci}">Aggiungi titolo</label><input id="cls-add-${ci}" list="dl-titles" placeholder="Aggiungi un titolo del diario"><button class="btn small" data-cls-add="${ci}">Aggiungi</button></div>
         <div class="addrow"><button class="btn small danger" data-cls-del="${ci}">Elimina classifica</button></div>` : ''}
     </section>`;
-  }).join('');
+  };
+  const dl = `<datalist id="dl-titles">${[...new Set(titles)].map(t => `<option value="${esc(t)}">`).join('')}</datalist>`;
+  const scelta = UI.cls ? L.findIndex(c => clsSlug(c.nome) === UI.cls || c.id === UI.cls) : -1;
+  if (scelta >= 0) {
+    const c = L[scelta];
+    if (!UI.open) document.title = 'Classifica ' + c.nome + ' · ' + TITOLO0;
+    const altre = L.map((x, xi) => xi === scelta ? '' : `<a href="#classifiche/${encodeURIComponent(clsSlug(x.nome))}">${esc(x.nome)}</a>`).join('');
+    return `<p class="ls-kick rk-back"><a href="#classifiche">${svgI('i-sx')} Tutte le classifiche</a></p>
+  <div class="rk-solo">${rkCard(c, scelta, true)}</div>
+  <nav class="rk-altre" aria-label="Altre classifiche"><h3>Altre classifiche</h3><div>${altre}</div></nav>${dl}`;
+  }
+  const cards = L.map((c, ci) => rkCard(c, ci, false)).join('');
   return `${CAN_EDIT ? `<div class="frow" style="margin-bottom:14px"><label class="sr" for="cls-new">Nuova classifica</label><input id="cls-new" class="sel" style="flex:1 1 220px;min-width:0" placeholder="Nuova classifica, es. Lynch"><button class="btn primary" id="cls-new-btn">Crea classifica</button></div>` : ''}
   <div class="ranks">${cards}</div>
-  <datalist id="dl-titles">${[...new Set(titles)].map(t => `<option value="${esc(t)}">`).join('')}</datalist>`;
+  ${dl}`;
 }
 async function mutateCls(fn){
   const L = JSON.parse(JSON.stringify(S.classifiche || []));
@@ -1860,8 +1896,9 @@ document.addEventListener('click', ev => {
   }
   if (ds.close !== undefined) { chiudiScheda(); return; }
   if (ds.golista) { closeOverlay(); location.hash = 'liste/' + encodeURIComponent(ds.golista); return; }
-  if (ds.copia) {
-    const u = filmURL(ds.copia);
+  if (ds.gocls) { closeOverlay(); location.hash = 'classifiche/' + encodeURIComponent(ds.gocls); return; }
+  if (ds.copia || ds.copiaCls) {
+    const u = ds.copia ? filmURL(ds.copia) : clsURL(ds.copiaCls);
     const vecchio = () => { const ta = document.createElement('textarea'); ta.value = u; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0'; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} ta.remove(); return ok; };
     (navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast('Link copiato'), () => toast(vecchio() ? 'Link copiato' : 'Copia il link dalla barra degli indirizzi'));
     return;

@@ -928,6 +928,40 @@ img.ic-can{display:inline-block;width:auto;height:18px;flex:none;vertical-align:
 button.altro-v{border:0;border-top:1px solid var(--line);background:none;width:100%;font:inherit;font-size:15px;font-weight:500;text-align:left;cursor:pointer;color:var(--ink)}
 
 .brand .logo-can{color:inherit;stroke-width:0;flex:none;overflow:visible}
+
+/* film del giorno */
+.fdg{margin:0 0 18px}
+.fdg-c{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
+.fdg-c:hover{border-color:var(--line-2)}
+.fdg-c .vp{width:78px;aspect-ratio:2/3;height:auto}
+.fdg-t{display:flex;flex-direction:column;gap:3px;min-width:0}
+.fdg-k{font:600 10px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.fdg-h{font:600 21px/1.15 var(--f-cond)}
+.fdg-m{font-size:12.5px;color:var(--ink-3)}
+.fdg-g{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-2);flex-wrap:wrap}
+.fdg-x{font-size:13.5px;line-height:1.5;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px}
+.fdg-c > .ic{width:16px;height:16px;color:var(--ink-3)}
+@media (max-width:760px){.fdg-c{grid-template-columns:64px minmax(0,1fr);gap:12px}.fdg-c .vp{width:64px}.fdg-c > .ic{display:none}.fdg-h{font-size:18px}.fdg-x{-webkit-line-clamp:3}}
+/* rassegne e premi */
+.rs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.rs-c{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);text-decoration:none}
+.rs-c:hover{border-color:var(--line-2);box-shadow:0 4px 14px rgba(13,16,5,.07)}
+.rs-p{display:flex;gap:4px;margin-bottom:6px}
+.rs-n{font:600 19px/1.15 var(--f-cond)}
+.rs-x{font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.rs-m{font:500 11px var(--f-mono);text-transform:uppercase;color:var(--ink-3);margin-top:2px}
+.rs-testo{margin:8px 0 0;max-width:70ch;font-size:15.5px;line-height:1.6;color:var(--ink-2)}
+.fuori-t{cursor:default}
+.ptile .fuori{display:block;line-height:1.3;font-size:11px;color:var(--ink-3)}
+.pz-head .ls-kick{display:flex;align-items:center;gap:8px}
+.pz-can{width:22px;height:22px;object-fit:contain}
+.pz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.pz{display:flex;flex-direction:column;gap:6px}
+.pz-k{margin:0;font:600 10.5px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+/* caricamento più leggero: le righe fuori schermo si disegnano quando servono */
+#list .row{content-visibility:auto;contain-intrinsic-size:auto 74px}
+.premio,footer.site{content-visibility:auto;contain-intrinsic-size:auto 320px}
+footer.site{contain-intrinsic-size:auto 60px}
 </style>
 
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
@@ -1001,6 +1035,7 @@ button.altro-v{border:0;border-top:1px solid var(--line);background:none;width:1
       <a href="#statistiche" data-v="statistiche">Statistiche</a>
       <a href="#classifiche" data-v="classifiche">Classifiche</a>
       <a href="#registi" data-v="registi">Registi</a>
+      <a href="#rassegne" data-v="rassegne" hidden>Rassegne</a>
       <a href="#liste" data-v="liste" title="Film accomunati da… (le liste di Letterboxd)"><span class="tl-l">Film accomunati da…</span><span class="tl-s">Accomunati</span></a>
       <a href="#legenda" data-v="legenda">Legenda</a>
     </nav>
@@ -1020,6 +1055,8 @@ button.altro-v{border:0;border-top:1px solid var(--line);background:none;width:1
   <a href="#registi">Registi</a>
   <a href="#anno" id="f-anno" hidden></a>
   <a href="#opinioni">Opinioni passate</a>
+  <a href="#rassegne" id="f-rassegne" hidden>Rassegne</a>
+  <a href="#premi" id="f-premi" hidden>Premi barattolo</a>
   <a href="https://letterboxd.com/nerodeltanega/" target="_blank" rel="noopener">Letterboxd</a>
   <a href="feed.xml">Feed RSS</a>
   <a href="#" id="author-link" style="margin-left:auto"></a>
@@ -1048,6 +1085,8 @@ if(on&&window.cnrAuthor.dirty()){var r=document.createElement('a');r.href='#';r.
     <div class="altro-h"><b>Altro</b><button type="button" class="x" data-altro-chiudi aria-label="Chiudi"><svg class="ic" aria-hidden="true"><use href="#i-chiudi"/></svg></button></div>
     <a class="altro-v" href="#statistiche" data-altro-v="statistiche"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Statistiche</a>
     <a class="altro-v" href="#legenda" data-altro-v="legenda"><svg class="ic" aria-hidden="true"><use href="#i-filtri"/></svg>Legenda</a>
+    <a class="altro-v" href="#rassegne" id="altro-rassegne" data-altro-v="rassegne" hidden><svg class="ic" aria-hidden="true"><use href="#i-liste"/></svg>Rassegne</a>
+    <a class="altro-v" href="#premi" id="altro-premi" data-altro-v="premi" hidden><svg class="ic" aria-hidden="true"><use href="#i-coppa"/></svg>Premi barattolo</a>
     <a class="altro-v" href="#registi" data-altro-v="registi"><svg class="ic" aria-hidden="true"><use href="#i-regia"/></svg>Registi</a>
     <a class="altro-v" href="#anno" id="altro-anno" data-altro-v="anno" hidden><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><span>Il riepilogo dell’anno</span></a>
     <a class="altro-v" href="#opinioni" data-altro-v="opinioni"><svg class="ic" aria-hidden="true"><use href="#i-fumetto"/></svg>Opinioni passate</a>
@@ -1313,8 +1352,8 @@ const blockFor = seq => 'blocco-' + String(Math.floor((seq - 1) / 100)).padStart
 /* ---------- stato ---------- */
 let DB = null, CAN_EDIT = false, DL = null;
 const S = { entries:new Map(), blocks:new Set(), classifiche:null, loaded:false, gotData:false, slow:false, error:null, noDb:false };
-const UI = { sub:null, rgs:'n', rgq:'', rgall:false, lista:null, lsf:'tutti', lss:'lista', view:'diario', q:'', tipo:'tutti', cats:new Set(), stelle:new Set(), dec:new Set(), sym:null, rivisti:false, recensite:false, sort:'seq-desc', limit:150, open:null, editCls:null };
-const views = ['diario','statistiche','classifiche','registi','liste','legenda','anno','opinioni','progetto'];
+const UI = { paese:new Set(), dur:new Set(), sub:null, rgs:'n', rgq:'', rgall:false, lista:null, lsf:'tutti', lss:'lista', view:'diario', q:'', tipo:'tutti', cats:new Set(), stelle:new Set(), dec:new Set(), sym:null, rivisti:false, recensite:false, sort:'seq-desc', limit:(window.matchMedia && window.matchMedia('(max-width:760px)').matches ? 60 : 150), open:null, editCls:null };
+const views = ['diario','statistiche','classifiche','registi','rassegne','liste','legenda','anno','premi','opinioni','progetto'];
 
 function prep(id, raw, block){
   const e = {
@@ -1386,6 +1425,8 @@ async function boot(){
   DB.doc('meta/opinione').onSnapshot(d => { S.opinione = d.exists ? {...(d.data() || {})} : null; scheduleRender(); }, () => {});
   DB.doc('meta/letterboxd').onSnapshot(d => { S.lb = d.exists ? {...(d.data() || {})} : null; scheduleRender(); }, () => {});
   DB.doc('meta/schede').onSnapshot(d => { const x = d.exists ? (d.data() || null) : null; S.schede = x && x.q && x.n ? x : null; scheduleRender(); }, () => { if (S.schede === undefined) S.schede = null; });
+  DB.doc('meta/rassegne').onSnapshot(d => { const x = d.exists ? (d.data() || {}) : {}; S.rassegne = {liste:(x.liste || []).filter(r => r && r.nome && (r.voci || []).length)}; scheduleRender(); }, () => {});
+  DB.doc('meta/premi').onSnapshot(d => { S.premi = d.exists ? {...(d.data() || {})} : null; scheduleRender(); }, () => {});
   DB.doc('meta/sito').onSnapshot(d => { S.sito = d.exists ? {...(d.data() || {})} : null; scheduleRender(); }, () => {});
   DB.doc('meta/classifiche').onSnapshot(d => {
     S.classifiche = d.exists ? ((d.data() || {}).liste || []) : [];
@@ -1400,13 +1441,13 @@ function routeFromHash(){ const h = location.hash.replace('#', ''); const [v, ..
   if (v === 'film') { UI.pendingFilm = decodeURIComponent(rest[0] || ''); if (!views.includes(UI.view)) UI.view = 'diario'; return; }
   UI.pendingFilm = null; UI.view = views.includes(v) ? v : 'diario'; const l = UI.view === 'liste' && rest.length ? decodeURIComponent(rest.join('/')) : null; if (l !== UI.lista) { UI.lsf = 'tutti'; UI.lss = 'lista'; } UI.lista = l;
   UI.cls = UI.view === 'classifiche' && rest.length ? decodeURIComponent(rest.join('/')) : null;
-  UI.sub = (UI.view === 'registi' || UI.view === 'anno') && rest.length ? decodeURIComponent(rest.join('/')) : null; }
+  UI.sub = ['registi','anno','rassegne','premi'].includes(UI.view) && rest.length ? decodeURIComponent(rest.join('/')) : null; }
 window.addEventListener('hashchange', () => { if (UI.skipHashUntil && Date.now() < UI.skipHashUntil && location.hash === (UI.hashAtOpen || '')) { UI.skipHashUntil = 0; return; } if (location.pathname !== APP && location.pathname !== APP + 'index.html') setURL(APP + location.hash); routeFromHash(); render(); if (!UI.open) window.scrollTo(0, 0); });
 const TITOLO0 = document.title;
 const APP = location.pathname.replace(/[^/]*$/, '');                     // cartella del sito
 const filmPath = id => APP + 'film/' + encodeURIComponent(id) + '.html';  // pagina di anteprima del film
 const filmURL = id => new URL(filmPath(id), location.href).href;
-const baseURL = () => APP + (UI.view === 'diario' ? '' : '#' + UI.view + (UI.view === 'liste' && UI.lista ? '/' + encodeURIComponent(UI.lista) : '') + (UI.view === 'classifiche' && UI.cls ? '/' + encodeURIComponent(UI.cls) : '') + ((UI.view === 'registi' || UI.view === 'anno') && UI.sub ? '/' + encodeURIComponent(UI.sub) : ''));
+const baseURL = () => APP + (UI.view === 'diario' ? '' : '#' + UI.view + (UI.view === 'liste' && UI.lista ? '/' + encodeURIComponent(UI.lista) : '') + (UI.view === 'classifiche' && UI.cls ? '/' + encodeURIComponent(UI.cls) : '') + (['registi','anno','rassegne','premi'].includes(UI.view) && UI.sub ? '/' + encodeURIComponent(UI.sub) : ''));
 const clsSlug = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');   // nome della classifica → indirizzo
 const clsURL = slug => new URL(APP + 'classifica/' + encodeURIComponent(slug) + '.html', location.href).href;           // pagina di anteprima della classifica
 function setURL(u){ try { history.replaceState(history.state, '', u); return true; } catch (e) { return false; } }
@@ -1415,7 +1456,7 @@ function setURL(u){ try { history.replaceState(history.state, '', u); return tru
 function render(){
   document.querySelectorAll('nav.tabs a').forEach(a => { if (a.dataset.v === UI.view) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   document.querySelectorAll('.bnav [data-bv]').forEach(a => { if (a.dataset.bv === UI.view) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
-  { const ba = document.querySelector('[data-baltro]'); if (ba) ba.classList.toggle('on', ['statistiche','legenda','registi','anno','opinioni','progetto'].includes(UI.view)); }
+  { const ba = document.querySelector('[data-baltro]'); if (ba) ba.classList.toggle('on', ['statistiche','legenda','registi','anno','opinioni','progetto','premi'].includes(UI.view)); }
   piede();
   const main = $('#main');
   if (!UI.open) document.title = titoloVista();
@@ -1439,6 +1480,8 @@ function render(){
   else if (UI.view === 'registi') main.innerHTML = banner + registiHTML();
   else if (UI.view === 'anno') main.innerHTML = banner + annoHTML();
   else if (UI.view === 'opinioni') main.innerHTML = banner + opinioniHTML();
+  else if (UI.view === 'rassegne') main.innerHTML = banner + rassegneHTML();
+  else if (UI.view === 'premi') main.innerHTML = banner + premiHTML();
   else if (UI.view === 'progetto') main.innerHTML = banner + progettoHTML();
   else main.innerHTML = banner + legendaHTML();
   if (UI.pendingFilm) { const id = UI.pendingFilm, e = S.entries.get(id); UI.pendingFilm = null; if (e && !e.eliminato) openDetail(id); else setURL(baseURL()); }
@@ -1453,6 +1496,8 @@ function filtered(){
     if (UI.cats.size && !UI.cats.has(e.cat || 'nessuna')) return false;
     if (UI.stelle.size && !UI.stelle.has(e.verde ? 'v' : String(e.stelle))) return false;
     if (UI.dec.size && !UI.dec.has(e._dec || '-')) return false;
+    if (UI.paese.size && !paesiDi(e).some(p => UI.paese.has(p))) return false;
+    if (UI.dur.size && !UI.dur.has(durDi(e))) return false;
     if (UI.sym && !e._syms.some(([k]) => k === UI.sym)) return false;
     if (UI.rivisti && !(e.rivisto || e.visioni.length)) return false;
     if (UI.recensite && !e.recensioni.length) return false;
@@ -1535,13 +1580,17 @@ function renderDiario(main, banner){
   const symUse = new Map(); for (const e of all) for (const [k] of e._syms) symUse.set(k, (symUse.get(k) || 0) + 1);
   const sortOpts = [['seq-desc','Ultimi visti'],['seq-asc','Ordine del diario'],['grado-desc','Giudizio più alto'],['grado-asc','Giudizio più basso'],['pref','Più stelle preferiti'],['anno-desc','Anno, recenti'],['anno-asc','Anno, vecchi'],['titolo','Titolo A–Z']];
   if (UI.sym) sortOpts.unshift(['sym', 'Più «' + (SYM[UI.sym]?.n || 'simbolo') + '»']);
-  const nAct = (UI.tipo !== 'tutti') + UI.cats.size + UI.stelle.size + UI.dec.size + (UI.sym ? 1 : 0) + UI.rivisti + UI.recensite;
+  const nAct = (UI.tipo !== 'tutti') + UI.cats.size + UI.stelle.size + UI.dec.size + UI.paese.size + UI.dur.size + (UI.sym ? 1 : 0) + UI.rivisti + UI.recensite;
+  const pc = new Map(); for (const e of all) for (const p of paesiDi(e)) pc.set(p, (pc.get(p) || 0) + 1);
+  const paesiTop = [...pc.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'it')).slice(0, 12);
+  for (const p of UI.paese) if (!paesiTop.some(([x]) => x === p)) paesiTop.push([p, pc.get(p) || 0]);
+  const durc = counts(e => durDi(e));
   const wide = window.matchMedia('(min-width: 981px)').matches;
   const symGroups = FAMORD.map(f => {
     const ss = SIMBOLI.filter(s => s.f === f && symUse.get(s.k));
     return ss.length ? `<div class="fam-h">${FAM[f]}</div>` + ss.map(s => `<button class="fct" data-sym="${esc(s.k)}" aria-pressed="${UI.sym === s.k}" title="${esc(s.n)}">${ico(s.k)}<span class="lb">${esc(s.n)}</span><span class="n">${symUse.get(s.k)}</span></button>`).join('') : '';
   }).join('');
-  main.innerHTML = banner + heroHTML() + annoBand() + premioHTML() + `<div class="db">
+  main.innerHTML = banner + heroHTML() + annoBand() + filmDelGiornoHTML() + premioHTML() + `<div class="db">
   <details class="facets" id="facets"${wide || UI.fopen ? ' open' : ''}><summary>${svgI('i-filtri')}Filtri${nAct ? ` · ${nAct} attivi` : ''}</summary><div class="fgs"><div class="fgs-h"><b>Filtri${nAct ? ` · ${nAct} attivi` : ''}</b><button type="button" class="btn small primary" data-fchiudi>Mostra i risultati</button></div>
     <div class="fg"><h4>Categoria</h4>
       ${CATORD.map(c => fct('cats', c, CAT[c].l, cc.get(c) || 0, `<span class="sw" style="background:var(${CAT[c].v})"></span>`)).join('')}
@@ -1554,6 +1603,8 @@ function renderDiario(main, banner){
     <div class="fg"><h4>Decennio di uscita</h4>
       ${DECORD.map(d => fct('dec', d, DEC[d].l, dc.get(d) || 0, `<span class="sw" style="background:${DEC[d].c}"></span>`)).join('')}
     </div>
+    ${paesiTop.length ? `<div class="fg"><h4>Paese di produzione</h4>${paesiTop.map(([p, n]) => fct('paese', p, esc(p), n)).join('')}</div>` : ''}
+    ${S.schede ? `<div class="fg"><h4>Durata</h4>${['a','b','c','d'].map(k => fct('dur', k, DURL[k], durc.get(k) || 0)).join('')}</div>` : ''}
     <div class="fg"><h4>Simboli</h4>${symGroups}</div>
   </div></details>
   <div class="dbmain">
@@ -1581,7 +1632,7 @@ function renderDiario(main, banner){
 function renderList(){
   const list = $('#list'); if (!list) return;
   const all = live(), arr = filtered();
-  const active = UI.q || UI.tipo !== 'tutti' || UI.cats.size || UI.stelle.size || UI.dec.size || UI.sym || UI.rivisti || UI.recensite;
+  const active = UI.q || UI.tipo !== 'tutti' || UI.cats.size || UI.stelle.size || UI.dec.size || UI.paese.size || UI.dur.size || UI.sym || UI.rivisti || UI.recensite;
   $('#resbar').innerHTML = `<span>${arr.length === all.length ? `${all.length.toLocaleString('it-IT')} visioni` : `${arr.length.toLocaleString('it-IT')} su ${all.length.toLocaleString('it-IT')} visioni`}${UI.sym ? ` con ${ico(UI.sym)} ${esc(SYM[UI.sym]?.n || '')}` : ''}</span>${active ? '<button class="linkbtn" id="reset">Azzera filtri</button>' : ''}`;
   list.innerHTML = arr.slice(0, UI.limit).map(rowHTML).join('') || '<p class="muted" style="padding:28px 14px;margin:0;text-align:center">Nessuna visione corrisponde ai filtri.</p>';
   $('#morebox').innerHTML = arr.length > UI.limit ? `<div class="more"><button class="btn" id="more">Mostra altre ${Math.min(150, arr.length - UI.limit)} (${(arr.length - UI.limit).toLocaleString('it-IT')} rimaste)</button></div>` : '';
@@ -1959,7 +2010,7 @@ function listaHTML(L){
 function normT(s){ return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
 function aggiornato(){ const xs = [S.sito && S.sito.aggiornato, S.opinione && S.opinione.aggiornata, ...live().map(actDate)].map(d10).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x)).sort(); return xs.pop() || ''; }
 function titoloVista(){
-  const T = {statistiche:'Statistiche', classifiche:'Classifiche', registi:'Registi', liste:'Film accomunati da…', legenda:'Legenda', opinioni:'Opinioni settimanali', progetto:'Il progetto'};
+  const T = {rassegne:'Rassegne', premi:'Premi barattolo', statistiche:'Statistiche', classifiche:'Classifiche', registi:'Registi', liste:'Film accomunati da…', legenda:'Legenda', opinioni:'Opinioni settimanali', progetto:'Il progetto'};
   let t = T[UI.view] || '';
   if (UI.view === 'classifiche' && UI.cls) { const c = (S.classifiche || []).find(x => clsSlug(x.nome) === UI.cls); if (c) t = 'Classifica ' + c.nome; }
   if (UI.view === 'liste' && UI.lista && S.liste) { const L = S.liste.liste.find(x => x.slug === UI.lista); if (L) t = L.nome; }
@@ -1968,6 +2019,7 @@ function titoloVista(){
   return t ? t + ' · ' + TITOLO0 : TITOLO0;
 }
 function piede(){
+  { const nr = rassegne().length, ap = anniPremi(); for (const el of document.querySelectorAll('nav.tabs a[data-v="rassegne"], #altro-rassegne, #f-rassegne')) el.hidden = !nr; for (const el of document.querySelectorAll('#altro-premi, #f-premi')) { el.hidden = !ap.length; if (ap.length) el.href = '#premi/' + ap[ap.length - 1]; } }
   const a = aggiornato(), fa = document.getElementById('f-agg'); if (fa) fa.textContent = a ? 'Aggiornato il ' + fmtData(a) : '';
   const A = anniDisponibili(), y = A.length ? A[A.length - 1].y : null;
   for (const id of ['f-anno', 'altro-anno']) { const el = document.getElementById(id); if (!el) continue; el.hidden = !y; if (y) { el.href = '#anno/' + y; (el.querySelector('span') || el).textContent = 'Il ' + y + ' in CiNegative'; } }
@@ -2081,6 +2133,7 @@ function annoHTML(){
   const sw = A.length > 1 ? `<nav class="yr-sw" aria-label="Anni">${A.map(x => `<a href="#anno/${x.y}"${x.y === Y.y ? ' aria-current="page"' : ''}>${x.y}</a>`).join('')}</nav>` : '';
   const finito = Y.a !== Infinity;
   return `<header class="ls-head"><div><p class="ls-kick">Riepilogo dell’anno</p><h2>Il ${Y.y} in CiNegative</h2>
+      ${premiAnno(Y.y) ? `<p style="margin:10px 0 0"><a class="btn small" href="#premi/${Y.y}">${canImg('pz-can')} I premi barattolo ${Y.y}</a></p>` : ''}
       <p class="ls-sub">${N} visioni ${finito ? `dell’anno, dalla voce n° ${Y.da} alla n° ${Y.a}` : `da gennaio a oggi, dalla voce n° ${Y.da} in poi`}.</p>${sw}</div></header>
   <div class="summary">
     <div class="tile"><div class="v">${N}</div><div class="l">visioni</div></div>
@@ -2153,6 +2206,8 @@ function inArchivio(){
   for (const c of (S.classifiche || [])) for (const v of (c.voci || [])) if (!dentro(v.rif)) add(v.titolo);
   if (S.liste && S.liste.liste) for (const L of S.liste.liste) for (const s of L.voci) { const f = (S.liste.film || {})[s] || {}; if (!dentro(f.id)) add(f.t || s.replace(/-/g, ' ')); }
   for (const x of ((S.lb && S.lb.non_abbinate) || [])) add(x.titolo_lb);
+  for (const R of rassegne()) for (const v of (R.voci || [])) if (!dentro(v.rif)) add(v.titolo);
+  for (const y of anniPremi()) { const P = premiAnno(y); for (const v of [...(P.top || []), ...(P.premi || [])]) if (v.titolo && !dentro(v.rif)) add(v.titolo); }
   return {diario:diario.length, fuori:fuori.size, tot:diario.length + fuori.size};
 }
 
@@ -2175,7 +2230,7 @@ function cercaRes(q){
   const n = normT(q).trim();
   if (!n) {
     const A = anniDisponibili(), y = A.length ? A[A.length - 1].y : null;
-    const pag = [['registi', 'Registi'], ...(y ? [['anno/' + y, 'Il ' + y + ' in CiNegative']] : []), ['classifiche', 'Classifiche'], ['liste', 'Film accomunati da…'], ['statistiche', 'Statistiche'], ['opinioni', 'Opinioni passate'], ['legenda', 'Legenda'], ['progetto', 'Il progetto']];
+    const pag = [...(rassegne().length ? [['rassegne', 'Rassegne']] : []), ...(anniPremi().length ? [['premi/' + anniPremi().slice(-1)[0], 'Premi barattolo']] : []), ['registi', 'Registi'], ...(y ? [['anno/' + y, 'Il ' + y + ' in CiNegative']] : []), ['classifiche', 'Classifiche'], ['liste', 'Film accomunati da…'], ['statistiche', 'Statistiche'], ['opinioni', 'Opinioni passate'], ['legenda', 'Legenda'], ['progetto', 'Il progetto']];
     box.innerHTML = `<div class="cr-g"><h4>Pagine</h4><div class="cr-chips">${pag.map(([h, l]) => `<button type="button" class="cr-chip" data-gohash="${esc(h)}">${esc(l)}</button>`).join('')}</div></div>`;
     return;
   }
@@ -2186,14 +2241,83 @@ function cercaRes(q){
   const reg = S.schede ? registiIdx().list.filter(r => ok(normT(r.nome))).slice(0, 5) : [];
   const cls = (S.classifiche || []).filter(c => ok(normT(c.nome + ' ' + (c.tag || '')))).slice(0, 5);
   const lst = (S.liste && S.liste.liste ? S.liste.liste : []).filter(L => ok(normT(L.nome + ' ' + (L.descr || '')))).slice(0, 5);
+  const ras = rassegne().filter(R => ok(normT(R.nome + ' ' + (R.testo || '')))).slice(0, 5);
+  if (/^\d{1,4}$/.test(n)) { const e = live().find(x => x.seq === +n); if (e && !film.includes(e)) film.unshift(e); }
   const g = (t, a) => a ? `<div class="cr-g"><h4>${t}</h4>${a}</div>` : '';
-  const itF = e => `<button type="button" class="cr" data-cr="f:${e.id}">${posterHTML(e, 92, 'ps')}<span class="cr-t">${esc(e.titolo)}</span><span class="cr-m"><span class="mono">${e.anno || ''}</span>${starsHTML(e)}</span></button>`;
+  const itF = e => `<button type="button" class="cr" data-cr="f:${e.id}">${posterHTML(e, 92, 'ps')}<span class="cr-t">${esc(e.titolo)}</span><span class="cr-m"><span class="mono">N° ${pad(e.seq)}</span><span class="mono">${e.anno || ''}</span>${starsHTML(e)}</span></button>`;
   const html = g('Film e serie', film.map(itF).join(''))
     + g('Registi', reg.map(r => `<button type="button" class="cr" data-cr="r:${esc(r.slug)}"><span class="cr-i">${svgI('i-regia')}</span><span class="cr-t">${esc(r.nome)}</span><span class="cr-m">${titoliN(r.voci.length)} · grado ${fmt(r.media)}</span></button>`).join(''))
     + g('Classifiche', cls.map(c => `<button type="button" class="cr" data-cr="c:${esc(clsSlug(c.nome))}"><span class="cr-i">${svgI('i-coppa')}</span><span class="cr-t">Classifica ${esc(c.nome)}</span><span class="cr-m">${titoliN(c.voci.length)}</span></button>`).join(''))
+    + g('Rassegne', ras.map(R => `<button type="button" class="cr" data-cr="s:${esc(clsSlug(R.nome))}"><span class="cr-i">${svgI('i-liste')}</span><span class="cr-t">${esc(R.nome)}</span><span class="cr-m">${R.voci.length} film</span></button>`).join(''))
     + g('Film accomunati da…', lst.map(L => `<button type="button" class="cr" data-cr="l:${esc(L.slug)}"><span class="cr-i">${svgI('i-liste')}</span><span class="cr-t">${esc(L.nome)}</span><span class="cr-m">${L.voci.length} film</span></button>`).join(''))
     + g('Citati in appunti e recensioni', testo.map(itF).join(''));
   box.innerHTML = html || `<p class="cr-vuoto">Nessun risultato per “${esc(q.trim())}”.</p>`;
+}
+
+/* ---------- Film del giorno, filtri per paese e durata, rassegne, premi barattolo ---------- */
+var DURL = {a:'Meno di 1 h 30', b:'Da 1 h 30 a 2 h', c:'Da 2 h a 2 h 30', d:'Oltre 2 h 30'};
+function paesiDi(e){ const s = schedaDi(e); return s && s.p ? s.p.slice(0, 3).map(q => PAESE_CORTO[q] || nomeWD(q)).filter(Boolean) : []; }
+function durDi(e){ const s = schedaDi(e); if (!s || !s.d || e.tipo === 'serie') return '-'; return s.d < 90 ? 'a' : s.d < 120 ? 'b' : s.d < 150 ? 'c' : 'd'; }
+function estrattoT(t, n){ t = String(t || '').replace(/\s+/g, ' ').trim(); if (t.length <= n) return t; const c = t.slice(0, n); return c.slice(0, Math.max(c.lastIndexOf(' '), n - 20)).replace(/[\s,.;:–-]+$/, '') + '…'; }
+
+/* il film del giorno: lo stesso per tutti nello stesso giorno, scelto tra le voci con locandina e un testo */
+function filmDelGiorno(){
+  const C = live().filter(e => e.poster && (e.verde || (e.stelle || 0) >= 4) && e.recensioni.some(r => !r.spoiler && String(r.testo || '').trim().length >= 60)).sort((a, b) => a.seq - b.seq);
+  if (!C.length) return null;
+  const k = dayISO(new Date()); let h = 2166136261;
+  for (let i = 0; i < k.length; i++) { h ^= k.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  return C[h % C.length];
+}
+function filmDelGiornoHTML(){
+  const e = filmDelGiorno(); if (!e) return '';
+  const r = e.recensioni.find(x => !x.spoiler && String(x.testo || '').trim().length >= 60);
+  const testo = estrattoT(r ? r.testo : '', 190);
+  const f = chiFirma(e, schedaDi(e));
+  const chi = f.q.slice(0, 2).map(nomeWD).filter(Boolean).join(', ');
+  const meta = [e.anno || '', chi ? (f.lab === 'Regia' ? 'regia di ' : f.lab.toLowerCase() + ' ') + chi : ''].filter(Boolean).join(' · ');
+  return `<section class="fdg" aria-label="Film del giorno"><button type="button" class="fdg-c" data-cr="f:${e.id}">${posterHTML(e, 250, 'vp')}
+    <span class="fdg-t"><span class="fdg-k">Film del giorno · ${esc(dataCorta(dayISO(new Date())))} · N° ${pad(e.seq)}</span><span class="fdg-h">${esc(e.titolo)}</span>${meta ? `<span class="fdg-m">${esc(meta)}</span>` : ''}
+      <span class="fdg-g">${starsHTML(e)}<span>${esc(SCALA[gradino(e)].t)}</span></span>${testo ? `<span class="fdg-x">${r ? '«' + esc(testo) + '»' : esc(testo)}</span>` : ''}</span>${svgI('i-dx')}</button></section>`;
+}
+
+/* voci di rassegne e premi: una voce del diario apre la scheda; un film fuori dal diario resta indicato come tale */
+function voceDi(v){ const e = v && v.rif ? S.entries.get(v.rif) : null; return e && !e.eliminato ? e : null; }
+function tileVoce(v, i){
+  const e = voceDi(v); if (e) return tileHTML(e, i);
+  return `<div class="ptile fuori-t">${i != null ? `<span class="rn">${i + 1}</span>` : ''}${posterHTML({titolo:v.titolo, poster:v.poster, poster_w:v.poster_w}, 250, 'vp')}<span class="vt">${esc(v.titolo)}</span><span class="vm"><span class="fuori">Film visto ma non recensito nel diario</span></span></div>`;
+}
+function rassegne(){ return (S.rassegne && S.rassegne.liste) || []; }
+function premiAnno(y){ const a = (S.premi && S.premi.anni) || {}; return a[String(y)] || null; }
+function anniPremi(){ return Object.keys((S.premi && S.premi.anni) || {}).sort(); }
+
+function rassegneHTML(){
+  const L = rassegne();
+  if (!L.length) return stateHTML('Ancora nessuna rassegna', 'Le rassegne compaiono qui appena vengono pubblicate.');
+  if (UI.sub) {
+    const R = L.find(x => clsSlug(x.nome) === UI.sub);
+    if (!R) return stateHTML('Rassegna non trovata', 'Il nome potrebbe essere cambiato: tutte le rassegne sono nella pagina Rassegne.');
+    const altre = L.filter(x => x !== R);
+    return `<header class="ls-head"><div><p class="ls-kick"><a href="#rassegne">${svgI('i-sx')} Rassegne</a></p><h2>${esc(R.nome)}</h2>${R.testo ? `<p class="rs-testo">${esc(R.testo)}</p>` : ''}</div>
+      <div class="ls-meta"><dl class="ls-nums"><div><dt>Film</dt><dd>${R.voci.length}</dd></div></dl></div></header>
+      <div class="pgrid num">${R.voci.map((v, i) => tileVoce(v, i)).join('')}</div>
+      ${altre.length ? `<nav class="rk-altre" aria-label="Altre rassegne"><h3>Altre rassegne</h3><div>${altre.map(x => `<a href="#rassegne/${encodeURIComponent(clsSlug(x.nome))}">${esc(x.nome)}</a>`).join('')}</div></nav>` : ''}`;
+  }
+  return `<header class="ls-head"><div><p class="ls-kick">Rassegne</p><h2>Film in dialogo</h2><p class="ls-sub">Piccole selezioni di film legati da un’idea, ciascuna con una breve introduzione.</p></div>
+    <div class="ls-meta"><dl class="ls-nums"><div><dt>Rassegne</dt><dd>${L.length}</dd></div></dl></div></header>
+    <div class="rs-grid">${L.map(R => `<a class="rs-c" href="#rassegne/${encodeURIComponent(clsSlug(R.nome))}"><span class="rs-p" aria-hidden="true">${R.voci.slice(0, 6).map(v => posterHTML(voceDi(v) || {titolo:v.titolo, poster:v.poster, poster_w:v.poster_w}, 120, 'ps')).join('')}</span><span class="rs-n">${esc(R.nome)}</span>${R.testo ? `<span class="rs-x">${esc(estrattoT(R.testo, 170))}</span>` : ''}<span class="rs-m">${R.voci.length} film · apri la rassegna ›</span></a>`).join('')}</div>`;
+}
+
+function premiHTML(){
+  const anni = anniPremi();
+  if (!anni.length) return stateHTML('Premi non ancora assegnati', 'I premi barattolo compaiono qui quando vengono pubblicati.');
+  const y = anni.includes(String(UI.sub)) ? String(UI.sub) : anni[anni.length - 1];
+  const P = premiAnno(y);
+  const sw = anni.length > 1 ? `<nav class="yr-sw" aria-label="Anni">${anni.map(a => `<a href="#premi/${a}"${a === y ? ' aria-current="page"' : ''}>${a}</a>`).join('')}</nav>` : '';
+  const premi = (P.premi || []).filter(p => p.titolo);
+  return `<header class="ls-head pz-head"><div><p class="ls-kick">${canImg('pz-can')} Premi barattolo</p><h2>I premi barattolo ${y}</h2><p class="ls-sub">La top 10 dell’anno e i premi, scelti da Ethan.</p>${sw}</div>
+    ${anniDisponibili().some(x => String(x.y) === y) ? `<div class="ls-meta"><a class="btn small" href="#anno/${y}">Il ${y} in CiNegative ›</a></div>` : ''}</header>
+    ${(P.top || []).length ? `<h3 class="yr-h">La top 10 del ${y}</h3><div class="pgrid num">${P.top.map((v, i) => tileVoce(v, i)).join('')}</div>` : ''}
+    ${premi.length ? `<h3 class="yr-h">I premi</h3><div class="pz-grid">${premi.map(p => `<div class="pz"><p class="pz-k">${esc(p.nome)}</p>${tileVoce(p)}</div>`).join('')}</div>` : ''}`;
 }
 
 /* ---------- Legenda ---------- */
@@ -2285,7 +2409,7 @@ document.addEventListener('click', ev => {
   if (ds.golista) { closeOverlay(); location.hash = 'liste/' + encodeURIComponent(ds.golista); return; }
   if (ds.gocls) { closeOverlay(); location.hash = 'classifiche/' + encodeURIComponent(ds.gocls); return; }
   if (ds.gohash !== undefined) { chiudiCerca(); if (UI.open) closeOverlay(); if (location.hash === '#' + ds.gohash) { routeFromHash(); render(); } else location.hash = ds.gohash; return; }
-  if (ds.cr) { const k = ds.cr.slice(0, 1), v = ds.cr.slice(2); chiudiCerca(); if (k === 'f') { openDetail(v); return; } if (UI.open) closeOverlay(); location.hash = (k === 'r' ? 'registi/' : k === 'c' ? 'classifiche/' : 'liste/') + encodeURIComponent(v); return; }
+  if (ds.cr) { const k = ds.cr.slice(0, 1), v = ds.cr.slice(2); chiudiCerca(); if (k === 'f') { openDetail(v); return; } if (UI.open) closeOverlay(); location.hash = (k === 'r' ? 'registi/' : k === 'c' ? 'classifiche/' : k === 's' ? 'rassegne/' : 'liste/') + encodeURIComponent(v); return; }
   if (ds.caso !== undefined) { const L = live(); if (L.length) { chiudiCerca(); openDetail(L[Math.floor(Math.random() * L.length)].id); } return; }
   if (ds.rgs) { UI.rgs = ds.rgs; document.querySelectorAll('[data-rgs]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rgs === UI.rgs)); const g = $('#rg-grid'); if (g) g.innerHTML = rgGrid(); return; }
   if (ds.rgall !== undefined) { UI.rgall = true; const g = $('#rg-grid'); if (g) g.innerHTML = rgGrid(); return; }
@@ -2311,7 +2435,7 @@ document.addEventListener('click', ev => {
   if (ds.prc) { const s = $('#pr-strip'); if (s) s.scrollBy({left:+ds.prc * Math.max(200, s.clientWidth * .8), behavior:'smooth'}); return; }
   if (ds.premioDb !== undefined) { UI.sym = PREMIO; UI.sort = 'sym'; UI.limit = 150; render(); const d = $('.db'); if (d) d.scrollIntoView({behavior:'smooth', block:'start'}); return; }
   if (t.id === 'more') { UI.limit += 150; renderList(); return; }
-  if (t.id === 'reset') { Object.assign(UI, {q:'', tipo:'tutti', sym:null, rivisti:false, recensite:false, limit:150}); UI.cats.clear(); UI.stelle.clear(); UI.dec.clear(); if (UI.sort === 'sym') UI.sort = 'seq-desc'; render(); return; }
+  if (t.id === 'reset') { Object.assign(UI, {q:'', tipo:'tutti', sym:null, rivisti:false, recensite:false, limit:150}); UI.cats.clear(); UI.stelle.clear(); UI.dec.clear(); UI.paese.clear(); UI.dur.clear(); if (UI.sort === 'sym') UI.sort = 'seq-desc'; render(); return; }
   if (ds.f) {
     if (ds.f === 'tipo') UI.tipo = ds.val;
     else if (ds.f === 'rivisti') UI.rivisti = !UI.rivisti;
@@ -2321,7 +2445,7 @@ document.addEventListener('click', ev => {
   }
   if (ds.sym) { UI.sym = UI.sym === ds.sym ? null : ds.sym; UI.sort = UI.sym ? 'sym' : (UI.sort === 'sym' ? 'seq-desc' : UI.sort); UI.limit = 150; render(); return; }
   // salti da statistiche
-  const go = (fn) => { Object.assign(UI, {q:'', tipo:'tutti', sym:null, rivisti:false, recensite:false, limit:150, sort:'grado-desc'}); UI.cats.clear(); UI.stelle.clear(); UI.dec.clear(); fn(); location.hash = 'diario'; if (UI.view === 'diario') render(); };
+  const go = (fn) => { Object.assign(UI, {q:'', tipo:'tutti', sym:null, rivisti:false, recensite:false, limit:150, sort:'grado-desc'}); UI.cats.clear(); UI.stelle.clear(); UI.dec.clear(); UI.paese.clear(); UI.dur.clear(); fn(); location.hash = 'diario'; if (UI.view === 'diario') render(); };
   if (ds.gotoCat) { go(() => UI.cats.add(ds.gotoCat)); return; }
   if (ds.gotoDec) { go(() => UI.dec.add(ds.gotoDec)); return; }
   if (ds.gotoSym) { go(() => { UI.sym = ds.gotoSym; UI.sort = 'sym'; }); return; }

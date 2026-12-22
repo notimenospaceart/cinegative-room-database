@@ -782,6 +782,13 @@ img.ic-can{display:inline-block;width:auto;height:18px;flex:none;vertical-align:
 :root[data-theme="barattolo"] .premio{background:linear-gradient(180deg,rgba(189,206,216,.3),rgba(189,206,216,0) 120px),var(--surface)}
 :root[data-theme="barattolo"] .like[aria-pressed="true"]{color:#8a4a52;border-color:#d2a9a4;background:#f6e9e6}
 :root[data-theme="barattolo"] header.top::after{background:linear-gradient(90deg,#0f0b09 0 8%,#12323f 8% 17%,#287179 17% 25%,#bdced8 25% 34%,#59752d 34% 42%,#80a13e 42% 54%,#e0a76a 54% 62%,#f0e8a5 62% 71%,#b37f71 71% 74%,#95543d 74% 87%,#bf5f17 87% 100%)}
+/* ===== cornice della modalità barattolo: verde pisello (l'azzurro lo porta già il barattolo) ===== */
+:root[data-theme="barattolo"] header.top,:root[data-theme="barattolo"] .bnav{
+  --surface:#4f6b25; --ink:#f8f3d8; --ink-2:#ebe5c4; --ink-3:#e0e7c2; --line:#628033; --line-2:#80a13e; --accent:#ffe08a; --focus:#f8f3d8;
+  background:#4f6b25; border-color:#3f561c; color:#f8f3d8}
+:root[data-theme="barattolo"] body::before{background:#4f6b25}
+:root[data-theme="barattolo"] .brand .logo{color:#f6ebb8}
+:root[data-theme="barattolo"] .h-op{border-color:#4f6b25}
 [hidden]{display:none!important}
 </style>
 
@@ -870,7 +877,7 @@ img.ic-can{display:inline-block;width:auto;height:18px;flex:none;vertical-align:
   <a href="#" id="author-link" style="margin-left:auto"></a>
 </footer>
 <script>
-document.addEventListener('DOMContentLoaded',function(){var r=document.documentElement,m=document.querySelector('meta[name=theme-color]'),C={light:'#dde0d7',dark:'#0d1005',barattolo:'#12323f'};
+document.addEventListener('DOMContentLoaded',function(){var r=document.documentElement,m=document.querySelector('meta[name=theme-color]'),C={light:'#dde0d7',dark:'#0d1005',barattolo:'#4f6b25'};
 function set(t,salva){if(!C[t])t='light';if(t==='light')r.removeAttribute('data-theme');else r.setAttribute('data-theme',t);document.querySelectorAll('[data-tema]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-tema')===t?'true':'false')});if(m)m.setAttribute('content',C[t]);if(salva){try{localStorage.setItem('cnr-theme',t)}catch(e){}}}
 window.cnrTema=function(){return r.getAttribute('data-theme')||'light'};set(window.cnrTema(),false);
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-tema]');if(!b)return;var t=b.getAttribute('data-tema');
@@ -1984,13 +1991,13 @@ boot();
     const r = seed(Math.round(vw) * 7 + 13), dr = [];
     for (const [a, b] of [[0, inL], [inR, vw]]) {
       const w = b - a; if (w < 12) continue;
-      const n = Math.max(1, Math.min(5, Math.round(w / 70))), wm = Math.min(12, w * .42);
-      for (let i = 0; i < n; i++) dr.push({x:a + w * (i + .3 + r() * .4) / n, w:Math.max(3, wm * (.45 + r() * .55)), len:60 + r() * 260, dentro:false});
+      const n = Math.max(3, Math.min(9, Math.round(w / 34))), wm = Math.min(18, w * .6);
+      for (let i = 0; i < n; i++) dr.push({x:a + w * (i + .3 + r() * .4) / n, w:Math.max(4, wm * (.55 + r() * .45)), len:170 + r() * 520, dentro:false});
     }
     const hero = document.querySelector('.hero');
     if (hero) {
-      const hb = hero.getBoundingClientRect().bottom + sy, n = Math.max(2, Math.round((inR - inL) / 170));
-      for (let i = 0; i < n; i++) dr.push({x:inL + 24 + (inR - inL - 48) * (i + .2 + r() * .6) / n, w:5 + r() * 5, len:hb - (hB + 8) + 6 + r() * 9, dentro:true});
+      const hb = hero.getBoundingClientRect().bottom + sy, n = Math.max(3, Math.round((inR - inL) / 105));
+      for (let i = 0; i < n; i++) dr.push({x:inL + 24 + (inR - inL - 48) * (i + .2 + r() * .6) / n, w:6 + r() * 7, len:hb - (hB + 8) + 10 + r() * 14, dentro:true});
     }
     if (!fisso) {                                                               // dove si posa alla fine
       if (hero) {
@@ -2009,7 +2016,7 @@ boot();
     can.style.width = G.W + 'px'; can.style.height = G.H + 'px'; can.style.left = G.x + 'px'; can.style.top = G.y + 'px';
     can.style.transformOrigin = `${(G.dir > 0 ? BR : BL) * 100}% ${BB * 100}%`;
     const r = seed(Math.round(G.vw) + 3), pts = [], sp = G.top - G.hB;
-    for (let x = G.vw + 30; x > -60; x -= 30 + r() * 26) pts.push([x, G.hB + sp * .35 + Math.pow(r(), .8) * (sp * .65 + 1)]);
+    for (let x = G.vw + 30; x > -60; x -= 26 + r() * 22) pts.push([x, G.hB + sp * .45 + 3 + Math.pow(r(), .8) * (sp * .75 + 6)]);
     let onda = `M-20 ${G.hB - 3} H${G.vw + 40} L${pts[0][0]} ${pts[0][1]}`;
     for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; onda += ` Q${x0} ${y0} ${(x0 + x1) / 2} ${(y0 + y1) / 2}`; }
     onda += ` L-20 ${pts[pts.length - 1][1]}`;
@@ -2102,13 +2109,13 @@ boot();
     const g = {L:r.left, R:r.right, T:hr.bottom, H, W, x, y, pivotX, pivotY, lipX, lipY, land:lipX - 3, vw:innerWidth, vh:innerHeight};
     const rnd = seed(Math.round(r.width) * 3 + Math.round(hr.bottom)), dr = [];
     for (const [a, b] of [[r.left + 4, r.left + 15], [r.right - 15, r.right - 4]]) {        // colate nei margini della scheda, dove non c'è testo
-      const n = 1 + Math.floor(rnd() * 2);
-      for (let i = 0; i < n; i++) dr.push({x:a + (b - a) * (i + .3 + rnd() * .4) / n, w:3 + rnd() * 3, len:40 + rnd() * 170});
+      const n = 3 + Math.floor(rnd() * 2);
+      for (let i = 0; i < n; i++) dr.push({x:a + (b - a) * (i + .3 + rnd() * .4) / n, w:4 + rnd() * 4, len:140 + rnd() * 430});
     }
-    for (let i = 0; i < 5; i++) dr.push({x:r.left + 30 + (r.right - r.left - 60) * (i + .2 + rnd() * .6) / 5, w:3 + rnd() * 2.5, len:3 + rnd() * 8});
+    for (let i = 0; i < 8; i++) dr.push({x:r.left + 30 + (r.right - r.left - 60) * (i + .2 + rnd() * .6) / 8, w:3 + rnd() * 3, len:4 + rnd() * 14});
     for (const d of dr) d.t0 = Math.abs(d.x - g.land) / Math.max(1, g.land - r.left, r.right - g.land);
     const pts = [];
-    for (let x2 = r.right + 10; x2 > r.left - 20; x2 -= 18 + rnd() * 16) pts.push([x2, g.T + 3 + rnd() * 6]);
+    for (let x2 = r.right + 10; x2 > r.left - 20; x2 -= 16 + rnd() * 14) pts.push([x2, g.T + 5 + rnd() * 9]);
     let onda = `M${r.left - 10} ${g.T - 1} H${r.right + 10} L${pts[0][0]} ${pts[0][1]}`;
     for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; onda += ` Q${x0} ${y0} ${(x0 + x1) / 2} ${(y0 + y1) / 2}`; }
     g.onda = onda + ` L${r.left - 10} ${pts[pts.length - 1][1]}Z`;

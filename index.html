@@ -2937,3 +2937,23 @@ boot();
   });
 })();
 </script>
+<script>
+/* Copia vecchia nella cache del browser (GitHub Pages la tiene fino a 10 minuti): se sul sito c'è una versione più nuova, ricarica una volta. */
+(function(){
+  try {
+    var K = 'cnr-ricarica', ora = Date.now();
+    if (ora - (+(sessionStorage.getItem(K) || 0)) < 120000) return;
+    var mio = (document.getElementById('cnr-data') || {}).textContent || '';
+    var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {}, dim = nav.decodedBodySize || 0;
+    var dirSito = location.pathname.replace(/(premi|film|classifica)\/[^/]*$/, '').replace(/[^/]*$/, ''), allaRadice = /(\/|index\.html)$/.test(location.pathname);
+    setTimeout(function(){
+      fetch(dirSito + 'index.html?v=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){
+        if (!t) return;
+        var m = t.match(/<script id="cnr-data" type="application\/json">([\s\S]*?)<\/script>/);
+        var diversi = (m && mio && m[1] !== mio) || (dim > 0 && allaRadice && new TextEncoder().encode(t).length !== dim);
+        if (diversi) { sessionStorage.setItem(K, String(Date.now())); location.reload(); }
+      }).catch(function(){});
+    }, 1200);
+  } catch (e) {}
+})();
+</script>

@@ -2,5 +2,5 @@
 <html lang="it"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CiNegative Film Room Database</title>
-<script>(function(){var p=location.pathname,m=p.match(/^(.*\/)film\/(f\d+)(?:\.html)?\/?$/),c=p.match(/^(.*\/)classifica\/([a-z0-9-]+)(?:\.html)?\/?$/),b=m?m[1]:c?c[1]:(p.match(/^\/[^/]+\//)||['/'])[0];location.replace(b+(m?'#film/'+m[2]:c?'#classifiche/'+c[2]:''));})();</script>
+<script>(function(){var p=location.pathname,m=p.match(/^(.*\/)film\/(f\d+)(?:\.html)?\/?$/),c=p.match(/^(.*\/)classifica\/([a-z0-9-]+)(?:\.html)?\/?$/),z=p.match(/^(.*\/)premi\/(\d{4})(?:\.html)?\/?$/),g=p.match(/^(.*\/)pagina\/([a-z0-9-]+)(?:\.html)?\/?$/),b=m?m[1]:c?c[1]:z?z[1]:g?g[1]:(p.match(/^\/[^/]+\//)||['/'])[0];location.replace(b+(m?'#film/'+m[2]:c?'#classifiche/'+c[2]:z?'#premi/'+z[2]:g?'#'+g[2].replace(/--/g,'/'):location.hash));})();</script>
 </head><body><p><a href="/cinegative-room-database/">CiNegative Film Room Database</a></p></body></html>

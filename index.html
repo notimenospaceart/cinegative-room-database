@@ -895,6 +895,8 @@ img.ic-can{display:inline-block;width:auto;height:18px;flex:none;vertical-align:
 /* riepilogo dell'anno */
 .yband{display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap;margin:0 0 18px;padding:11px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);text-decoration:none}
 .yband:hover{border-color:var(--line-2)}
+.ybands{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:0 12px}
+.ybands .yband{margin-bottom:18px}
 .yb-k{font:600 10px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
 .yband b{font:600 17px var(--f-cond)}
 .yb-m{font-size:12.5px;color:var(--ink-2);margin-right:auto}
@@ -1038,6 +1040,7 @@ footer.site{contain-intrinsic-size:auto 60px}
       <a href="#classifiche" data-v="classifiche">Classifiche</a>
       <a href="#registi" data-v="registi">Registi</a>
       <a href="#rassegne" data-v="rassegne" hidden>Rassegne</a>
+      <a href="#premi" data-v="premi" hidden>Premi</a>
       <a href="#liste" data-v="liste" title="Film accomunati da… (le liste di Letterboxd)"><span class="tl-l">Film accomunati da…</span><span class="tl-s">Accomunati</span></a>
       <a href="#legenda" data-v="legenda">Legenda</a>
     </nav>
@@ -1592,7 +1595,7 @@ function renderDiario(main, banner){
     const ss = SIMBOLI.filter(s => s.f === f && symUse.get(s.k));
     return ss.length ? `<div class="fam-h">${FAM[f]}</div>` + ss.map(s => `<button class="fct" data-sym="${esc(s.k)}" aria-pressed="${UI.sym === s.k}" title="${esc(s.n)}">${ico(s.k)}<span class="lb">${esc(s.n)}</span><span class="n">${symUse.get(s.k)}</span></button>`).join('') : '';
   }).join('');
-  main.innerHTML = banner + heroHTML() + annoBand() + filmDelGiornoHTML() + premioHTML() + `<div class="db">
+  main.innerHTML = banner + heroHTML() + (b => b ? `<div class="ybands">${b}</div>` : '')(annoBand() + premiBand()) + filmDelGiornoHTML() + premioHTML() + `<div class="db">
   <details class="facets" id="facets"${wide || UI.fopen ? ' open' : ''}><summary>${svgI('i-filtri')}Filtri${nAct ? ` · ${nAct} attivi` : ''}</summary><div class="fgs"><div class="fgs-h"><b>Filtri${nAct ? ` · ${nAct} attivi` : ''}</b><button type="button" class="btn small primary" data-fchiudi>Mostra i risultati</button></div>
     <div class="fg"><h4>Categoria</h4>
       ${CATORD.map(c => fct('cats', c, CAT[c].l, cc.get(c) || 0, `<span class="sw" style="background:var(${CAT[c].v})"></span>`)).join('')}
@@ -2021,7 +2024,7 @@ function titoloVista(){
   return t ? t + ' · ' + TITOLO0 : TITOLO0;
 }
 function piede(){
-  { const nr = rassegne().length, ap = anniPremi(); for (const el of document.querySelectorAll('nav.tabs a[data-v="rassegne"], #altro-rassegne, #f-rassegne')) el.hidden = !nr; for (const el of document.querySelectorAll('#altro-premi, #f-premi')) { el.hidden = !ap.length; if (ap.length) el.href = '#premi/' + ap[ap.length - 1]; } }
+  { const nr = rassegne().length, ap = anniPremi(); for (const el of document.querySelectorAll('nav.tabs a[data-v="rassegne"], #altro-rassegne, #f-rassegne')) el.hidden = !nr; for (const el of document.querySelectorAll('nav.tabs a[data-v="premi"], #altro-premi, #f-premi')) { el.hidden = !ap.length; if (ap.length) el.href = '#premi/' + ap[ap.length - 1]; } }
   const a = aggiornato(), fa = document.getElementById('f-agg'); if (fa) fa.textContent = a ? 'Aggiornato il ' + fmtData(a) : '';
   const A = anniDisponibili(), y = A.length ? A[A.length - 1].y : null;
   for (const id of ['f-anno', 'altro-anno']) { const el = document.getElementById(id); if (!el) continue; el.hidden = !y; if (y) { el.href = '#anno/' + y; (el.querySelector('span') || el).textContent = 'Il ' + y + ' in CiNegative'; } }
@@ -2110,6 +2113,11 @@ function anniDisponibili(){
   return out;
 }
 function vociAnno(Y){ return live().filter(e => e.seq >= Y.da && e.seq <= Y.a); }
+function premiBand(){
+  const ap = anniPremi(), y = ap[ap.length - 1]; if (!y) return '';
+  const P = premiAnno(y), nomi = (P.premi || []).map(p => p.nome).slice(0, 3);
+  return `<a class="yband" href="#premi/${y}"><span class="yb-k">Premi</span><b>I premi del ${y}</b><span class="yb-m">${esc(nomi.join(', '))}${(P.premi || []).length > 3 ? '…' : ''}</span>${svgI('i-dx')}</a>`;
+}
 function annoBand(){
   const A = anniDisponibili(), Y = A[A.length - 1]; if (!Y) return '';
   const n = vociAnno(Y).length; if (n < 10) return '';

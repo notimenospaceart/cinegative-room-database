@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#dde0d7">
-<script>try{if("scrollRestoration" in history)history.scrollRestoration="manual"}catch(e){}try{var t=localStorage.getItem("cnr-theme");if(t==="dark"||t==="barattolo")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>try{if("scrollRestoration" in history)history.scrollRestoration="manual"}catch(e){}try{var hh=location.hash.replace(/^#\/?/,"");if(hh&&hh!=="diario")document.documentElement.classList.add("noist")}catch(e){}try{var t=localStorage.getItem("cnr-theme");if(t==="dark"||t==="barattolo")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <title>CiNegative Film Room Database</title>
 <meta name="description" content="CiNegative Film Room Database: il diario dei film visti, con giudizi, locandine e recensioni. Creato da Ethan.">
 <meta name="author" content="Ethan">
@@ -89,6 +89,10 @@ nav.tabs .tl-s{display:none}
 
 main{padding-block:20px 110px}
 .state{padding:72px 0;text-align:center;color:var(--ink-2);max-width:520px;margin:0 auto}
+html:not(.noist) #main>[data-ist]~.state{display:none}
+html.noist #main>[data-ist]{display:none}
+.ist-sotto{display:flex;align-items:center;justify-content:center;gap:12px;padding:34px 0;color:var(--ink-3);font-size:13.5px}
+.ist-sotto .reel{width:22px;height:22px;margin:0;border-width:2px}
 .state h2{font-family:var(--f-cond);font-weight:600;font-size:24px;margin:0 0 8px;color:var(--ink)}
 .reel{width:40px;height:40px;margin:0 auto 18px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -1049,6 +1053,15 @@ html[data-theme="dark"] .cct .giu{color:#ff8a7a}
 .cct li span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cct li:hover span{text-decoration:underline}
 @media (max-width:520px){.cct{grid-template-columns:1fr}}
+.simili{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sim-c{display:flex;flex-direction:column;gap:3px;min-width:0;padding:0;border:0;background:none;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.sim-c .vp{margin-bottom:5px}
+.sim-c:hover .vp img{transform:scale(1.035)}
+.sim-t{font:600 13.5px/1.25 var(--f-body);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sim-m{font:11.5px var(--f-mono);color:var(--ink-3)}
+.sim-s{display:flex;align-items:center;font-size:11px}
+.sim-r{font:11.5px/1.3 var(--f-body);color:var(--ink-2)}
+@media (max-width:520px){.simili{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cc-link{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;text-decoration:none;color:inherit}
 .cc-link b{font-size:17px}
 /* grana pellicola */
@@ -1156,9 +1169,20 @@ footer.site{contain-intrinsic-size:auto 60px}
   </div>
 </header>
 
-<main class="wrap" id="main">
+<main class="wrap" id="main"><!--istantanea--><div data-ist="2026-12-23"><section class="hero" aria-labelledby="hero-t">
+    <div class="h-top"><div class="h-intro"><h2 id="hero-t">Benvenuti in CiNegative Film Room</h2><p class="h-week"><span class="h-dot" aria-hidden="true"></span>Settimana 17 dicembre – 23 dicembre 2026<span class="h-agg"> · aggiornato il 23 dic</span></p><button type="button" class="h-best" data-id="f0306"><span class="ps" data-i="M"></span><span class="h-best-tx"><span class="h-best-k">Il giudizio più alto della settimana</span><span class="h-best-t">Mulhollan Drive</span><span class="h-best-m"><span class="mono">2001</span><span class="stars " role="img" aria-label="5 stelle su 5"><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg></span><span class="mods"><span class="capsq" title="Capolavoro"></span><span class="pm" title="Più">+</span></span></span></span><svg class="ic " aria-hidden="true"><use href="#i-dx"></use></svg></button></div>
+      <dl class="h-stats"><div><dt>Nuove</dt><dd>2</dd></div><div><dt>Rivisti</dt><dd>7</dd></div><div><dt>Recensioni</dt><dd>2</dd></div><div title="1058 nel diario e 149 film visti ma non recensiti nel diario"><dt>In archivio</dt><dd>1207</dd></div></dl></div>
+    <div class="h-low"><div class="h-car"><div class="h-car-h"><h3>Ultime visioni e revisioni</h3><span class="h-nav" id="car-nav"><button class="x" data-car="-1" aria-label="Scorri indietro"><svg class="ic " aria-hidden="true"><use href="#i-sx"></use></svg></button><button class="x" data-car="1" aria-label="Scorri avanti"><svg class="ic " aria-hidden="true"><use href="#i-dx"></use></svg></button></span></div><div class="car" id="car"><button class="vcard" data-id="f1058"><span class="vp" data-i="p"><span class="tpo" aria-hidden="true"><b>La persona peggiore del mondo</b><i>2021</i></span></span><span class="vk">Nuovo · 21 dic</span><span class="vt">La persona peggiore del mondo</span><span class="vm"><span class="mono">2021</span><span class="stars " role="img" aria-label="3 stelle su 5"><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="off" aria-hidden="true"><use href="#i-star"></use></svg><svg class="off" aria-hidden="true"><use href="#i-star"></use></svg></span><span class="mods"><span class="pm" title="Più">+</span></span></span></button><button class="vcard" data-id="f1057"><span class="vp" data-i="d"><span class="tpo" aria-hidden="true"><b>The drama</b><i>2026</i></span></span><span class="vk">Aggiornato · 21 dic</span><span class="vt">The drama</span><span class="vm"><span class="mono">2026</span><span class="stars " role="img" aria-label="2 stelle su 5"><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="off" aria-hidden="true"><use href="#i-star"></use></svg><svg class="off" aria-hidden="true"><use href="#i-star"></use></svg><svg class="off" aria-hidden="true"><use href="#i-star"></use></svg></span><span class="mods"><span class="pm" title="Più">+</span></span></span></button><button class="vcard" data-id="f1038"><span class="vp" data-i="S"><span class="tpo" aria-hidden="true"><b>Stalker</b><i>1979</i></span></span><span class="vk">Aggiornato · 21 dic</span><span class="vt">Stalker</span><span class="vm"><span class="mono">1979</span><span class="stars " role="img" aria-label="5 stelle su 5"><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg></span><span class="mods"><span class="capsq" title="Capolavoro"></span><span class="pm" title="Più">+</span></span></span></button><button class="vcard" data-id="f1011"><span class="vp" data-i="E"><span class="tpo" aria-hidden="true"><b>Essere John Malkovich</b><i>1999</i></span></span><span class="vk">Aggiornato · 21 dic</span><span class="vt">Essere John Malkovich</span><span class="vm"><span class="mono">1999</span><span class="stars " role="img" aria-label="5 stelle su 5"><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg></span><span class="mods"><span class="pm" title="Più">+</span></span></span></button><button class="vcard" data-id="f1002"><span class="vp" data-i="I"><span class="tpo" aria-hidden="true"><b>Inland Empire</b><i>2006</i></span></span><span class="vk">Aggiornato · 21 dic</span><span class="vt">Inland Empire</span><span class="vm"><span class="mono">2006</span><span class="stars " role="img" aria-label="5 stelle su 5"><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg></span></span></button><button class="vcard" data-id="f0975"><span class="vp" data-i="L"><span class="tpo" aria-hidden="true"><b>Lost Highway</b><i>1997</i></span></span><span class="vk">Aggiornato · 21 dic</span><span class="vt">Lost Highway</span><span class="vm"><span class="mono">1997</span><span class="stars " role="img" aria-label="5 stelle su 5"><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg></span></span></button></div></div>
+      <aside class="h-side"><button type="button" class="h-best h-entra" data-goto-db=""><span class="h-best-tx"><span class="h-best-k">Segui le ultime uscite settimanali e il database aggiornato.</span><span class="h-best-t">Entra nel mondo cinematografico globale.</span><span class="h-best-m"><span class="mono">Esplora il database</span></span></span><svg class="ic " aria-hidden="true"><use href="#i-dx"></use></svg></button><div class="h-op"><div class="h-op-h"><h3>Opinione settimanale</h3><span class="mono">21 dic</span></div><p>Settimana in cui si preferisce puntare il dito su ciò che funziona editorialmente piuttosto che su ciò che piace singolarmente. Editorialmente e fenomenologicamente sono più significativi i disastri estetici.</p><a class="h-op-a" href="#opinioni">Opinioni passate ›</a></div><form class="opv" data-opv="2026-12-21" autocomplete="off" data-montato="1"><label class="sr" for="opv-t">Lascia la tua opinione settimanale</label><input id="opv-t" name="testo" maxlength="300" placeholder="Lascia la tua opinione settimanale…" required=""><button type="submit" class="btn small primary">Invia</button></form><div class="opv-list" data-opvl="2026-12-21"></div></aside></div>
+  </section><div class="ybands"><a class="yband" href="#anno/2026"><span class="yb-k">Riepilogo</span><b>Il 2026 in CiNegative</b><span class="yb-m">176 visioni, i giudizi più alti, i registi più visti</span><svg class="ic " aria-hidden="true"><use href="#i-dx"></use></svg></a><a class="yband" href="#premi/2026"><span class="yb-k">Premi</span><b>I premi del 2026</b><span class="yb-m">Miglior regia, Miglior serie, Premio Rivelazione…</span><svg class="ic " aria-hidden="true"><use href="#i-dx"></use></svg></a></div><div class="ist-sotto"><div class="reel" aria-hidden="true"></div>Arriva il resto del diario…</div></div><!--/istantanea-->
   <div class="state"><div class="reel" aria-hidden="true"></div><h2>Apertura del diario</h2><p>Qui compaiono i film visti, con giudizio, simboli e appunti. Ci vuole un attimo.</p></div>
 </main>
+<script>
+/* Home pronta subito: l'istantanea (fatta a ogni pubblicazione) si vede mentre arriva il resto del diario; se il link porta altrove, o se è vecchia di più di 6 giorni, resta il caricamento. */
+(function(){try{var m=document.getElementById('main'),s=m&&m.querySelector('[data-ist]');if(!s)return;var h=location.hash.replace(/^#\/?/,''),d=new Date(s.getAttribute('data-ist')+'T12:00:00');
+if((h&&h!=='diario')||!(Date.now()-d<6*864e5)){s.remove();return}
+document.documentElement.classList.add('ist');var c=document.getElementById('car'),n=document.getElementById('car-nav');if(c&&n)n.hidden=c.scrollWidth<=c.clientWidth+4}catch(e){}})();
+</script>
 
 <footer class="wrap site">
   <span>CiNegative Film Room Database · creato da Ethan</span>
@@ -1589,6 +1613,7 @@ function render(){
   if (S.noDb) { main.innerHTML = stateHTML('Diario non raggiungibile', 'Il diario si apre dentro Claude, con l’account dell’autore. Da qui il salvataggio non è disponibile.'); return; }
   if (S.error && !S.gotData) { main.innerHTML = stateHTML('Diario non raggiungibile', 'Il collegamento con l’archivio si è interrotto. Ricaricare la pagina tra poco.'); return; }
   if (!S.gotData) {
+    if (main.querySelector('[data-ist]')) return;   // l'istantanea della home resta finché arrivano i dati
     main.innerHTML = `<div class="state"><div class="reel" aria-hidden="true"></div><h2>Apertura del diario</h2><p>${S.slow ? 'L’archivio non risponde ancora. Appena risponde, i film compaiono qui.' : 'Qui compaiono i film visti, con giudizio, simboli e appunti. Ci vuole un attimo.'}</p></div>`;
     return;
   }
@@ -1597,6 +1622,7 @@ function render(){
     return;
   }
   const banner = S.slow ? '<div class="banner">L’archivio non risponde: i dati mostrati potrebbero non essere aggiornati.</div>' : '';
+  document.documentElement.classList.remove('ist');
   if (UI.view === 'diario') renderDiario(main, banner);
   else if (UI.view === 'statistiche') main.innerHTML = banner + statsHTML();
   else if (UI.view === 'classifiche') main.innerHTML = banner + classificheHTML();
@@ -1844,6 +1870,7 @@ function refreshDetail(first){
       ${e.appunti ? `<section class="sec"><h3>Appunti</h3><div class="note">${esc(e.appunti)}</div></section>` : ''}
       ${(hist || e.rivisto) ? `<section class="sec"><h3>Rivisioni</h3><div class="hist">${e.rivisto && !e.visioni.length ? '<div class="h">Rivisto e rivalutato: lo storico è negli appunti.</div>' : ''}${hist}</div></section>` : ''}
       ${e.data ? `<section class="sec"><h3>Visto il</h3><div class="mono">${esc(e.data)}</div></section>` : ''}
+      ${similiHTML(e)}
       ${CAN_EDIT && e.import.length ? `<section class="sec"><h3>Sistemato all’importazione</h3><ul class="plain">${e.import.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>` : ''}
     </div>
     ${CAN_EDIT ? `<div class="sh-foot" id="dfoot">
@@ -2568,6 +2595,39 @@ function ccTeaserHTML(){
     <div class="cct"><div><h4 class="su">Più generoso</h4><ol>${C.piu.slice(0, 5).map(r).join('')}</ol></div><div><h4 class="giu">Più severo</h4><ol>${C.meno.slice(0, 5).map(r).join('')}</ol></div></div>
     <a class="btn small" href="#controcorrente" style="margin-top:10px">Tutta la classifica ${svgI('i-dx')}</a></section>`;
 }
+/* "Se ti è piaciuto…": i film del diario più vicini per regia, genere, interpreti, giudizio ed epoca */
+const baseTit = t => String(t || '').toLowerCase().replace(/\s+st\.?\s*\d+.*$/, '').replace(/[^a-z0-9àèéìòù]+/g, ' ').trim();
+function simili(e, n){
+  const s = schedaDi(e) || {}, nomi = (S.schede && S.schede.n) || {};
+  const R0 = new Set([...(s.r || []), ...(s.c || [])]), G0 = new Set(s.g || []), A0 = new Set((s.a || []).slice(0, 5));
+  if (!R0.size && !G0.size && !A0.size) return [];
+  const b0 = baseTit(e.titolo), visti = new Set(), out = [];
+  for (const x of live()) {
+    if (x.id === e.id || (e.wd && x.wd === e.wd) || baseTit(x.titolo) === b0) continue;
+    const t = schedaDi(x) || {}; let p = 0; const perche = [];
+    const rx = [...(t.r || []), ...(t.c || [])].filter(q => R0.has(q));
+    if (rx.length) { p += 4; perche.push((t.r || []).some(q => R0.has(q)) ? 'Stessa regia' : 'Stesso autore'); }
+    const gx = (t.g || []).filter(g => G0.has(g)), gu = new Set([...(t.g || []), ...G0]).size;
+    if (gx.length) { p += 3 * gx.length / gu; if (gx.length / gu >= .5 && !rx.length) perche.push(gx.slice(0, 2).join(' · ')); }
+    const ax = (t.a || []).filter(q => A0.has(q));
+    if (ax.length) { p += 1.5 * Math.min(ax.length, 2); if (perche.length < 2 && nomi[ax[0]]) perche.push('Con ' + nomi[ax[0]]); }
+    if (p < 1.5) continue;
+    p += 1.5 * (1 - Math.min(Math.abs(x._grado - e._grado), 2) / 2) + .4 * x._grado / 5;
+    if (x._dec && x._dec === e._dec) p += .5;
+    if (x.tipo === e.tipo) p += .5;
+    if (x.poster) p += .3;
+    if (!perche.length) perche.push(Math.abs(x._grado - e._grado) < .5 ? 'Giudizio simile' : (gx[0] || 'Vicino per genere'));
+    out.push({x, p, perche});
+  }
+  out.sort((a, b) => b.p - a.p || b.x._grado - a.x._grado);
+  const r = [];
+  for (const o of out) { const k = o.x.wd || baseTit(o.x.titolo); if (visti.has(k)) continue; visti.add(k); r.push(o); if (r.length >= (n || 4)) break; }
+  return r;
+}
+function similiHTML(e){
+  const L = simili(e, 4); if (L.length < 2) return '';
+  return `<section class="sec"><h3>Se ti è piaciuto…</h3><div class="simili">${L.map(({x, perche}) => `<button type="button" class="sim-c" data-id="${esc(x.id)}">${posterHTML(x, 250, 'vp')}<span class="sim-t">${esc(x.titolo)}</span><span class="sim-m">${esc(x.anno || '')}</span><span class="sim-s">${starsHTML(x)}</span><span class="sim-r">${esc(perche.slice(0, 2).join(' · '))}</span></button>`).join('')}</div></section>`;
+}
 /* anteprime delle sezioni: la barra degli indirizzi mostra la pagina di anteprima, così il link copiato da lì ha la sua immagine */
 function sezKey(){
   const v = UI.view;
@@ -2585,6 +2645,11 @@ function sezPath(){
   return k && pv[k] ? APP + 'pagina/' + k.split('/').map(encodeURIComponent).join('--') + '.html#' + k.split('/').map(encodeURIComponent).join('/') : null;
 }
 /* per lo script delle anteprime (anteprime.py): l'elenco delle sezioni con titolo, sottotitolo e locandine */
+window.__istantanea = function(){
+  const m = $('#main'), h = m && m.querySelector('.hero'); if (!h || !S.gotData || UI.view !== 'diario') return null;
+  const b = m.querySelector('.ybands');
+  return {giorno: today(), html: h.outerHTML + (b ? b.outerHTML : '')};
+};
 window.__sezioni = function(){
   if (!S.entries || !S.entries.size) return null;
   const out = [], top = (arr, n) => arr.filter(e => e.poster).slice(0, n || 8).map(e => e.id);
@@ -2728,7 +2793,7 @@ document.addEventListener('click', ev => {
   }
   if (ds.gotoDb !== undefined) { const d = document.querySelector('.db'); if (d) window.scrollTo({top: d.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth'}); return; }
   if (ds.car) { const c = $('#car'); if (c) c.scrollBy({left: +ds.car * Math.max(180, c.clientWidth * .8), behavior: 'smooth'}); return; }
-  if (ds.id && (t.classList.contains('row') || t.classList.contains('vcard') || t.classList.contains('h-best') || t.classList.contains('ptile') || t.classList.contains('prc') || t.classList.contains('ccr') || t.classList.contains('ccr-li') || t.classList.contains('ccr-mini') || t.classList.contains('cal-c') || t.closest('.rk'))) { openDetail(ds.id); return; }
+  if (ds.id && (t.classList.contains('row') || t.classList.contains('vcard') || t.classList.contains('h-best') || t.classList.contains('ptile') || t.classList.contains('prc') || t.classList.contains('ccr') || t.classList.contains('ccr-li') || t.classList.contains('sim-c') || t.classList.contains('ccr-mini') || t.classList.contains('cal-c') || t.closest('.rk'))) { openDetail(ds.id); return; }
   if (ds.prc) { const s = $('#pr-strip'); if (s) s.scrollBy({left:+ds.prc * Math.max(200, s.clientWidth * .8), behavior:'smooth'}); return; }
   if (ds.premioDb !== undefined) { UI.sym = PREMIO; UI.sort = 'sym'; UI.limit = 150; render(); const d = $('.db'); if (d) d.scrollIntoView({behavior:'smooth', block:'start'}); return; }
   if (t.id === 'more') { UI.limit += 150; renderList(); return; }
@@ -3208,22 +3273,23 @@ boot();
 })();
 </script>
 <script>
-/* Copia vecchia nella cache del browser (GitHub Pages la tiene fino a 10 minuti): se sul sito c'è una versione più nuova, ricarica una volta. */
+/* Copia vecchia nella cache del browser (GitHub Pages la tiene fino a 10 minuti): se sul sito c'è una versione più nuova, ricarica una volta.
+   Chiede al sito solo l'intestazione della pagina (data di pubblicazione e dimensione), non la pagina intera. */
 (function(){
   try {
     var K = 'cnr-ricarica', ora = Date.now();
     if (ora - (+(sessionStorage.getItem(K) || 0)) < 120000) return;
-    var mio = (document.getElementById('cnr-data') || {}).textContent || '';
     var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {}, dim = nav.decodedBodySize || 0;
-    var dirSito = location.pathname.replace(/(premi|film|classifica)\/[^/]*$/, '').replace(/[^/]*$/, ''), allaRadice = /(\/|index\.html)$/.test(location.pathname);
+    var mia = Date.parse(document.lastModified) || 0;
+    var dirSito = location.pathname.replace(/(premi|film|classifica|pagina)\/[^/]*$/, '').replace(/[^/]*$/, '');
     setTimeout(function(){
-      fetch(dirSito + 'index.html?v=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){
-        if (!t) return;
-        var m = t.match(/<script id="cnr-data" type="application\/json">([\s\S]*?)<\/script>/);
-        var diversi = (m && mio && m[1] !== mio) || (dim > 0 && allaRadice && new TextEncoder().encode(t).length !== dim);
+      fetch(dirSito + 'index.html?v=' + Date.now(), { method: 'HEAD', cache: 'no-store' }).then(function(r){
+        if (!r.ok) return;
+        var lm = Date.parse(r.headers.get('last-modified') || '') || 0, et = /-([0-9a-f]+)"?$/.exec(r.headers.get('etag') || ''), suaDim = et ? parseInt(et[1], 16) : 0;
+        var diversi = (dim > 0 && suaDim > 0 && suaDim !== dim) || (lm && mia && Math.abs(ora - mia) > 5000 && lm > mia + 2000);
         if (diversi) { sessionStorage.setItem(K, String(Date.now())); location.reload(); }
       }).catch(function(){});
-    }, 1200);
+    }, 1500);
   } catch (e) {}
 })();
 </script>

@@ -974,6 +974,8 @@ button.altro-v{border:0;border-top:1px solid var(--line);background:none;width:1
 .pz-fan .pz-pp:hover{transform:translateY(-3px);z-index:5}
 .pz-fan .pz-pp .vp{box-shadow:0 0 0 1px var(--line),0 6px 14px rgba(0,0,0,.28)}
 .pz-in{white-space:normal}
+.pz-nome{position:absolute;left:-4px;bottom:9%;z-index:6;max-width:calc(100% + 8px);padding:6px 10px 5px;border-radius:3px;background:#ffd60a;color:#0c0d06;font:700 16px/1.1 var(--f-cond);letter-spacing:.04em;text-transform:uppercase;pointer-events:none;box-shadow:0 0 0 2px #e8ff1a,0 0 14px 3px rgba(232,255,26,.8),0 4px 12px rgba(0,0,0,.35)}
+@media (max-width:760px){.pz-nome{font-size:14px}}
 @media (max-width:760px){.pz-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.pz-k{font-size:15px}.pz-t{font-size:14.5px}}
 /* caricamento più leggero: le righe fuori schermo si disegnano quando servono */
 #list .row{content-visibility:auto;contain-intrinsic-size:auto 74px}
@@ -2316,7 +2318,7 @@ function tileVoce(v, i){
 function tilePersona(p){   // premio a una persona: le locandine dei suoi film visti nell'anno, a ventaglio
   const F = (p.voci || []).map(id => S.entries.get(id)).filter(e => e && !e.eliminato).slice(0, 3);
   if (!F.length) return tileVoce(p);
-  return `<div class="pz-pers"><span class="pz-fan n${F.length}">${F.map((e, i) => `<button class="ptile pz-pp" data-id="${esc(e.id)}" style="--i:${i}" aria-label="${esc(e.titolo)}">${posterHTML(e, 250, 'vp')}</button>`).join('')}</span><span class="vt">${esc(p.titolo)}</span><span class="vm pz-in">in ${F.map(e => esc(e.titolo)).join(', ')}</span></div>`;
+  return `<div class="pz-pers"><span class="pz-fan n${F.length}">${F.map((e, i) => `<button class="ptile pz-pp" data-id="${esc(e.id)}" style="--i:${i}" aria-label="${esc(e.titolo)}">${posterHTML(e, 250, 'vp')}</button>`).join('')}<span class="pz-nome">${esc(p.titolo)}</span></span><span class="vm pz-in">${esc(p.titolo)} in ${F.map(e => esc(e.titolo)).join(', ')}</span></div>`;
 }
 function rassegne(){ return (S.rassegne && S.rassegne.liste) || []; }
 function premiAnno(y){ const a = (S.premi && S.premi.anni) || {}; return a[String(y)] || null; }

@@ -1459,6 +1459,7 @@ const filmPath = id => APP + 'film/' + encodeURIComponent(id) + '.html';  // pag
 const filmURL = id => new URL(filmPath(id), location.href).href;
 const baseURL = () => APP + (UI.view === 'diario' ? '' : '#' + UI.view + (UI.view === 'liste' && UI.lista ? '/' + encodeURIComponent(UI.lista) : '') + (UI.view === 'classifiche' && UI.cls ? '/' + encodeURIComponent(UI.cls) : '') + (['registi','anno','rassegne','premi'].includes(UI.view) && UI.sub ? '/' + encodeURIComponent(UI.sub) : ''));
 const clsSlug = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');   // nome della classifica → indirizzo
+const pzURL = y => new URL(APP + 'premi/' + encodeURIComponent(y) + '.html', location.href).href;                     // pagina di anteprima dei premi
 const clsURL = slug => new URL(APP + 'classifica/' + encodeURIComponent(slug) + '.html', location.href).href;           // pagina di anteprima della classifica
 function setURL(u){ try { history.replaceState(history.state, '', u); return true; } catch (e) { return false; } }
 
@@ -2330,7 +2331,7 @@ function premiHTML(){
   const sw = anni.length > 1 ? `<nav class="yr-sw" aria-label="Anni">${anni.map(a => `<a href="#premi/${a}"${a === y ? ' aria-current="page"' : ''}>${a}</a>`).join('')}</nav>` : '';
   const premi = (P.premi || []).filter(p => p.titolo);
   return `<header class="ls-head pz-head"><div><p class="ls-kick">${svgI('i-coppa')} I premi dell’anno</p><h2>I premi del ${y}</h2><p class="ls-sub">I premi ai film visti nel ${y}, anche se usciti in altri anni. Scelti da Ethan.</p>${sw}</div>
-    ${anniDisponibili().some(x => String(x.y) === y) ? `<div class="ls-meta"><a class="btn small" href="#anno/${y}">Il ${y} in CiNegative ›</a></div>` : ''}</header>
+    <div class="ls-meta"><button class="btn small" data-copia-pz="${esc(y)}" title="Il link con l’anteprima dei premi, da incollare in Telegram o WhatsApp">${svgI('i-link')} Copia link</button>${anniDisponibili().some(x => String(x.y) === y) ? `<a class="btn small" href="#anno/${y}">Il ${y} in CiNegative ›</a>` : ''}</div></header>
     ${(P.top || []).length ? `<h3 class="yr-h">I migliori visti nel ${y}</h3><div class="pgrid num">${P.top.map((v, i) => tileVoce(v, i)).join('')}</div>` : ''}
     ${premi.length ? `${(P.top || []).length ? '<h3 class="yr-h">I premi</h3>' : ''}<div class="pz-grid">${premi.map(p => { const e = voceDi(p), nt = x => String(x || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g, ''); return `<div class="pz"><p class="pz-k">${/barattolo/i.test(p.nome) ? canImg('pz-can') + ' ' : ''}${esc(p.nome)}</p>${e && nt(e.titolo) !== nt(p.titolo) ? `<p class="pz-t">${esc(p.titolo)}</p>` : ''}${tileVoce(p)}</div>`; }).join('')}</div>` : ''}`;
 }
@@ -2428,8 +2429,8 @@ document.addEventListener('click', ev => {
   if (ds.caso !== undefined) { const L = live(); if (L.length) { chiudiCerca(); openDetail(L[Math.floor(Math.random() * L.length)].id); } return; }
   if (ds.rgs) { UI.rgs = ds.rgs; document.querySelectorAll('[data-rgs]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rgs === UI.rgs)); const g = $('#rg-grid'); if (g) g.innerHTML = rgGrid(); return; }
   if (ds.rgall !== undefined) { UI.rgall = true; const g = $('#rg-grid'); if (g) g.innerHTML = rgGrid(); return; }
-  if (ds.copia || ds.copiaCls) {
-    const u = ds.copia ? filmURL(ds.copia) : clsURL(ds.copiaCls);
+  if (ds.copia || ds.copiaCls || ds.copiaPz) {
+    const u = ds.copia ? filmURL(ds.copia) : ds.copiaCls ? clsURL(ds.copiaCls) : pzURL(ds.copiaPz);
     const vecchio = () => { const ta = document.createElement('textarea'); ta.value = u; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0'; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} ta.remove(); return ok; };
     (navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast('Link copiato'), () => toast(vecchio() ? 'Link copiato' : 'Copia il link dalla barra degli indirizzi'));
     return;

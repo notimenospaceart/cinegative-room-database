@@ -1435,6 +1435,7 @@ function posterURL(e, w){
   const p = e.poster; if (!p) return '';
   if (/^https?:\/\//.test(p)) return p.replace(/(image\.tmdb\.org\/t\/p\/)(w\d+|original)\//, (x, a) => a + (w <= 92 ? 'w92' : w <= 154 ? 'w154' : w <= 185 ? 'w185' : w <= 342 ? 'w342' : 'w500') + '/');
   const m = /^([a-z-]+)\/(\w)\/(\w\w)\/(.+)$/.exec(p);
+  w = [60, 120, 250, 330, 500, 960].find(x => x >= w) || 960;   // Wikimedia dà le miniature solo in queste larghezze
   if (!m || !e.poster_w || e.poster_w <= w) return WM + p;
   return WM + `${m[1]}/thumb/${m[2]}/${m[3]}/${m[4]}/${w}px-${m[4]}${/\.svg$/i.test(m[4]) ? '.png' : ''}`;
 }

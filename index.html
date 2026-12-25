@@ -1,3 +1,5 @@
+<!doctype html>
+<html lang="it">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#dde0d7">
@@ -43,7 +45,7 @@
   --f-cond:"IBM Plex Sans Condensed","Arial Narrow","Roboto Condensed",sans-serif;
   --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
-  --r:6px; --hh:74px; --shadow:0 18px 50px rgba(13,16,5,.18);
+  --r:6px; --hh:71px; --shadow:0 18px 50px rgba(13,16,5,.18);
 }
 :root[data-theme="dark"]{
   --bg:#0b0d07; --surface:#12160d; --surface-2:#161b10; --surface-3:#1f2617; --ink:#e9e6e7; --ink-2:#c1c4bc; --ink-3:#8e9489;
@@ -158,7 +160,7 @@ html.noist #main>[data-ist]{display:none}
 }
 
 /* Diario: filtri a sinistra, tabella a destra */
-.db{display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start}
+.db{scroll-margin-top:calc(var(--hh) + 14px);display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start}
 .facets{position:sticky;top:calc(var(--hh) + 16px);max-height:calc(100vh - var(--hh) - 32px);overflow:auto;scrollbar-width:thin;padding-right:4px}
 .facets > summary{display:none}
 .fg{padding:12px 0;border-bottom:1px solid var(--line)}
@@ -1109,6 +1111,260 @@ html.grana body::before{content:"";position:fixed;inset:0;z-index:2147482999;poi
 #list .row{content-visibility:auto;contain-intrinsic-size:auto 74px}
 .premio,footer.site{content-visibility:auto;contain-intrinsic-size:auto 320px}
 footer.site{contain-intrinsic-size:auto 60px}
+
+/* ===== testata su una riga, menu a tendina ===== */
+.top .wrap{flex-wrap:nowrap;gap:10px;min-height:66px}
+.brand{flex:none}
+.brand h1{font-size:27px}
+.brand .logo{width:37px;height:37px}
+nav.tabs{overflow:visible;gap:0;margin-right:4px}
+nav.tabs a,nav.tabs button{display:flex;align-items:center;gap:5px;padding:0 11px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:var(--ink-3);font:500 13.5px var(--f-body);white-space:nowrap;text-decoration:none;cursor:pointer}
+nav.tabs button .ic{width:11px;height:11px;stroke-width:2.4;transition:transform .15s}
+nav.tabs button[aria-expanded="true"] .ic{transform:rotate(180deg)}
+nav.tabs a:hover:not([aria-current]),nav.tabs button:hover,nav.tabs button[aria-expanded="true"]{color:var(--ink)}
+nav.tabs a[aria-current="page"],nav.tabs button.qui{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+.menu-p{position:fixed;z-index:32;width:326px;padding:6px;background:var(--surface);border:1px solid var(--line-2);border-radius:0 0 8px 8px;box-shadow:var(--shadow)}
+.menu-p a{display:block;padding:9px 11px 10px;border-radius:5px;text-decoration:none;color:var(--ink)}
+.menu-p a:hover,.menu-p a:focus-visible{background:var(--surface-2)}
+.menu-p a:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.menu-p a[aria-current="page"]{box-shadow:inset 3px 0 0 var(--accent);background:var(--surface-2)}
+.menu-p b{display:block;font-weight:600;font-size:14px;line-height:1.3}
+.menu-p span{display:block;margin-top:1px;font-size:12.5px;line-height:1.4;color:var(--ink-3)}
+@media (max-width:1240px) and (min-width:761px){.brand h1{font-size:23px}.brand .logo{width:33px;height:33px}nav.tabs a,nav.tabs button{padding:0 9px}}
+@media (max-width:1040px) and (min-width:761px){.brand h1{font-size:19px;white-space:normal;line-height:1;width:min-content;min-width:9em}.brand h1 b,.brand h1 span{white-space:nowrap}.brand .sub{font-size:11px;margin-top:2px}}
+@media (max-width:860px) and (min-width:761px){.top .grana-b{display:none}.top .wrap{gap:7px}.brand{gap:9px}.brand h1{font-size:17px}nav.tabs a,nav.tabs button{padding:0 6px;font-size:13px}}
+@media (max-width:760px){.menu-p{display:none}.top .grana-b{display:none}.top .wrap{min-height:54px}.brand{flex:1 1 auto}.brand h1{font-size:17px}.brand .logo{width:28px;height:28px}}
+@media (max-width:379px){.brand h1{font-size:15.5px}}
+
+/* ===== numeri grandi e carattere ===== */
+.h-stats dd,.tile .v{font-family:var(--f-cond);font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:0}
+.h-stats dd{font-size:24px}
+.tile .v{font-size:31px;line-height:1.05}
+.gr{font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.bar .mono,.lg-row .mono{font-family:inherit;font-variant-numeric:tabular-nums}
+.summary{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);overflow:hidden}
+.summary .tile{flex:1 1 150px;border:0;background:var(--surface)}
+
+/* ===== home: colonna sinistra del benvenuto con "Stasera voglio…" ===== */
+.h-low{grid-template-columns:minmax(0,1fr) minmax(300px,430px)}
+.h-sx{min-width:0;display:flex;flex-direction:column}
+.h-cerca{display:none}
+.h-side{justify-content:flex-start;padding-bottom:0}
+.h-stas{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.h-stas-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:9px}
+.h-stas h3{margin:0;font:600 19px/1.1 var(--f-cond)}
+.h-stas h3 a{color:inherit;text-decoration:none}
+.h-stas-h > a{font-size:12.5px;color:var(--ink-3);text-decoration:none;white-space:nowrap}
+.h-stas-h > a:hover{color:var(--ink);text-decoration:underline}
+.st-chips{display:flex;flex-wrap:wrap;gap:7px}
+.st-chip{display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 10px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface);color:var(--ink);font:500 13px/1.2 var(--f-body);text-decoration:none;white-space:nowrap;cursor:pointer}
+.st-chip:hover{border-color:var(--ink-3);background:var(--surface-2)}
+.st-chip .ic{width:16px;height:16px;vertical-align:0}
+.st-chip img.ic-can{height:16px}
+.st-chip .n{font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.st-chip[aria-current],.st-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.st-chip[aria-current] .n,.st-chip[aria-current] .ic,.st-chip[aria-pressed="true"] .n,.st-chip[aria-pressed="true"] .ic{color:inherit}
+.st-chip[aria-disabled="true"]{opacity:.45;pointer-events:none}
+
+/* ===== pagina "Stasera voglio…" ===== */
+.st-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px 18px;margin-bottom:22px}
+.st-box h3{margin:0 0 9px;font:600 10.5px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.st-box .st-tempo{margin-top:16px}
+.st-ris{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin:0 0 14px}
+.st-ris h3{margin:0;font:600 24px/1.1 var(--f-cond)}
+.st-ris p{margin:3px 0 0;font-size:13px;color:var(--ink-3)}
+.st-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.st-f{display:grid;grid-template-columns:128px minmax(0,1fr);grid-template-rows:1fr auto;gap:16px;padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.st-f .ptile{align-self:start}
+.st-f .vp{border-radius:5px}
+.st-tx{display:flex;flex-direction:column;gap:5px;min-width:0}
+.st-t{padding:0;border:0;background:none;text-align:left;color:var(--ink);font:600 21px/1.12 var(--f-cond);overflow-wrap:anywhere}
+.st-t:hover{text-decoration:underline;text-underline-offset:3px}
+.st-m{font-size:12.5px;color:var(--ink-3);line-height:1.4}
+.st-g{display:flex;flex-wrap:wrap;align-items:center;gap:3px 9px;font-size:13px;color:var(--ink-2)}
+.st-s{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2)}
+.st-s .dots{justify-content:flex-start}
+.st-x{margin:3px 0 0;font-size:13.5px;line-height:1.5;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.st-b{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;padding-top:12px;border-top:1px solid var(--line)}
+.st-vuoto{padding:28px 18px;border:1px dashed var(--line-2);border-radius:var(--r);color:var(--ink-2);text-align:center}
+.st-nota{margin:18px 0 0;font-size:12px;color:var(--ink-3);max-width:80ch}
+@media (max-width:1180px){.st-f{grid-template-columns:96px minmax(0,1fr);gap:13px}}
+@media (max-width:980px){.st-3{grid-template-columns:1fr}.st-f{grid-template-columns:110px minmax(0,1fr)}.st-x{-webkit-line-clamp:4}}
+
+/* ===== classifiche: indice e pagina singola ===== */
+.rk-gr{margin:26px 0 12px;font:600 20px var(--f-cond)}
+.rk-gr small{margin-left:8px;font:500 12px var(--f-body);color:var(--ink-3)}
+.ls-head + .rk-gr{margin-top:0}
+.rk-idx{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.rk-c{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);text-decoration:none}
+.rk-c:hover{border-color:var(--line-2);box-shadow:0 4px 14px rgba(13,16,5,.07)}
+.rk-c-p{display:flex}
+.rk-c-p .ps{width:44px;height:66px;box-shadow:0 0 0 1px var(--line),2px 0 6px rgba(0,0,0,.18)}
+.rk-c-p .ps:nth-child(1){z-index:3}
+.rk-c-p .ps:nth-child(2){z-index:2;margin-left:-22px}
+.rk-c-p .ps:nth-child(3){z-index:1;margin-left:-22px}
+.rk-c-t{display:flex;flex-direction:column;gap:3px;min-width:0}
+.rk-c-t b{font:600 18px/1.12 var(--f-cond)}
+.rk-c-t span{font-size:12.5px;line-height:1.35;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rk-c-t small{font-size:11.5px;color:var(--ink-3)}
+.fuori-t .vm{white-space:normal}
+.rk-2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start}
+.rk-podio{position:sticky;top:calc(var(--hh) + 20px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rk-2 .rk-lista{columns:1}
+@media (max-width:980px){.rk-2{grid-template-columns:1fr;gap:20px}.rk-podio{position:static;max-width:560px}}
+.rk-podio .ptile{position:relative}
+.rk-podio .vt{font-size:15px}
+.rk-podio .rn{min-width:30px;height:30px;font-size:15px}
+.rk-lista{list-style:none;margin:0;padding:0;columns:2;column-gap:34px}
+.rk-lista li{break-inside:avoid;display:grid;grid-template-columns:26px 40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.rk-lista .p{font:600 13px var(--f-body);font-variant-numeric:tabular-nums;color:var(--ink-3);text-align:right}
+.rk-lista .ps{width:40px;height:60px}
+.rk-lista .nm{min-width:0;font-size:14.5px;overflow-wrap:anywhere}
+.rk-lista .nm button{padding:0;border:0;background:none;text-align:left;font-weight:600;color:var(--ink)}
+.rk-lista .nm button:hover{text-decoration:underline}
+.rk-lista .nm b{font-weight:600}
+.rk-lista .nm small,.rk .nm small{display:block;margin-top:1px;font-size:12px;line-height:1.35;color:var(--ink-3)}
+.rk-altre{max-width:none;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+.rk-altre h4{margin:14px 0 7px;font:500 12px var(--f-body);color:var(--ink-3)}
+
+/* ===== statistiche e legenda ===== */
+main{padding-bottom:64px}
+/* fuori dalla home il titolo sta sotto la colata del barattolo */
+main:not(:has(> .hero)){padding-top:44px}
+@media (max-width:760px){main:not(:has(> .hero)){padding-top:34px}main .ls-head{padding-left:6px}}
+.ls-head .ls-sub,.rs-testo,.st-nota{text-wrap:pretty}
+.frow{display:flex;gap:8px;flex-wrap:wrap}
+.bars.larghe .bar{grid-template-columns:minmax(0,248px) minmax(0,1fr) 44px}
+.st-col{display:grid;gap:16px;align-content:start;min-width:0}
+.legend{display:block;columns:3 340px;column-gap:16px}
+.legend > .card{break-inside:avoid;margin:0 0 16px}
+.lg-raro{margin:0;font-size:13.5px;line-height:1.55;color:var(--ink-2)}
+@media (max-width:760px){
+  .t .t-no{display:none}
+  .bar,.bars.larghe .bar{grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;padding:5px 4px}
+  .bar .bl{white-space:normal}
+  .bar .bv{grid-column:2;grid-row:1;align-self:end}
+  .bar .bt{grid-column:1/-1}
+  .bars{gap:3px}
+}
+
+/* ===== scheda del film: i collegamenti hanno una riga loro ===== */
+.sh-film{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 14px}
+.sh-film .pbig{grid-row:1/3}
+.sh-film .links{grid-column:2/4;align-self:end;margin-top:10px}
+@media (max-width:760px){
+  .sh-film .pbig{grid-row:1;width:84px;height:126px}
+  .sh-film .links{grid-column:1/-1;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:12px 38px 0 -18px;padding:0 10px 2px 18px}
+  .sh-film .links::-webkit-scrollbar{display:none}
+  .sh-film .links .btn{flex:none;padding:8px 12px;font-size:13px;border-radius:999px}
+}
+
+html[data-theme="dark"] .cc-h.su{color:#7be08a}
+html[data-theme="dark"] .cc-h.giu{color:#ff8a7a}
+html[data-theme="barattolo"] .cc-h.su{color:#4d6a1e}
+/* ===== Controcorrente e Academy sul telefono ===== */
+.ccr-lb{white-space:nowrap}
+.ac-b{white-space:nowrap}
+@media (max-width:760px){.ccr,.ac-r{grid-template-columns:18px 40px minmax(0,1fr) auto;gap:9px}.ccr-v{gap:2px 10px}.ac-r{grid-template-columns:18px 40px minmax(0,1fr)}.ac-r > .ac-s,.ac-r > :last-child:not(.ccr-t){grid-column:3;margin-top:-4px}}
+
+/* ===== piede ===== */
+footer.site{display:block;border-top:0;padding:0 max(20px,env(safe-area-inset-right,0px)) 44px max(20px,env(safe-area-inset-left,0px));font-size:13px;line-height:1.5;contain-intrinsic-size:auto 230px}
+.f-gr{padding-top:26px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(200px,1.5fr) repeat(3,minmax(130px,1fr));gap:22px 28px}
+.f-gr h2{margin:0 0 7px;font:600 10.5px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.f-gr a{display:block;width:fit-content;padding:3px 0;color:var(--ink-2);text-decoration:none}
+.f-gr a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.f-id b{display:block;font:600 18px/1.2 var(--f-cond);color:var(--ink)}
+.f-id span{display:block;margin-top:3px}
+.f-id #author-link{margin-top:8px;color:var(--accent)}
+.pj-aut{margin:18px 0 0;font-size:12px}
+.pj-aut button{color:var(--ink-3)}
+@media (max-width:760px){
+  footer.site{padding:0 max(14px,env(safe-area-inset-right,0px)) calc(92px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+  .f-gr{grid-template-columns:1fr 1fr;gap:20px 18px}
+  .f-id{grid-column:1/-1}
+  .f-gr a{padding:6px 0}
+}
+
+/* ===== telefono: home, barra, pannello Altro ===== */
+.evi > .pb-c{display:none}
+@media (max-width:760px){
+  .wrap{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+  .hero{display:flex;flex-direction:column;padding:15px 14px 16px 17px;margin-bottom:14px}
+  .h-top,.h-intro,.h-low,.h-sx,.h-side{display:contents}
+  .hero h2{order:1;font-size:23px}
+  .h-week{order:2;display:block;letter-spacing:.02em;font-size:10.5px;line-height:1.5;margin-top:6px}
+  .h-dot{display:inline-block;margin:0 6px 1px 0}
+  .h-cerca{order:3;display:flex;align-items:center;gap:10px;width:100%;margin-top:13px;padding:12px 13px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--bg);color:var(--ink-3);font-size:15px;text-align:left}
+  .h-cerca .ic{width:18px;height:18px;color:var(--ink-2)}
+  .h-entra{order:4;margin-top:8px;padding:11px 12px 11px 13px;background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .h-entra:hover{border-color:var(--accent)}
+  .h-entra .h-best-k,.h-entra .h-best-m{display:none}
+  .h-entra .h-best-t{margin:0;font-size:15.4px}
+  .h-entra > .ic{color:inherit;transform:rotate(90deg)}
+  .h-car{order:5;margin-top:16px}
+  .h-car-h{min-height:0}
+  .h-car-h .h-nav{display:none}
+  .car{margin-right:-14px;padding-right:14px}
+  .h-stas{order:6;margin-top:10px}
+  .h-stas .st-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px 0 -17px;padding:1px 14px 3px 17px}
+  .h-stas .st-chips::-webkit-scrollbar{display:none}
+  .h-stas .st-chip{flex:none;padding:9px 13px 9px 11px}
+  .h-stats{order:7;margin-top:14px}
+  .h-intro > .h-best,.h-intro > .h-txt{order:8;margin-top:10px}
+  .h-op{order:9;margin-top:16px}
+  .opv{order:10}
+  .opv-list{order:11}
+  :root[data-theme="barattolo"] .h-entra{background:var(--accent)}
+  /* in evidenza: una sola striscia da scorrere */
+  .evi{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 -14px 16px;padding:1px 14px 3px;scroll-padding-left:14px}
+  .evi::-webkit-scrollbar{display:none}
+  .evi > .ybands{display:contents}
+  .evi .yband,.evi .fdg-c,.evi > .pb-c{scroll-snap-align:start;flex:none;height:128px;margin:0;box-sizing:border-box}
+  .evi .yband,.evi > .pb-c{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:5px;width:208px;padding:13px 14px;text-align:left}
+  .evi .yband b,.evi > .pb-c b{font:600 18px/1.12 var(--f-cond)}
+  .evi .yb-m{font-size:12.5px;line-height:1.4;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .evi .yband > .ic{display:none}
+  .evi > .fdg{flex:none;margin:0;width:min(300px,82vw)}
+  .evi .fdg-c{width:100%;padding:12px;grid-template-columns:68px minmax(0,1fr);overflow:hidden}
+  .evi .fdg-c .vp{width:68px}
+  .evi .fdg-x{display:none}
+  .evi .fdg-t{gap:4px}
+  .evi .fdg-h{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .evi > .pb-c{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink)}
+  .evi > .premio{display:none}
+  .db{gap:0}
+  .toolbar .dbcaso{display:none}
+  /* pannello Altro */
+  .altro-sh{max-height:min(88vh,88dvh);overflow-y:auto;overscroll-behavior:contain;gap:0}
+  .altro-h{position:sticky;top:-8px;z-index:2;background:var(--surface);padding:4px 0 8px}
+  .altro-g{margin:10px 0 6px;font:600 10.5px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+  .altro-2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .altro-2 .altro-v,.altro-2 button.altro-v{gap:9px;min-height:48px;padding:7px 10px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface-2);font-size:13.5px;line-height:1.25}
+  .altro-2 .altro-v .ic{flex:none;width:18px;height:18px}
+  .altro-2 .altro-v[aria-current="page"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+  .altro-t{margin-top:14px;padding:12px 0 0}
+  .altro-asp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch}
+  .altro-nomi{grid-template-columns:repeat(3,1fr) 52px;gap:0 8px;padding:4px 0 0}
+  .altro-2 > :last-child:nth-child(odd){grid-column:1/-1}
+  .altro-asp .grana-b{width:52px;height:auto}
+  .rk-idx{grid-template-columns:1fr;gap:8px}
+  .rk-c{padding:9px 12px;gap:13px}
+  .rk-lista{columns:1}
+  .rk-podio{gap:12px}
+  .rk-podio .vt{font-size:13px}
+  .legend{columns:auto}
+  .st-box{padding:14px 13px 15px}
+  .st-box .st-tutte{display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,auto);justify-content:start;overflow-x:auto;scrollbar-width:none;margin:0 -13px;padding:1px 13px 3px}
+  .st-box .st-tutte::-webkit-scrollbar{display:none}
+  .st-tutte .st-chip{padding:9px 13px 9px 11px}
+  .st-tempo .seg{display:grid;grid-template-columns:repeat(6,1fr);height:auto;width:100%}
+  .st-tempo .seg button{grid-column:span 2}
+  .st-tempo .seg button:nth-child(n+4){grid-column:span 3}
+  .st-tempo .seg button{min-height:42px;padding:4px 6px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+  .st-f{padding:13px}
+  .st-ris .btn{width:100%;justify-content:center;padding:11px}
+}
+@media (max-width:379px){.st-f{grid-template-columns:88px minmax(0,1fr)}.evi .yband{width:190px}}
 </style>
 
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
@@ -1168,7 +1424,9 @@ footer.site{contain-intrinsic-size:auto 60px}
 <symbol id="i-cuore" viewBox="0 0 24 24"><path d="M12 20s-7.2-4.5-8.7-8.8A4.7 4.7 0 0 1 12 7.3a4.7 4.7 0 0 1 8.7 3.9C19.2 15.5 12 20 12 20z"/></symbol>
 <symbol id="i-fumetto" viewBox="0 0 24 24"><path d="M4 5h16v11H9.5L4 20z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
 <symbol id="i-dado" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.3" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.3" fill="currentColor" stroke="none"/></symbol>
-<symbol id="i-regia" viewBox="0 0 24 24"><path d="M4 10.5h16v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z"/><path d="m4 10.5-.6-3a1.2 1.2 0 0 1 1-1.4l13.2-2.5a1.2 1.2 0 0 1 1.4 1l.5 2.4"/><path d="m8.2 5.4 2.6 4.1M13.4 4.4 16 8.5"/></symbol>
+<symbol id="i-ciak" viewBox="0 0 24 24"><path d="M4 10.5h16v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z"/><path d="m4 10.5-.6-3a1.2 1.2 0 0 1 1-1.4l13.2-2.5a1.2 1.2 0 0 1 1.4 1l.5 2.4"/><path d="m8.2 5.4 2.6 4.1M13.4 4.4 16 8.5"/></symbol>
+<symbol id="i-giu" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+<symbol id="i-stasera" viewBox="0 0 24 24"><path d="M5.4 11V8.2A2.2 2.2 0 0 1 7.6 6h8.8a2.2 2.2 0 0 1 2.2 2.2V11"/><path d="M3 12.6a1.8 1.8 0 0 1 3.6 0v1.6h10.8v-1.6a1.8 1.8 0 0 1 3.6 0V18H3z"/><path d="M5.6 18v2M18.4 18v2"/></symbol>
 <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.7v.3"/></symbol>
 <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
 </defs>
@@ -1179,27 +1437,41 @@ footer.site{contain-intrinsic-size:auto 60px}
     <a class="brand" href="#diario"><svg viewBox="10 26 304 340" class="logo logo-can" aria-hidden="true" focusable="false"><defs><linearGradient id="lgc" x1="0" x2="1"><stop offset="0" stop-color="#06201f"/><stop offset=".22" stop-color="#14514d"/><stop offset=".36" stop-color="#1d6660"/><stop offset=".55" stop-color="#103f3c"/><stop offset=".85" stop-color="#0a2b29"/><stop offset="1" stop-color="#041514"/></linearGradient><linearGradient id="lgf" x1="0" x2="1"><stop offset="0" stop-color="#0d5a4f"/><stop offset=".33" stop-color="#2aa089"/><stop offset=".6" stop-color="#16725f"/><stop offset="1" stop-color="#083b33"/></linearGradient><linearGradient id="lgm" x1="0" x2="1"><stop offset="0" stop-color="#6f7676"/><stop offset=".3" stop-color="#e6e9e8"/><stop offset=".5" stop-color="#b9bfbe"/><stop offset=".8" stop-color="#858c8b"/><stop offset="1" stop-color="#5a6161"/></linearGradient><linearGradient id="lgl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9dddc"/><stop offset=".6" stop-color="#a3aaa9"/><stop offset="1" stop-color="#7d8584"/></linearGradient><linearGradient id="lgv" x1="0" x2="1"><stop offset="0" stop-color="#00b9cc"/><stop offset=".35" stop-color="#3ff3ff"/><stop offset=".6" stop-color="#01e9ff"/><stop offset="1" stop-color="#00a7b8"/></linearGradient><clipPath id="lgk"><path d="M30 52 V326 A120 18 0 0 0 270 326 V52 A120 18 0 0 1 30 52 Z"/></clipPath><filter id="lgo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter></defs><ellipse cx="262" cy="350" rx="50" ry="11" fill="url(#lgv)"/><path d="M30 52 V326 A120 18 0 0 0 270 326 V52 A120 18 0 0 1 30 52 Z" fill="url(#lgc)"/><g clip-path="url(#lgk)"><path d="M30 270 A120 18 0 0 0 270 270 V316 A120 18 0 0 1 30 316 Z" fill="url(#lgf)"/><path d="M30 265 A120 18 0 0 0 270 265" fill="none" stroke="#efe6cf" stroke-width="5"/><path fill="#d79aa6" opacity=".9" d="M58 214 C48 192 66 170 90 178 C100 162 126 164 132 182 C152 180 158 202 144 212 C154 228 138 246 120 236 C112 254 86 254 84 236 C66 244 50 230 58 214 Z"/><text x="146" y="204" text-anchor="middle" font-family="'IBM Plex Sans Condensed','Arial Narrow',sans-serif" font-weight="700" font-size="58" letter-spacing="1.5" fill="#f0e7cf">DELUXE</text><rect x="76" y="40" width="26" height="300" fill="#fff" opacity=".06"/></g><path d="M30 52 v14 a120 18 0 0 0 240 0 v-14 a120 18 0 0 1 -240 0 Z" fill="url(#lgm)"/><path d="M30 316 v10 a120 18 0 0 0 240 0 v-10 a120 18 0 0 1 -240 0 Z" fill="url(#lgm)"/><ellipse cx="150" cy="52" rx="120" ry="18" fill="url(#lgl)"/><path fill="url(#lgv)" d="M36 60 C36 50 70 34 150 33 C230 34 264 50 264 60 L265 74.6 L271.0 69.0 Q267.0 76.8 267.0 80.8 L267.0 341.0 A9.0 9.0 0 0 1 249.0 341.0 L249.0 80.8 Q249.0 76.8 245.0 80.0 L237.0 81.4 Q233.0 82.9 233.0 86.9 L233.0 94.9 A7.0 7.0 0 0 1 219.0 94.9 L219.0 86.9 Q219.0 82.9 215.0 84.1 L203.0 85.1 Q199.0 86.0 199.0 90.0 L199.0 112.0 A9.0 9.0 0 0 1 181.0 112.0 L181.0 90.0 Q181.0 86.0 177.0 86.5 L158.0 87.0 Q154.0 87.0 154.0 91.0 L154.0 101.0 A8.0 8.0 0 0 1 138.0 101.0 L138.0 91.0 Q138.0 87.0 134.0 86.8 L117.0 86.3 Q113.0 85.6 113.0 89.6 L113.0 115.6 A9.0 9.0 0 0 1 95.0 115.6 L95.0 89.6 Q95.0 85.6 91.0 84.7 L76.0 83.2 Q72.0 81.6 72.0 85.6 L72.0 97.6 A8.0 8.0 0 0 1 56.0 97.6 L56.0 85.6 Q56.0 81.6 52.0 79.4 L36 74.6 Z"/><ellipse cx="150" cy="42" rx="88" ry="8" fill="#bffaff" opacity=".35"/><circle cx="26" cy="124" r="10" fill="url(#lgm)"/><circle cx="274" cy="124" r="10" fill="url(#lgm)"/><path d="M24 126 C16 300 284 300 276 126" fill="none" stroke="#d3d7d6" stroke-width="8" stroke-linecap="round"/></svg><div><h1><b>CiNegative</b> <span>Film Room Database</span></h1><span class="sub" id="sub">creato da Ethan</span></div></a>
     <nav class="tabs" aria-label="Sezioni">
       <a href="#diario" data-v="diario">Diario</a>
-      <a href="#statistiche" data-v="statistiche">Statistiche</a>
-      <a href="#classifiche" data-v="classifiche">Classifiche</a>
+      <a href="#stasera" data-v="stasera">Stasera</a>
+      <button type="button" data-menu="raccolte" aria-expanded="false" aria-controls="menu-raccolte">Raccolte<svg class="ic" aria-hidden="true"><use href="#i-giu"/></svg></button>
       <a href="#registi" data-v="registi">Registi</a>
-      <a href="#rassegne" data-v="rassegne" hidden>Rassegne</a>
-      <a href="#premi" data-v="premi" hidden>Premi</a>
-      <a href="#controcorrente" data-v="controcorrente" title="I film in cui il giudizio di Ethan è più lontano dalla media di Letterboxd"><span class="tl-l">Controcorrente</span><span class="tl-s">Contro</span></a>
-      <a href="#liste" data-v="liste" title="Film accomunati da… (le liste di Letterboxd)"><span class="tl-l">Film accomunati da…</span><span class="tl-s">Accomunati</span></a>
-      <a href="#legenda" data-v="legenda">Legenda</a>
+      <button type="button" data-menu="numeri" aria-expanded="false" aria-controls="menu-numeri">Numeri<svg class="ic" aria-hidden="true"><use href="#i-giu"/></svg></button>
+      <button type="button" data-menu="info" aria-expanded="false" aria-controls="menu-info">Info<svg class="ic" aria-hidden="true"><use href="#i-giu"/></svg></button>
     </nav>
     <button type="button" class="hcerca" data-cerca aria-label="Cerca nel sito" title="Cerca nel sito ( / )"><svg class="ic" aria-hidden="true"><use href="#i-cerca"/></svg></button>
     <button type="button" class="grana-b" data-grana aria-pressed="false" title="Grana pellicola: grana e sfarfallio da proiettore" aria-label="Grana pellicola"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 4v16M17 4v16M3 8h4M3 12h4M3 16h4M17 8h4M17 12h4M17 16h4" stroke="currentColor" stroke-width="1.6"/></svg></button>
     <div class="tema" role="group" aria-label="Aspetto del sito"><button type="button" data-tema="light" aria-pressed="true" title="Modalità chiara" aria-label="Modalità chiara"><svg class="ic" aria-hidden="true"><use href="#i-sole"/></svg></button><button type="button" data-tema="dark" aria-pressed="false" title="Modalità scura" aria-label="Modalità scura"><svg class="ic" aria-hidden="true"><use href="#i-luna"/></svg></button><button type="button" data-tema="barattolo" aria-pressed="false" title="Modalità barattolo: i colori di Beau ha paura" aria-label="Modalità barattolo"><img src="barattolo.webp" alt="" class="tema-can"></button></div>
   </div>
 </header>
+<div class="menu-p" id="menu-raccolte" role="group" aria-label="Raccolte" hidden>
+  <a href="#classifiche" data-v="classifiche"><b>Classifiche</b><span>Registi, saghe e serie, dal primo posto all’ultimo</span></a>
+  <a href="#rassegne" data-v="rassegne" hidden><b>Rassegne</b><span>Pochi film legati da un’idea, con una breve introduzione</span></a>
+  <a href="#liste" data-v="liste"><b>Film accomunati da…</b><span>Liste tematiche con un filo comune</span></a>
+  <a href="#premi" data-v="premi" hidden><b>I premi dell’anno</b><span>I migliori tra i film visti, anno per anno</span></a>
+</div>
+<div class="menu-p" id="menu-numeri" role="group" aria-label="Numeri" hidden>
+  <a href="#statistiche" data-v="statistiche"><b>Statistiche</b><span>Giudizi, generi, decenni, calendario e mappa dei paesi</span></a>
+  <a href="#anno" id="menu-anno" data-v="anno" hidden><b>Il riepilogo dell’anno</b><span>Visioni, giudizi più alti e registi più visti</span></a>
+  <a href="#controcorrente" data-v="controcorrente"><b>Controcorrente</b><span>Dove Ethan è più lontano dalla media di Letterboxd</span></a>
+  <a href="#academy" data-v="academy"><b>Ethan contro l’Academy</b><span>Oscar, Palma d’oro e Leone d’oro a confronto</span></a>
+</div>
+<div class="menu-p" id="menu-info" role="group" aria-label="Info" hidden>
+  <a href="#legenda" data-v="legenda"><b>Legenda</b><span>Come si leggono stelle, colori e simboli</span></a>
+  <a href="#opinioni" data-v="opinioni"><b>Opinioni passate</b><span>Un pensiero a settimana sul cinema</span></a>
+  <a href="#progetto" data-v="progetto"><b>Il progetto</b><span>Cos’è, il metodo, le fonti, la privacy</span></a>
+</div>
 
 <main class="wrap" id="main"><!--istantanea--><div data-ist="2026-12-25"><section class="hero" aria-labelledby="hero-t">
-    <div class="h-top"><div class="h-intro"><h2 id="hero-t">Benvenuti in CiNegative Film Room</h2><p class="h-week"><span class="h-dot" aria-hidden="true"></span>Settimana 19 dicembre – 25 dicembre 2026<span class="h-agg"> · aggiornato il 25 dic</span></p><button type="button" class="h-best" data-id="f0306"><span class="ps" data-i="M"></span><span class="h-best-tx"><span class="h-best-k">Il giudizio più alto della settimana</span><span class="h-best-t">Mulhollan Drive</span><span class="h-best-m"><span class="mono">2001</span><span class="stars " role="img" aria-label="5 stelle su 5"><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg></span><span class="mods"><span class="capsq" title="Capolavoro"></span><span class="pm" title="Più">+</span></span></span></span><svg class="ic " aria-hidden="true"><use href="#i-dx"></use></svg></button></div>
+    <div class="h-top"><div class="h-intro"><h2 id="hero-t">Benvenuti in CiNegative Film Room</h2><p class="h-week"><span class="h-dot" aria-hidden="true"></span>Settimana 19 dicembre – 25 dicembre 2026<span class="h-agg"> · aggiornato il 25 dic</span></p><button type="button" class="h-cerca" data-cerca=""><svg class="ic " aria-hidden="true"><use href="#i-cerca"></use></svg><span>Cerca un film o un regista</span></button><button type="button" class="h-best" data-id="f0306"><span class="ps" data-i="M"></span><span class="h-best-tx"><span class="h-best-k">Il giudizio più alto della settimana</span><span class="h-best-t">Mulhollan Drive</span><span class="h-best-m"><span class="mono">2001</span><span class="stars " role="img" aria-label="5 stelle su 5"><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg></span><span class="mods"><span class="capsq" title="Capolavoro"></span><span class="pm" title="Più">+</span></span></span></span><svg class="ic " aria-hidden="true"><use href="#i-dx"></use></svg></button></div>
       <dl class="h-stats"><div><dt>Nuove</dt><dd>1</dd></div><div><dt>Rivisti</dt><dd>7</dd></div><div><dt>Recensioni</dt><dd>1</dd></div><div title="1058 nel diario e 149 film visti ma non recensiti nel diario"><dt>In archivio</dt><dd>1207</dd></div></dl></div>
-    <div class="h-low"><div class="h-car"><div class="h-car-h"><h3>Ultime visioni e revisioni</h3><span class="h-nav" id="car-nav"><button class="x" data-car="-1" aria-label="Scorri indietro"><svg class="ic " aria-hidden="true"><use href="#i-sx"></use></svg></button><button class="x" data-car="1" aria-label="Scorri avanti"><svg class="ic " aria-hidden="true"><use href="#i-dx"></use></svg></button></span></div><div class="car" id="car"><button class="vcard" data-id="f1058"><span class="vp" data-i="p"><span class="tpo" aria-hidden="true"><b>La persona peggiore del mondo</b><i>2021</i></span></span><span class="vk">Nuovo · 21 dic</span><span class="vt">La persona peggiore del mondo</span><span class="vm"><span class="mono">2021</span><span class="stars " role="img" aria-label="3 stelle su 5"><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="off" aria-hidden="true"><use href="#i-star"></use></svg><svg class="off" aria-hidden="true"><use href="#i-star"></use></svg></span><span class="mods"><span class="pm" title="Più">+</span></span></span></button><button class="vcard" data-id="f1057"><span class="vp" data-i="d"><span class="tpo" aria-hidden="true"><b>The drama</b><i>2026</i></span></span><span class="vk">Aggiornato · 21 dic</span><span class="vt">The drama</span><span class="vm"><span class="mono">2026</span><span class="stars " role="img" aria-label="2 stelle su 5"><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="off" aria-hidden="true"><use href="#i-star"></use></svg><svg class="off" aria-hidden="true"><use href="#i-star"></use></svg><svg class="off" aria-hidden="true"><use href="#i-star"></use></svg></span><span class="mods"><span class="pm" title="Più">+</span></span></span></button><button class="vcard" data-id="f1038"><span class="vp" data-i="S"><span class="tpo" aria-hidden="true"><b>Stalker</b><i>1979</i></span></span><span class="vk">Aggiornato · 21 dic</span><span class="vt">Stalker</span><span class="vm"><span class="mono">1979</span><span class="stars " role="img" aria-label="5 stelle su 5"><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg></span><span class="mods"><span class="capsq" title="Capolavoro"></span><span class="pm" title="Più">+</span></span></span></button><button class="vcard" data-id="f1011"><span class="vp" data-i="E"><span class="tpo" aria-hidden="true"><b>Essere John Malkovich</b><i>1999</i></span></span><span class="vk">Aggiornato · 21 dic</span><span class="vt">Essere John Malkovich</span><span class="vm"><span class="mono">1999</span><span class="stars " role="img" aria-label="5 stelle su 5"><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg></span><span class="mods"><span class="pm" title="Più">+</span></span></span></button><button class="vcard" data-id="f1002"><span class="vp" data-i="I"><span class="tpo" aria-hidden="true"><b>Inland Empire</b><i>2006</i></span></span><span class="vk">Aggiornato · 21 dic</span><span class="vt">Inland Empire</span><span class="vm"><span class="mono">2006</span><span class="stars " role="img" aria-label="5 stelle su 5"><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg></span></span></button><button class="vcard" data-id="f0975"><span class="vp" data-i="L"><span class="tpo" aria-hidden="true"><b>Lost Highway</b><i>1997</i></span></span><span class="vk">Aggiornato · 21 dic</span><span class="vt">Lost Highway</span><span class="vm"><span class="mono">1997</span><span class="stars " role="img" aria-label="5 stelle su 5"><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg></span></span></button></div></div>
+    <div class="h-low"><div class="h-sx"><div class="h-car"><div class="h-car-h"><h3>Ultime visioni e revisioni</h3><span class="h-nav" id="car-nav"><button class="x" data-car="-1" aria-label="Scorri indietro"><svg class="ic " aria-hidden="true"><use href="#i-sx"></use></svg></button><button class="x" data-car="1" aria-label="Scorri avanti"><svg class="ic " aria-hidden="true"><use href="#i-dx"></use></svg></button></span></div><div class="car" id="car"><button class="vcard" data-id="f1058"><span class="vp" data-i="p"><span class="tpo" aria-hidden="true"><b>La persona peggiore del mondo</b><i>2021</i></span></span><span class="vk">Nuovo · 21 dic</span><span class="vt">La persona peggiore del mondo</span><span class="vm"><span class="mono">2021</span><span class="stars " role="img" aria-label="3 stelle su 5"><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="off" aria-hidden="true"><use href="#i-star"></use></svg><svg class="off" aria-hidden="true"><use href="#i-star"></use></svg></span><span class="mods"><span class="pm" title="Più">+</span></span></span></button><button class="vcard" data-id="f1057"><span class="vp" data-i="d"><span class="tpo" aria-hidden="true"><b>The drama</b><i>2026</i></span></span><span class="vk">Aggiornato · 21 dic</span><span class="vt">The drama</span><span class="vm"><span class="mono">2026</span><span class="stars " role="img" aria-label="2 stelle su 5"><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="off" aria-hidden="true"><use href="#i-star"></use></svg><svg class="off" aria-hidden="true"><use href="#i-star"></use></svg><svg class="off" aria-hidden="true"><use href="#i-star"></use></svg></span><span class="mods"><span class="pm" title="Più">+</span></span></span></button><button class="vcard" data-id="f1038"><span class="vp" data-i="S"><span class="tpo" aria-hidden="true"><b>Stalker</b><i>1979</i></span></span><span class="vk">Aggiornato · 21 dic</span><span class="vt">Stalker</span><span class="vm"><span class="mono">1979</span><span class="stars " role="img" aria-label="5 stelle su 5"><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg></span><span class="mods"><span class="capsq" title="Capolavoro"></span><span class="pm" title="Più">+</span></span></span></button><button class="vcard" data-id="f1011"><span class="vp" data-i="E"><span class="tpo" aria-hidden="true"><b>Essere John Malkovich</b><i>1999</i></span></span><span class="vk">Aggiornato · 21 dic</span><span class="vt">Essere John Malkovich</span><span class="vm"><span class="mono">1999</span><span class="stars " role="img" aria-label="5 stelle su 5"><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg></span><span class="mods"><span class="pm" title="Più">+</span></span></span></button><button class="vcard" data-id="f1002"><span class="vp" data-i="I"><span class="tpo" aria-hidden="true"><b>Inland Empire</b><i>2006</i></span></span><span class="vk">Aggiornato · 21 dic</span><span class="vt">Inland Empire</span><span class="vm"><span class="mono">2006</span><span class="stars " role="img" aria-label="5 stelle su 5"><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg></span></span></button><button class="vcard" data-id="f0975"><span class="vp" data-i="L"><span class="tpo" aria-hidden="true"><b>Lost Highway</b><i>1997</i></span></span><span class="vk">Aggiornato · 21 dic</span><span class="vt">Lost Highway</span><span class="vm"><span class="mono">1997</span><span class="stars " role="img" aria-label="5 stelle su 5"><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg><svg class="on" aria-hidden="true"><use href="#i-star"></use></svg></span></span></button></div></div><section class="h-stas" aria-labelledby="h-stas-t"><div class="h-stas-h"><h3 id="h-stas-t"><a href="#stasera">Stasera voglio…</a></h3><a href="#stasera">Tutte le sensazioni ›</a></div><div class="st-chips"><a class="st-chip" href="#stasera/paura" data-st="paura"><svg class="ic f-effetto" role="img" aria-label="Paura vera"><title>Paura vera</title><use href="#i-paura"></use></svg>Paura vera</a><a class="st-chip" href="#stasera/ridere" data-st="ridere"><svg class="ic f-effetto" role="img" aria-label="Da ridere di gusto"><title>Da ridere di gusto</title><use href="#i-ridere"></use></svg>Ridere di gusto</a><a class="st-chip" href="#stasera/lacrime" data-st="lacrime"><svg class="ic f-effetto" role="img" aria-label="Lacrime"><title>Lacrime</title><use href="#i-lacrime"></use></svg>Lacrime</a><a class="st-chip" href="#stasera/aura" data-st="aura"><svg class="ic f-effetto" role="img" aria-label="Mood, aura, emozione tutta sua"><title>Mood, aura, emozione tutta sua</title><use href="#i-aura"></use></svg>Un mood tutto suo</a><a class="st-chip" href="#stasera/cult" data-st="cult"><svg class="ic f-rapporto" role="img" aria-label="Cult"><title>Cult</title><use href="#i-cult"></use></svg>Un cult</a><a class="st-chip" href="#stasera/blockbuster" data-st="blockbuster"><svg class="ic f-rapporto" role="img" aria-label="Blockbusterone, per fare i biziordi"><title>Blockbusterone, per fare i biziordi</title><use href="#i-blockbuster"></use></svg>Un blockbusterone</a><a class="st-chip" href="#stasera/hot" data-st="hot"><svg class="ic f-effetto" role="img" aria-label="Sexy, hot, piccante, nudità"><title>Sexy, hot, piccante, nudità</title><use href="#i-hot"></use></svg>Qualcosa di piccante</a><a class="st-chip" href="#stasera/grottesco" data-st="grottesco"><svg class="ic f-effetto" role="img" aria-label="Volutamente grottesco"><title>Volutamente grottesco</title><use href="#i-grottesco"></use></svg>Il grottesco</a><a class="st-chip" href="#stasera/innovativo" data-st="innovativo"><svg class="ic f-mestiere" role="img" aria-label="Innovativo"><title>Innovativo</title><use href="#i-innovativo"></use></svg>Qualcosa di innovativo</a></div></section></div>
       <aside class="h-side"><button type="button" class="h-best h-entra" data-goto-db=""><span class="h-best-tx"><span class="h-best-k">Segui le ultime uscite settimanali e il database aggiornato.</span><span class="h-best-t">Entra nel mondo cinematografico globale.</span><span class="h-best-m"><span class="mono">Esplora il database</span></span></span><svg class="ic " aria-hidden="true"><use href="#i-dx"></use></svg></button><div class="h-op"><div class="h-op-h"><h3>Opinione settimanale</h3><span class="mono">21 dic</span></div><p>Settimana in cui si preferisce puntare il dito su ciò che funziona editorialmente piuttosto che su ciò che piace singolarmente. Editorialmente e fenomenologicamente sono più significativi i disastri estetici.</p><a class="h-op-a" href="#opinioni">Opinioni passate ›</a></div><form class="opv" data-opv="2026-12-21" autocomplete="off" data-montato="1"><label class="sr" for="opv-t">Lascia la tua opinione settimanale</label><input id="opv-t" name="testo" maxlength="300" placeholder="Lascia la tua opinione settimanale…" required=""><button type="submit" class="btn small primary">Invia</button></form><div class="opv-list" data-opvl="2026-12-21"></div></aside></div>
-  </section><div class="ybands"><a class="yband" href="#anno/2026"><span class="yb-k">Riepilogo</span><b>Il 2026 in CiNegative</b><span class="yb-m">176 visioni, i giudizi più alti, i registi più visti</span><svg class="ic " aria-hidden="true"><use href="#i-dx"></use></svg></a><a class="yband" href="#premi/2026"><span class="yb-k">Premi</span><b>I premi del 2026</b><span class="yb-m">Miglior regia, Miglior serie, Premio Rivelazione…</span><svg class="ic " aria-hidden="true"><use href="#i-dx"></use></svg></a></div><div class="ist-sotto"><div class="reel" aria-hidden="true"></div>Arriva il resto del diario…</div></div><!--/istantanea-->
+  </section><div class="evi"><div class="ybands"><a class="yband" href="#anno/2026"><span class="yb-k">Riepilogo</span><b>Il 2026 in CiNegative</b><span class="yb-m">176 visioni, i giudizi più alti, i registi più visti</span><svg class="ic " aria-hidden="true"><use href="#i-dx"></use></svg></a><a class="yband" href="#premi/2026"><span class="yb-k">Premi</span><b>I premi del 2026</b><span class="yb-m">Miglior regia, Miglior serie, Premio Rivelazione…</span><svg class="ic " aria-hidden="true"><use href="#i-dx"></use></svg></a></div></div><div class="ist-sotto"><div class="reel" aria-hidden="true"></div>Arriva il resto del diario…</div></div><!--/istantanea-->
   <div class="state"><div class="reel" aria-hidden="true"></div><h2>Apertura del diario</h2><p>Qui compaiono i film visti, con giudizio, simboli e appunti. Ci vuole un attimo.</p></div>
 </main>
 <script>
@@ -1209,21 +1481,12 @@ if((h&&h!=='diario')||!(Date.now()-d<6*864e5)){s.remove();return}
 document.documentElement.classList.add('ist');var c=document.getElementById('car'),n=document.getElementById('car-nav');if(c&&n)n.hidden=c.scrollWidth<=c.clientWidth+4}catch(e){}})();
 </script>
 
-<footer class="wrap site">
-  <span>CiNegative Film Room Database · creato da Ethan</span>
-  <span id="f-agg"></span>
-  <a href="#progetto">Il progetto</a>
-  <a href="#registi">Registi</a>
-  <a href="#anno" id="f-anno" hidden></a>
-  <a href="#opinioni">Opinioni passate</a>
-  <a href="#rassegne" id="f-rassegne" hidden>Rassegne</a>
-  <a href="#premi" id="f-premi" hidden>I premi dell’anno</a>
-  <a href="#controcorrente">Controcorrente</a>
-  <a href="#academy">Ethan contro l’Academy</a>
-  <a href="https://letterboxd.com/nerodeltanega/" target="_blank" rel="noopener">Letterboxd</a>
-  <a href="feed.xml">Feed RSS</a>
-  <a href="#" id="author-link" style="margin-left:auto"></a>
-</footer>
+<footer class="wrap site"><div class="f-gr">
+  <div class="f-id"><b>CiNegative Film Room Database</b><span>creato da Ethan</span><span id="f-agg"></span><a href="#" id="author-link" hidden></a></div>
+  <nav aria-label="Da vedere"><h2>Da vedere</h2><a href="#diario">Diario</a><a href="#stasera">Stasera voglio…</a><a href="#registi">Registi</a><a href="#classifiche">Classifiche</a><a href="#rassegne" id="f-rassegne" hidden>Rassegne</a><a href="#liste">Film accomunati da…</a></nav>
+  <nav aria-label="Numeri"><h2>Numeri</h2><a href="#statistiche">Statistiche</a><a href="#anno" id="f-anno" hidden></a><a href="#premi" id="f-premi" hidden>I premi dell’anno</a><a href="#controcorrente">Controcorrente</a><a href="#academy">Ethan contro l’Academy</a></nav>
+  <nav aria-label="Info"><h2>Info</h2><a href="#legenda">Legenda</a><a href="#progetto">Il progetto</a><a href="#opinioni">Opinioni passate</a><a href="https://letterboxd.com/nerodeltanega/" target="_blank" rel="noopener">Letterboxd</a><a href="feed.xml">Feed RSS</a></nav>
+</div></footer>
 <script>
 document.addEventListener('DOMContentLoaded',function(){var r=document.documentElement,m=document.querySelector('meta[name=theme-color]'),C={light:'#dde0d7',dark:'#0d1005',barattolo:'#4f6b25'};
 function set(t,salva){if(!C[t])t='light';if(t==='light')r.removeAttribute('data-theme');else r.setAttribute('data-theme',t);document.querySelectorAll('[data-tema]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-tema')===t?'true':'false')});if(m)m.setAttribute('content',C[t]);if(salva){try{localStorage.setItem('cnr-theme',t)}catch(e){}}}
@@ -1234,35 +1497,26 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-tema]');if(!b)return;var t=b.getAttribute('data-tema');
 if(b.getAttribute('aria-pressed')==='true'&&b.closest('.top')&&matchMedia('(max-width:760px)').matches){var o=['light','dark','barattolo'];t=o[(o.indexOf(t)+1)%3];}
 set(t,true);window.dispatchEvent(new Event('resize'))});});
-document.addEventListener('DOMContentLoaded',function(){var a=document.getElementById('author-link');if(!a)return;var on=window.cnrAuthor.on;a.textContent=on?'Esci dalla modalità autore':'Modalità autore';
-a.addEventListener('click',function(e){e.preventDefault();window.cnrAuthor.toggle();});
+document.addEventListener('DOMContentLoaded',function(){var a=document.getElementById('author-link');if(!a)return;var on=window.cnrAuthor.on;a.textContent='Esci dalla modalità autore';a.hidden=!on;
+a.addEventListener('click',function(e){e.preventDefault();window.cnrAuthor.toggle();});document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-autore]');if(b){e.preventDefault();window.cnrAuthor.toggle();}});
 if(on&&window.cnrAuthor.dirty()){var r=document.createElement('a');r.href='#';r.textContent='Annulla modifiche locali';r.style.cssText='color:inherit';r.addEventListener('click',function(e){e.preventDefault();window.cnrAuthor.reset();});a.parentNode.insertBefore(r,a);}});
 </script>
 <nav class="bnav" aria-label="Navigazione">
   <a href="#diario" data-bv="diario"><svg class="ic" aria-hidden="true"><use href="#i-casa"/></svg><span>Diario</span></a>
   <button type="button" data-bcerca><svg class="ic" aria-hidden="true"><use href="#i-cerca"/></svg><span>Cerca</span></button>
+  <a href="#stasera" data-bv="stasera"><svg class="ic" aria-hidden="true"><use href="#i-stasera"/></svg><span>Stasera</span></a>
   <a href="#classifiche" data-bv="classifiche"><svg class="ic" aria-hidden="true"><use href="#i-coppa"/></svg><span>Classifiche</span></a>
-  <a href="#liste" data-bv="liste"><svg class="ic" aria-hidden="true"><use href="#i-liste"/></svg><span>Liste</span></a>
   <button type="button" data-baltro aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-altro"/></svg><span>Altro</span></button>
 </nav>
 <div class="altro" id="altro" hidden>
   <div class="altro-scrim" data-altro-chiudi></div>
-  <div class="altro-sh" role="dialog" aria-modal="true" aria-label="Altro">
-    <div class="altro-h"><b>Altro</b><button type="button" class="x" data-altro-chiudi aria-label="Chiudi"><svg class="ic" aria-hidden="true"><use href="#i-chiudi"/></svg></button></div>
-    <a class="altro-v" href="#statistiche" data-altro-v="statistiche"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Statistiche</a>
-    <a class="altro-v" href="#controcorrente" data-altro-v="controcorrente"><svg class="ic" aria-hidden="true"><use href="#i-rivisto"/></svg>Controcorrente</a>
-    <a class="altro-v" href="#academy" data-altro-v="academy"><svg class="ic" aria-hidden="true"><use href="#i-coppa"/></svg>Ethan contro l’Academy</a>
-    <a class="altro-v" href="#legenda" data-altro-v="legenda"><svg class="ic" aria-hidden="true"><use href="#i-filtri"/></svg>Legenda</a>
-    <a class="altro-v" href="#rassegne" id="altro-rassegne" data-altro-v="rassegne" hidden><svg class="ic" aria-hidden="true"><use href="#i-liste"/></svg>Rassegne</a>
-    <a class="altro-v" href="#premi" id="altro-premi" data-altro-v="premi" hidden><svg class="ic" aria-hidden="true"><use href="#i-coppa"/></svg>I premi dell’anno</a>
-    <a class="altro-v" href="#registi" data-altro-v="registi"><svg class="ic" aria-hidden="true"><use href="#i-regia"/></svg>Registi</a>
-    <a class="altro-v" href="#anno" id="altro-anno" data-altro-v="anno" hidden><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><span>Il riepilogo dell’anno</span></a>
-    <a class="altro-v" href="#opinioni" data-altro-v="opinioni"><svg class="ic" aria-hidden="true"><use href="#i-fumetto"/></svg>Opinioni passate</a>
-    <a class="altro-v" href="#progetto" data-altro-v="progetto"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>Il progetto</a>
-    <button type="button" class="altro-v" data-altro-v data-caso><svg class="ic" aria-hidden="true"><use href="#i-dado"/></svg>Film a caso</button>
-    <div class="altro-t"><span>Aspetto</span><button type="button" class="grana-b grande" data-grana aria-pressed="false" title="Grana pellicola: grana e sfarfallio da proiettore" aria-label="Grana pellicola"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 4v16M17 4v16M3 8h4M3 12h4M3 16h4M17 8h4M17 12h4M17 16h4" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="tema grande" role="group" aria-label="Aspetto del sito"><button type="button" data-tema="light" aria-pressed="true" title="Modalità chiara" aria-label="Modalità chiara"><svg class="ic" aria-hidden="true"><use href="#i-sole"/></svg></button><button type="button" data-tema="dark" aria-pressed="false" title="Modalità scura" aria-label="Modalità scura"><svg class="ic" aria-hidden="true"><use href="#i-luna"/></svg></button><button type="button" data-tema="barattolo" aria-pressed="false" title="Modalità barattolo: i colori di Beau ha paura" aria-label="Modalità barattolo"><img src="barattolo.webp" alt="" class="tema-can"></button></div></div>
-    <div class="altro-nomi"><span>Chiara</span><span>Scura</span><span>Barattolo</span></div>
-    <a class="altro-v" href="https://letterboxd.com/nerodeltanega/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-esterno"/></svg>Recensioni su Letterboxd</a>
+  <div class="altro-sh" role="dialog" aria-modal="true" aria-label="Altre sezioni">
+    <div class="altro-h"><b>Altre sezioni</b><button type="button" class="x" data-altro-chiudi aria-label="Chiudi"><svg class="ic" aria-hidden="true"><use href="#i-chiudi"/></svg></button></div>
+    <h2 class="altro-g">Raccolte</h2><div class="altro-2"><a class="altro-v" href="#registi" data-altro-v="registi"><svg class="ic" aria-hidden="true"><use href="#i-ciak"/></svg><span>Registi</span></a><a class="altro-v" href="#liste" data-altro-v="liste"><svg class="ic" aria-hidden="true"><use href="#i-liste"/></svg><span>Film accomunati da…</span></a><a class="altro-v" href="#rassegne" data-altro-v="rassegne" id="altro-rassegne" hidden><svg class="ic" aria-hidden="true"><use href="#i-pellicola"/></svg><span>Rassegne</span></a><a class="altro-v" href="#premi" data-altro-v="premi" id="altro-premi" hidden><svg class="ic" aria-hidden="true"><use href="#i-pref"/></svg><span>I premi dell’anno</span></a></div>
+    <h2 class="altro-g">Numeri</h2><div class="altro-2"><a class="altro-v" href="#statistiche" data-altro-v="statistiche"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><span>Statistiche</span></a><a class="altro-v" href="#anno" data-altro-v="anno" id="altro-anno" hidden><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><span>Il riepilogo dell’anno</span></a><a class="altro-v" href="#controcorrente" data-altro-v="controcorrente"><svg class="ic" aria-hidden="true"><use href="#i-rivedere"/></svg><span>Controcorrente</span></a><a class="altro-v" href="#academy" data-altro-v="academy"><svg class="ic" aria-hidden="true"><use href="#i-coppa"/></svg><span>Ethan contro l’Academy</span></a></div>
+    <h2 class="altro-g">Info</h2><div class="altro-2"><a class="altro-v" href="#legenda" data-altro-v="legenda"><svg class="ic" aria-hidden="true"><use href="#i-filtri"/></svg><span>Legenda</span></a><a class="altro-v" href="#opinioni" data-altro-v="opinioni"><svg class="ic" aria-hidden="true"><use href="#i-fumetto"/></svg><span>Opinioni passate</span></a><a class="altro-v" href="#progetto" data-altro-v="progetto"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>Il progetto</span></a><button type="button" class="altro-v" data-altro-v data-caso><svg class="ic" aria-hidden="true"><use href="#i-dado"/></svg><span>Film a caso</span></button><a class="altro-v" href="https://letterboxd.com/nerodeltanega/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-esterno"/></svg><span>Letterboxd</span></a></div>
+    <div class="altro-t"><span>Aspetto</span><div class="altro-asp"><div class="tema grande" role="group" aria-label="Aspetto del sito"><button type="button" data-tema="light" aria-pressed="true" title="Modalità chiara" aria-label="Modalità chiara"><svg class="ic" aria-hidden="true"><use href="#i-sole"/></svg></button><button type="button" data-tema="dark" aria-pressed="false" title="Modalità scura" aria-label="Modalità scura"><svg class="ic" aria-hidden="true"><use href="#i-luna"/></svg></button><button type="button" data-tema="barattolo" aria-pressed="false" title="Modalità barattolo: i colori di Beau ha paura" aria-label="Modalità barattolo"><img src="barattolo.webp" alt="" class="tema-can"></button></div><button type="button" class="grana-b grande" data-grana aria-pressed="false" title="Grana pellicola: grana e sfarfallio da proiettore" aria-label="Grana pellicola"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 4v16M17 4v16M3 8h4M3 12h4M3 16h4M17 8h4M17 12h4M17 16h4" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div>
+    <div class="altro-nomi"><span>Chiara</span><span>Scura</span><span>Barattolo</span><span>Grana</span></div>
   </div>
 </div>
 <div id="overlay"></div>
@@ -1419,6 +1673,29 @@ const DEC = {
 };
 const DECORD = ['2020','2010','2000','1990','1900'];
 
+/* "Stasera voglio…": indirizzo, simbolo, etichetta. Le sensazioni sono i simboli del diario; senza simbolo si pesca tra tutti. */
+const STASERA = [
+  ['sorpresa', '', 'Una sorpresa'],
+  ['paura', '🩸', 'Paura vera'],
+  ['ridere', '😂', 'Ridere di gusto'],
+  ['lacrime', '💧', 'Lacrime'],
+  ['aura', '💭', 'Un mood tutto suo'],
+  ['cult', '⏳', 'Un cult'],
+  ['blockbuster', '🍿', 'Un blockbusterone'],
+  ['hot', '🔥', 'Qualcosa di piccante'],
+  ['grottesco', '⚙', 'Il grottesco'],
+  ['innovativo', '🌀', 'Qualcosa di innovativo'],
+  ['fotografia', '📷', 'Una top fotografia'],
+  ['suono', '🎶', 'Una super colonna sonora'],
+  ['sceneggiatura', '🖋', 'Una top sceneggiatura'],
+  ['videoarte', '⭕', 'Quasi video arte'],
+  ['meta', '📚', 'Una meta-narrazione'],
+  ['rivedere', '🟫', 'Un film da rivedere più volte'],
+  ['barattolo', '🫟', 'Un premio barattolo'],
+  ['piace', '🔷', 'Un film che piace lo stesso'],
+];
+const ST_TEMPI = [['', 'Senza limiti'], ['90', 'Fino a 1 h 30'], ['120', 'Fino a 2 h'], ['150', 'Fino a 2 h 30'], ['serie', 'Una serie']];
+
 /* ---------- utilità ---------- */
 const $ = (s, r=document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1524,7 +1801,7 @@ const blockFor = seq => 'blocco-' + String(Math.floor((seq - 1) / 100)).padStart
 let DB = null, CAN_EDIT = false, DL = null;
 const S = { entries:new Map(), blocks:new Set(), classifiche:null, loaded:false, gotData:false, slow:false, error:null, noDb:false };
 const UI = { acAll:false, gen:new Set(), calY:null, calG:null, ccAll:false, paese:new Set(), dur:new Set(), sub:null, rgs:'n', rgq:'', rgall:false, lista:null, lsf:'tutti', lss:'lista', view:'diario', q:'', tipo:'tutti', cats:new Set(), stelle:new Set(), dec:new Set(), sym:null, rivisti:false, recensite:false, sort:'seq-desc', limit:(window.matchMedia && window.matchMedia('(max-width:760px)').matches ? 60 : 150), open:null, editCls:null };
-const views = ['diario','statistiche','classifiche','registi','rassegne','liste','legenda','anno','premi','opinioni','progetto','controcorrente','academy'];
+const views = ['diario','stasera','statistiche','classifiche','registi','rassegne','liste','legenda','anno','premi','opinioni','progetto','controcorrente','academy'];
 
 function prep(id, raw, block){
   const e = {
@@ -1614,14 +1891,15 @@ function routeFromHash(){ const h = location.hash.replace('#', ''); const [v, ..
   if (v === 'film') { UI.pendingFilm = decodeURIComponent(rest[0] || ''); if (!views.includes(UI.view)) UI.view = 'diario'; return; }
   UI.pendingFilm = null; UI.view = views.includes(v) ? v : 'diario'; const l = UI.view === 'liste' && rest.length ? decodeURIComponent(rest.join('/')) : null; if (l !== UI.lista) { UI.lsf = 'tutti'; UI.lss = 'lista'; } UI.lista = l;
   UI.cls = UI.view === 'classifiche' && rest.length ? decodeURIComponent(rest.join('/')) : null;
-  UI.sub = ['registi','anno','rassegne','premi'].includes(UI.view) && rest.length ? decodeURIComponent(rest.join('/')) : null; }
-window.addEventListener('hashchange', () => { if (UI.skipHashUntil && Date.now() < UI.skipHashUntil && location.hash === (UI.hashAtOpen || '')) { UI.skipHashUntil = 0; return; } if (location.pathname !== APP && location.pathname !== APP + 'index.html') setURL(APP + location.hash); routeFromHash(); render(); if (!UI.open) window.scrollTo(0, 0); });
+  UI.sub = ['registi','anno','rassegne','premi'].includes(UI.view) && rest.length ? decodeURIComponent(rest.join('/')) : null;
+  if (UI.view === 'stasera') { const sl = STASERA.some(x => x[0] === rest[0]) ? rest[0] : null; UI.sub = sl === 'sorpresa' ? null : sl; UI.tempo = ST_TEMPI.some(x => x[0] && x[0] === rest[1]) ? rest[1] : null; UI.stg = 0; } }
+window.addEventListener('hashchange', () => { if (UI.skipHashUntil && Date.now() < UI.skipHashUntil && location.hash === (UI.hashAtOpen || '')) { UI.skipHashUntil = 0; return; } if (location.pathname !== APP && location.pathname !== APP + 'index.html') setURL(APP + location.hash); const pv = UI.view; routeFromHash(); render(); if (!UI.open && !(pv === 'stasera' && UI.view === 'stasera')) window.scrollTo(0, 0); });
 const TITOLO0 = document.title;
 const APP = location.pathname.replace(/[^/]*$/, '');                     // cartella del sito
 const filmPath = id => APP + 'film/' + encodeURIComponent(id) + '.html';  // pagina di anteprima del film
 const filmURL = id => new URL(filmPath(id), location.href).href;
 const pzPath = () => { const ap = anniPremi(), y = UI.sub || ap[ap.length - 1]; return y && ap.includes(String(y)) ? APP + 'premi/' + encodeURIComponent(y) + '.html#premi/' + encodeURIComponent(y) : null; };   // i premi hanno la loro pagina di anteprima: la barra mostra quella, così il link copiato da lì ha l'anteprima giusta
-const baseURL = () => sezPath() || APP + (UI.view === 'diario' ? '' : '#' + UI.view + (UI.view === 'liste' && UI.lista ? '/' + encodeURIComponent(UI.lista) : '') + (UI.view === 'classifiche' && UI.cls ? '/' + encodeURIComponent(UI.cls) : '') + (['registi','anno','rassegne','premi'].includes(UI.view) && UI.sub ? '/' + encodeURIComponent(UI.sub) : ''));
+const baseURL = () => sezPath() || APP + (UI.view === 'diario' ? '' : UI.view === 'stasera' ? '#' + stHash() : '#' + UI.view + (UI.view === 'liste' && UI.lista ? '/' + encodeURIComponent(UI.lista) : '') + (UI.view === 'classifiche' && UI.cls ? '/' + encodeURIComponent(UI.cls) : '') + (['registi','anno','rassegne','premi'].includes(UI.view) && UI.sub ? '/' + encodeURIComponent(UI.sub) : ''));
 const clsSlug = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');   // nome della classifica → indirizzo
 const pzURL = y => new URL(APP + 'premi/' + encodeURIComponent(y) + '.html', location.href).href;                     // pagina di anteprima dei premi
 const clsURL = slug => new URL(APP + 'classifica/' + encodeURIComponent(slug) + '.html', location.href).href;           // pagina di anteprima della classifica
@@ -1629,9 +1907,10 @@ function setURL(u){ try { history.replaceState(history.state, '', u); return tru
 
 /* ---------- render principale ---------- */
 function render(){
-  document.querySelectorAll('nav.tabs a').forEach(a => { if (a.dataset.v === UI.view) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  document.querySelectorAll('nav.tabs a, .menu-p a, #altro a[data-altro-v]').forEach(a => { if ((a.dataset.v || a.dataset.altroV) === UI.view) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  document.querySelectorAll('nav.tabs [data-menu]').forEach(b => { const p = document.getElementById('menu-' + b.dataset.menu); b.classList.toggle('qui', !!(p && p.querySelector('[aria-current]'))); });
   document.querySelectorAll('.bnav [data-bv]').forEach(a => { if (a.dataset.bv === UI.view) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
-  { const ba = document.querySelector('[data-baltro]'); if (ba) ba.classList.toggle('on', ['statistiche','legenda','registi','anno','opinioni','progetto','premi','controcorrente','academy'].includes(UI.view)); }
+  { const ba = document.querySelector('[data-baltro]'); if (ba) ba.classList.toggle('on', !['diario','stasera','classifiche'].includes(UI.view)); }
   piede();
   const main = $('#main');
   if (!UI.open) document.title = titoloVista();
@@ -1651,7 +1930,8 @@ function render(){
   const banner = S.slow ? '<div class="banner">L’archivio non risponde: i dati mostrati potrebbero non essere aggiornati.</div>' : '';
   document.documentElement.classList.remove('ist');
   if (UI.view === 'diario') renderDiario(main, banner);
-  else if (UI.view === 'statistiche') main.innerHTML = banner + statsHTML();
+  else if (UI.view === 'statistiche') { main.innerHTML = banner + statsHTML(); calVai(); }
+  else if (UI.view === 'stasera') renderStasera(main, banner);
   else if (UI.view === 'classifiche') main.innerHTML = banner + classificheHTML();
   else if (UI.view === 'liste') main.innerHTML = banner + listeHTML();
   else if (UI.view === 'registi') main.innerHTML = banner + registiHTML();
@@ -1670,8 +1950,8 @@ const stateHTML = (h, p) => `<div class="state"><h2>${esc(h)}</h2><p>${esc(p)}</
 
 /* ---------- Diario ---------- */
 function filtered(){
-  const q = UI.q.trim().toLowerCase();
-  let arr = live().filter(e => {
+  const q = UI.q.trim(), testoQ = q ? trovaTesto(q) : null; UI.forse = false;
+  const passa = e => {
     if (UI.tipo !== 'tutti' && e.tipo !== UI.tipo) return false;
     if (UI.cats.size && !UI.cats.has(e.cat || 'nessuna')) return false;
     if (UI.stelle.size && !UI.stelle.has(e.verde ? 'v' : String(e.stelle))) return false;
@@ -1682,9 +1962,11 @@ function filtered(){
     if (UI.sym && !e._syms.some(([k]) => k === UI.sym)) return false;
     if (UI.rivisti && !(e.rivisto || e.visioni.length)) return false;
     if (UI.recensite && !e.recensioni.length) return false;
-    if (q && !e._search.includes(q)) return false;
     return true;
-  });
+  };
+  const base = live().filter(passa);
+  let arr = q ? base.filter(testoQ) : base;
+  if (q && !arr.length) { const f = trovaSimili(q); if (f) { arr = base.filter(f); UI.forse = arr.length > 0; } }
   const symN = e => (e._syms.find(([k]) => k === UI.sym) || [0, 0])[1];
   const by = {
     'seq-desc': (a, b) => b.seq - a.seq,
@@ -1744,9 +2026,9 @@ function heroHTML(){
   const recent = all.filter(e => actDate(e)).sort((a, b) => actDate(b).localeCompare(actDate(a)) || b.seq - a.seq).slice(0, 6);
   const cards = recent.map(e => { const k = kindOf(e); return `<button class="vcard" data-id="${e.id}">${posterHTML(e, 250, 'vp')}<span class="vk${k === 'Rivisto' ? ' riv' : ''}">${k} · ${esc(dataCorta(actDate(e)))}</span><span class="vt">${esc(e.titolo)}</span><span class="vm"><span class="mono">${e.anno || ''}</span>${starsHTML(e)}</span></button>`; }).join('');
   return `<section class="hero" aria-labelledby="hero-t">
-    <div class="h-top"><div class="h-intro"><h2 id="hero-t">Benvenuti in CiNegative Film Room</h2><p class="h-week"><span class="h-dot" aria-hidden="true"></span>Settimana ${esc(range)}${aggiornato() ? `<span class="h-agg"> · aggiornato il ${esc(dataCorta(aggiornato()))}</span>` : ''}</p>${evid}</div>
+    <div class="h-top"><div class="h-intro"><h2 id="hero-t">Benvenuti in CiNegative Film Room</h2><p class="h-week"><span class="h-dot" aria-hidden="true"></span>Settimana ${esc(range)}${aggiornato() ? `<span class="h-agg"> · aggiornato il ${esc(dataCorta(aggiornato()))}</span>` : ''}</p><button type="button" class="h-cerca" data-cerca>${svgI('i-cerca')}<span>Cerca un film o un regista</span></button>${evid}</div>
       <dl class="h-stats"><div><dt>Nuove</dt><dd>${nuovi.length}</dd></div><div><dt>Rivisti</dt><dd>${rivisti.length}</dd></div><div><dt>Recensioni</dt><dd>${recs}</dd></div>${(() => { const ia = inArchivio(); return `<div title="${ia.diario} nel diario e ${ia.fuori} ${ia.fuori === 1 ? 'film visto ma non recensito' : 'film visti ma non recensiti'} nel diario"><dt>In archivio</dt><dd>${ia.tot}</dd></div>`; })()}</dl></div>
-    <div class="h-low">${cards ? `<div class="h-car"><div class="h-car-h"><h3>Ultime visioni e revisioni</h3><span class="h-nav" id="car-nav"><button class="x" data-car="-1" aria-label="Scorri indietro">${svgI('i-sx')}</button><button class="x" data-car="1" aria-label="Scorri avanti">${svgI('i-dx')}</button></span></div><div class="car" id="car">${cards}</div></div>` : ''}
+    <div class="h-low"><div class="h-sx">${cards ? `<div class="h-car"><div class="h-car-h"><h3>Ultime visioni e revisioni</h3><span class="h-nav" id="car-nav"><button class="x" data-car="-1" aria-label="Scorri indietro">${svgI('i-sx')}</button><button class="x" data-car="1" aria-label="Scorri avanti">${svgI('i-dx')}</button></span></div><div class="car" id="car">${cards}</div></div>` : ''}${staseraBox()}</div>
       <aside class="h-side"><button type="button" class="h-best h-entra" data-goto-db><span class="h-best-tx"><span class="h-best-k">Segui le ultime uscite settimanali e il database aggiornato.</span><span class="h-best-t">Entra nel mondo cinematografico globale.</span><span class="h-best-m"><span class="mono">Esplora il database</span></span></span>${svgI('i-dx')}</button>${S.opinione && S.opinione.testo ? `<div class="h-op"><div class="h-op-h"><h3>Opinione settimanale</h3>${S.opinione.aggiornata ? `<span class="mono">${esc(dataCorta(S.opinione.aggiornata))}</span>` : ''}</div><p>${esc(S.opinione.testo)}</p><a class="h-op-a" href="#opinioni">Opinioni passate ›</a></div>${sid ? `<form class="opv" data-opv="${sid}" autocomplete="off"><label class="sr" for="opv-t">Lascia la tua opinione settimanale</label><input id="opv-t" name="testo" maxlength="300" placeholder="Lascia la tua opinione settimanale…" required><button type="submit" class="btn small primary">Invia</button></form><div class="opv-list" data-opvl="${sid}"></div>` : ''}` : ''}</aside></div>
   </section>`;
 }
@@ -1772,7 +2054,7 @@ function renderDiario(main, banner){
     const ss = SIMBOLI.filter(s => s.f === f && symUse.get(s.k));
     return ss.length ? `<div class="fam-h">${FAM[f]}</div>` + ss.map(s => `<button class="fct" data-sym="${esc(s.k)}" aria-pressed="${UI.sym === s.k}" title="${esc(s.n)}">${ico(s.k)}<span class="lb">${esc(s.n)}</span><span class="n">${symUse.get(s.k)}</span></button>`).join('') : '';
   }).join('');
-  main.innerHTML = banner + heroHTML() + (b => b ? `<div class="ybands">${b}</div>` : '')(annoBand() + premiBand()) + filmDelGiornoHTML() + premioHTML() + `<div class="db">
+  main.innerHTML = banner + heroHTML() + '<div class="evi">' + (b => b ? `<div class="ybands">${b}</div>` : '')(annoBand() + premiBand()) + filmDelGiornoHTML() + premioCarta() + premioHTML() + '</div>' + `<div class="db">
   <details class="facets" id="facets"${wide || UI.fopen ? ' open' : ''}><summary>${svgI('i-filtri')}Filtri${nAct ? ` · ${nAct} attivi` : ''}</summary><div class="fgs"><div class="fgs-h"><b>Filtri${nAct ? ` · ${nAct} attivi` : ''}</b><button type="button" class="btn small primary" data-fchiudi>Mostra i risultati</button></div>
     <div class="fg"><h4>Categoria</h4>
       ${CATORD.map(c => fct('cats', c, CAT[c].l, cc.get(c) || 0, `<span class="sw" style="background:var(${CAT[c].v})"></span>`)).join('')}
@@ -1816,7 +2098,7 @@ function renderList(){
   const list = $('#list'); if (!list) return;
   const all = live(), arr = filtered();
   const active = UI.q || UI.tipo !== 'tutti' || UI.cats.size || UI.stelle.size || UI.dec.size || UI.paese.size || UI.dur.size || UI.gen.size || UI.sym || UI.rivisti || UI.recensite;
-  $('#resbar').innerHTML = `<span>${arr.length === all.length ? `${all.length.toLocaleString('it-IT')} visioni` : `${arr.length.toLocaleString('it-IT')} su ${all.length.toLocaleString('it-IT')} visioni`}${UI.sym ? ` con ${ico(UI.sym)} ${esc(SYM[UI.sym]?.n || '')}` : ''}</span>${active ? '<button class="linkbtn" id="reset">Azzera filtri</button>' : ''}`;
+  $('#resbar').innerHTML = `<span>${arr.length === all.length ? `${all.length.toLocaleString('it-IT')} visioni` : `${arr.length.toLocaleString('it-IT')} su ${all.length.toLocaleString('it-IT')} visioni`}${UI.sym ? ` con ${ico(UI.sym)} ${esc(SYM[UI.sym]?.n || '')}` : ''}</span>${UI.forse ? `<span>Nessun titolo con «${esc(UI.q.trim())}»: ecco i più simili</span>` : ''}${active ? '<button class="linkbtn" id="reset">Azzera filtri</button>' : ''}`;
   list.innerHTML = arr.slice(0, UI.limit).map(rowHTML).join('') || '<p class="muted" style="padding:28px 14px;margin:0;text-align:center">Nessuna visione corrisponde ai filtri.</p>';
   $('#morebox').innerHTML = arr.length > UI.limit ? `<div class="more"><button class="btn" id="more">Mostra altre ${Math.min(150, arr.length - UI.limit)} (${(arr.length - UI.limit).toLocaleString('it-IT')} rimaste)</button></div>` : '';
 }
@@ -1864,22 +2146,22 @@ function refreshDetail(first){
   const fams = {};
   for (const [k, n] of e._syms) { const f = SYM[k]?.f || 'altro'; (fams[f] = fams[f] || []).push([k, n]); }
   const famHTML = [...FAMORD, 'altro'].filter(f => fams[f]).map(f => `<div class="fam"><div class="fl">${f === 'altro' ? 'Extra' : FAM[f]}</div>
-    ${fams[f].map(([k, n]) => `<div class="symline">${ico(k)}<span class="nm">${esc(SYM[k]?.n || 'Simbolo extra, per dire altro')}</span>${k === PREMIO ? cansHTML(n, 12) : `<span class="dots f-${SYM[k]?.f || 'extra'}" aria-label="intensità ${n}">${'<i></i>'.repeat(Math.min(n, 12))}${n > 1 ? `<span class="n">×${n}</span>` : ''}</span>`}</div>`).join('')}</div>`).join('');
+    ${fams[f].map(([k, n]) => `<div class="symline">${ico(k)}<span class="nm">${esc(SYM[k]?.n || 'Simbolo extra, per dire altro')}</span>${k === PREMIO ? cansHTML(n, 12) : `<span class="dots f-${SYM[k]?.f || 'extra'}" role="img" aria-label="intensità ${n}">${'<i></i>'.repeat(Math.min(n, 12))}${n > 1 ? `<span class="n">×${n}</span>` : ''}</span>`}</div>`).join('')}</div>`).join('');
   const inRank = (S.classifiche || []).map(c => { const i = c.voci.findIndex(v => v.rif === e.id); return i >= 0 ? `<button type="button" class="tag tag-cls" data-gocls="${esc(clsSlug(c.nome))}" title="Apri la classifica">#${i + 1} in ${esc(c.nome)}</button>` : ''; }).filter(Boolean).join('');
   const hist = e.visioni.map(v => `<div class="h"><div class="d">${esc(v.data || '')}</div>
     ${v.prima ? `<div>Prima: ${starsHTML(v.prima)} → dopo: ${starsHTML(v.dopo || e)}</div>` : ''}${v.nota ? `<div>${esc(v.nota)}</div>` : ''}</div>`).join('');
   ov.innerHTML = `<div class="scrim" data-close></div>
   <aside class="sheet" role="dialog" aria-modal="true" aria-labelledby="dt">
-    <div class="sh-head">${posterHTML(e, 250, 'pbig')}<div class="ttl">
+    <div class="sh-head sh-film">${posterHTML(e, 250, 'pbig')}<div class="ttl">
       <div class="kick"><span>N° ${pad(e.seq)}</span>${decChip(e)}<span>${e.tipo === 'serie' ? 'Serie' : 'Film'}</span>${altreDate(e).length ? `<span>altre uscite ${altreDate(e).join(' · ')}</span>` : ''}</div>
-      <h2 id="dt">${esc(e.titolo)}</h2>${schedaHTML(e)}${linksHTML(e)}</div>
-      <button class="x" data-close aria-label="Chiudi">${svgI('i-chiudi')}</button>
+      <h2 id="dt">${esc(e.titolo)}</h2>${schedaHTML(e)}</div>
+      <button class="x" data-close aria-label="Chiudi">${svgI('i-chiudi')}</button>${linksHTML(e)}
     </div>
     <div class="sh-body">
       <section class="sec verdict"><h3>Giudizio</h3>
         <div class="big">${starsHTML(e)}</div>
         <div class="lab">${esc(step.t)}</div>
-        <div class="muted" style="font-size:13px">Gradino ${e._gradino + 1} di 12 · grado <span class="mono">${fmt(e._grado)}</span></div>
+        <div class="muted" style="font-size:13px">Gradino ${e._gradino + 1} di 12 · <span title="Da 0 a 6,5: le stelle valgono un punto, il quadrato verde ne aggiunge uno, + e − mezzo">grado <span class="gr">${fmt(e._grado)}</span></span></div>
         <div class="ladder" aria-hidden="true">${SCALA.map((s, i) => `<i class="${i === e._gradino ? 'me' : i < e._gradino ? 'on' : ''}" title="${esc(s.t)}"></i>`).join('')}</div>
         <div class="ladder-l"><span>pellicola sprecata</span><span>capolavoro da studiare</span></div>
       </section>
@@ -2043,7 +2325,8 @@ function statsHTML(){
   const B = 50; const groups = [];
   for (let i = 0; i < seqd.length; i += B) { const g = seqd.slice(i, i + B); groups.push({from:g[0].seq, to:g[g.length - 1].seq, g:avg(g), n:g.length}); }
   const gMax = 5;
-  return `
+  return `<header class="ls-head"><div><p class="ls-kick">Statistiche</p><h2>Il diario in numeri</h2>
+      <p class="ls-sub">Tutto quello che si può contare. Il grado è il giudizio in cifre: cinque stelle valgono 5, il quadrato verde aggiunge un punto, + e − mezzo. Ogni riga porta ai suoi film.</p></div></header>
   <div class="summary">
     <div class="tile"><div class="v">${N.toLocaleString('it-IT')}</div><div class="l">visioni nel diario</div></div>
     <div class="tile"><div class="v">${film.toLocaleString('it-IT')}</div><div class="l">film · ${(N - film).toLocaleString('it-IT')} serie</div></div>
@@ -2057,7 +2340,7 @@ function statsHTML(){
       <div class="tscroll"><table class="t"><thead><tr><th>Categoria</th><th class="num">Film</th><th class="num">%</th></tr></thead><tbody>${catRows}</tbody>
       <tfoot><tr><td>Totale giudicati</td><td class="num">${N}</td><td class="num">100%</td></tr></tfoot></table></div></section>
     <section class="card"><h2>Come si giudica</h2><p class="cap">Quante visioni cadono su ogni gradino della scala.</p>
-      <div class="bars">${steps.slice().reverse().map(x => `<div class="bar" data-tip="${esc(x.s.t + ': ' + x.n + ' visioni (' + pct(x.n, N) + ')')}" data-goto-step="${x.i}" style="cursor:pointer"><span class="bl">${esc(x.s.t)}</span><span class="bt"><span class="bf" style="width:${x.n / maxStep * 100}%;display:block"></span></span><span class="bv">${x.n}</span></div>`).join('')}</div></section>
+      <div class="bars larghe">${steps.slice().reverse().map(x => `<div class="bar" data-tip="${esc(x.s.t + ': ' + x.n + ' visioni (' + pct(x.n, N) + ')')}" data-goto-step="${x.i}" style="cursor:pointer"><span class="bl">${esc(x.s.t)}</span><span class="bt"><span class="bf" style="width:${x.n / maxStep * 100}%;display:block"></span></span><span class="bv">${x.n}</span></div>`).join('')}</div></section>
     <section class="card"><h2>Per decennio</h2><p class="cap">Anno di uscita, con i colori della legenda. Accanto il grado medio.</p>
       <div class="bars">${decs.map(x => `<div class="bar" data-tip="${esc(DEC[x.d].l + ': ' + x.n + ' visioni, grado medio ' + fmt(x.g))}" data-goto-dec="${x.d}" style="cursor:pointer"><span class="bl">${DEC[x.d].l} <span class="muted mono">· ${fmt(x.g)}</span></span><span class="bt"><span class="bf" style="width:${x.n / maxDec * 100}%;display:block;background:${DEC[x.d].c}"></span></span><span class="bv">${x.n}</span></div>`).join('')}</div></section>
     <section class="card"><h2>Il giudizio nel tempo</h2><p class="cap">Grado medio ogni ${B} visioni, nell’ordine del diario.</p>
@@ -2067,14 +2350,14 @@ function statsHTML(){
       </div>
       <div class="axis"><span>N° 1</span><span>N° ${seqd.length ? seqd[seqd.length - 1].seq : ''}</span></div></section>
     ${generiHTML(all)}
-    ${ccTeaserHTML()}
-    ${acTeaserHTML()}
+    <div class="st-col">${ccTeaserHTML()}
+    ${acTeaserHTML()}</div>
   </div>
   ${calendarioHTML()}
   ${mappaHTML(all)}
   <section class="card" style="margin-top:16px"><h2>I simboli</h2><p class="cap">In quanti film compare ogni simbolo, quante volte in tutto, e il grado medio di quei film. Ogni riga porta ai suoi film.</p>
-    <div class="tscroll"><table class="t"><thead><tr><th></th><th>Significato</th><th class="num">Film</th><th style="min-width:120px"></th><th class="num">Volte</th><th class="num">Grado medio</th></tr></thead>
-    <tbody>${symStats.map(x => `<tr class="click" data-goto-sym="${esc(x.s.k)}"><td class="ico">${ico(x.s.k)}</td><td>${esc(x.s.n)} <span class="muted" style="font-size:12px">· ${FAM[x.s.f]}</span></td><td class="num">${x.n}</td><td><span class="bt" style="display:block;height:10px;background:var(--track);border-radius:4px;overflow:hidden"><span style="display:block;height:100%;width:${x.n / maxSym * 100}%;background:var(--bar);border-radius:0 4px 4px 0"></span></span></td><td class="num">${x.tot}</td><td class="num">${fmt(x.g)}</td></tr>`).join('')}</tbody></table></div></section>`;
+    <div class="tscroll"><table class="t"><thead><tr><th></th><th>Significato</th><th class="num">Film</th><th class="t-no" style="min-width:120px"></th><th class="num t-no">Volte</th><th class="num">Grado medio</th></tr></thead>
+    <tbody>${symStats.map(x => `<tr class="click" data-goto-sym="${esc(x.s.k)}"><td class="ico">${ico(x.s.k)}</td><td>${esc(x.s.n)} <span class="muted t-no" style="font-size:12px">· ${FAM[x.s.f]}</span></td><td class="num">${x.n}</td><td class="t-no"><span class="bt" style="display:block;height:10px;background:var(--track);border-radius:4px;overflow:hidden"><span style="display:block;height:100%;width:${x.n / maxSym * 100}%;background:var(--bar);border-radius:0 4px 4px 0"></span></span></td><td class="num t-no">${x.tot}</td><td class="num">${fmt(x.g)}</td></tr>`).join('')}</tbody></table></div></section>`;
 }
 
 /* ---------- Classifiche ---------- */
@@ -2087,7 +2370,7 @@ function classificheHTML(){
     return `<section class="card rk${solo ? ' rk-1' : ''}"><div class="rk-head"><div style="min-width:0">${solo ? '<p class="rk-k">Classifica</p>' : ''}<h2>${solo ? esc(c.nome) : `<a class="rk-t" href="${href}">${esc(c.nome)}</a>`}</h2><p class="cap">${c.voci.length} titoli</p></div>
       <div class="rk-az">${solo ? `<button class="btn small" data-copia-cls="${esc(sl)}">${svgI('i-link')} Copia link</button>` : `<a class="btn small" href="${href}" aria-label="Apri la classifica ${esc(c.nome)}">Apri ${svgI('i-dx')}</a>`}${CAN_EDIT ? `<button class="btn small" data-cls-edit="${ci}">${ed ? 'Fatto' : 'Modifica'}</button>` : ''}</div></div>
       <ol>${c.voci.map((v, vi) => { const e = v.rif ? S.entries.get(v.rif) : null; return `<li><span class="p">${vi + 1}</span>${posterHTML(e || {titolo:v.titolo, poster:v.poster || '', poster_w:v.poster_w || 0})}
-        <span class="nm">${e && !e.eliminato ? `<button data-id="${e.id}">${esc(v.titolo)}</button>` : esc(v.titolo)}${!e ? ' <span class="muted" style="font-size:12px">· film visto ma non recensito nel diario</span>' : ''}</span>
+        <span class="nm">${e && !e.eliminato ? `<button data-id="${e.id}">${esc(v.titolo)}</button>` : esc(v.titolo)}${!e ? '<small>film visto ma non recensito nel diario</small>' : ''}</span>
         ${ed ? `<span class="ed"><button data-cls-mv="${ci},${vi},-1" aria-label="Sposta su" ${vi === 0 ? 'disabled' : ''}>↑</button><button data-cls-mv="${ci},${vi},1" aria-label="Sposta giù" ${vi === c.voci.length - 1 ? 'disabled' : ''}>↓</button><button data-cls-rm="${ci},${vi}" aria-label="Togli">×</button></span>` : `<span class="s">${e ? starsHTML(e) : ''}</span>`}</li>`; }).join('')}</ol>
       ${ed ? `<div class="addrow"><label class="sr" for="cls-add-${ci}">Aggiungi titolo</label><input id="cls-add-${ci}" list="dl-titles" placeholder="Aggiungi un titolo del diario"><button class="btn small" data-cls-add="${ci}">Aggiungi</button></div>
         <div class="addrow"><button class="btn small danger" data-cls-del="${ci}">Elimina classifica</button></div>` : ''}
@@ -2097,12 +2380,14 @@ function classificheHTML(){
   const scelta = UI.cls ? L.findIndex(c => clsSlug(c.nome) === UI.cls || c.id === UI.cls) : -1;
   if (scelta >= 0) {
     const c = L[scelta];
+    if (!CAN_EDIT) return classificaHTML(c, L);
     if (!UI.open) document.title = 'Classifica ' + c.nome + ' · ' + TITOLO0;
     const altre = L.map((x, xi) => xi === scelta ? '' : `<a href="#classifiche/${encodeURIComponent(clsSlug(x.nome))}">${esc(x.nome)}</a>`).join('');
     return `<p class="ls-kick rk-back"><a href="#classifiche">${svgI('i-sx')} Tutte le classifiche</a></p>
   <div class="rk-solo">${rkCard(c, scelta, true)}</div>
   <nav class="rk-altre" aria-label="Altre classifiche"><h3>Altre classifiche</h3><div>${altre}</div></nav>${dl}`;
   }
+  if (!CAN_EDIT) return classificheIndice(L);
   const cards = L.map((c, ci) => rkCard(c, ci, false)).join('');
   return `${CAN_EDIT ? `<div class="frow" style="margin-bottom:14px"><label class="sr" for="cls-new">Nuova classifica</label><input id="cls-new" class="sel" style="flex:1 1 220px;min-width:0" placeholder="Nuova classifica, es. Lynch"><button class="btn primary" id="cls-new-btn">Crea classifica</button></div>` : ''}
   <div class="ranks">${cards}</div>
@@ -2200,19 +2485,20 @@ function listaHTML(L){
 function normT(s){ return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
 function aggiornato(){ const xs = [S.sito && S.sito.aggiornato, S.opinione && S.opinione.aggiornata, ...live().map(actDate)].map(d10).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x)).sort(); return xs.pop() || ''; }
 function titoloVista(){
-  const T = {academy:'Ethan contro l’Academy', controcorrente:'Controcorrente', rassegne:'Rassegne', premi:'I premi dell’anno', statistiche:'Statistiche', classifiche:'Classifiche', registi:'Registi', liste:'Film accomunati da…', legenda:'Legenda', opinioni:'Opinioni settimanali', progetto:'Il progetto'};
+  const T = {stasera:'Stasera voglio…', academy:'Ethan contro l’Academy', controcorrente:'Controcorrente', rassegne:'Rassegne', premi:'I premi dell’anno', statistiche:'Statistiche', classifiche:'Classifiche', registi:'Registi', liste:'Film accomunati da…', legenda:'Legenda', opinioni:'Opinioni settimanali', progetto:'Il progetto'};
   let t = T[UI.view] || '';
   if (UI.view === 'classifiche' && UI.cls) { const c = (S.classifiche || []).find(x => clsSlug(x.nome) === UI.cls); if (c) t = 'Classifica ' + c.nome; }
+  if (UI.view === 'stasera' && UI.sub) t = 'Stasera voglio… ' + minuscola(stVoce(UI.sub)[2]);
   if (UI.view === 'liste' && UI.lista && S.liste) { const L = S.liste.liste.find(x => x.slug === UI.lista); if (L) t = L.nome; }
   if (UI.view === 'registi' && UI.sub && S.schede) { const r = registiIdx().bySlug.get(UI.sub); if (r) t = r.nome; }
   if (UI.view === 'anno') { const A = anniDisponibili(); const y = UI.sub || (A.length ? A[A.length - 1].y : ''); t = 'Il ' + y + ' in CiNegative'; }
   return t ? t + ' · ' + TITOLO0 : TITOLO0;
 }
 function piede(){
-  { const nr = rassegne().length, ap = anniPremi(); for (const el of document.querySelectorAll('nav.tabs a[data-v="rassegne"], #altro-rassegne, #f-rassegne')) el.hidden = !nr; for (const el of document.querySelectorAll('nav.tabs a[data-v="premi"], #altro-premi, #f-premi')) { el.hidden = !ap.length; if (ap.length) el.href = '#premi/' + ap[ap.length - 1]; } }
+  { const nr = rassegne().length, ap = anniPremi(); for (const el of document.querySelectorAll('.menu-p a[data-v="rassegne"], #altro-rassegne, #f-rassegne')) el.hidden = !nr; for (const el of document.querySelectorAll('.menu-p a[data-v="premi"], #altro-premi, #f-premi')) { el.hidden = !ap.length; if (ap.length) el.href = '#premi/' + ap[ap.length - 1]; } }
   const a = aggiornato(), fa = document.getElementById('f-agg'); if (fa) fa.textContent = a ? 'Aggiornato il ' + fmtData(a) : '';
   const A = anniDisponibili(), y = A.length ? A[A.length - 1].y : null;
-  for (const id of ['f-anno', 'altro-anno']) { const el = document.getElementById(id); if (!el) continue; el.hidden = !y; if (y) { el.href = '#anno/' + y; (el.querySelector('span') || el).textContent = 'Il ' + y + ' in CiNegative'; } }
+  for (const id of ['f-anno', 'altro-anno', 'menu-anno']) { const el = document.getElementById(id); if (!el) continue; el.hidden = !y; if (y) { el.href = '#anno/' + y; (el.querySelector('b') || el.querySelector('span') || el).textContent = 'Il ' + y + ' in CiNegative'; } }
 }
 function titoloRicerca(e){ return String(e.titolo || '').replace(/\s*\b(st|stagione)\.?\s*\d+.*$/i, '').trim() || e.titolo; }
 function schedaDi(e){ const s = S.schede; return s && e && e.wd ? (s.q[e.wd] || null) : null; }
@@ -2339,7 +2625,7 @@ function annoHTML(){
   </div>
   <h3 class="yr-h">I giudizi più alti del ${Y.y}</h3><div class="pgrid num">${top.map((e, i) => tileHTML(e, i)).join('')}</div>
   <div class="grid2 yr-g">
-    ${regi.length ? `<section class="card"><h2>Registi più visti</h2><p class="cap">Chi torna più spesso tra le visioni dell’anno.</p>${regi.map(x => `<div class="lg-row"><span>${svgI('i-regia')}</span><a href="#registi/${encodeURIComponent(x.r.slug)}">${esc(x.r.nome)}</a><span class="n">${titoliN(x.n)}</span></div>`).join('')}</section>` : ''}
+    ${regi.length ? `<section class="card"><h2>Registi più visti</h2><p class="cap">Chi torna più spesso tra le visioni dell’anno.</p>${regi.map(x => `<div class="lg-row"><span>${svgI('i-ciak')}</span><a href="#registi/${encodeURIComponent(x.r.slug)}">${esc(x.r.nome)}</a><span class="n">${titoliN(x.n)}</span></div>`).join('')}</section>` : ''}
     <section class="card"><h2>Per decennio di uscita</h2><p class="cap">Quando sono usciti i titoli visti nell’anno.</p>
       <div class="bars">${decs.map(x => `<div class="bar"><span class="bl">${DEC[x.d].l}</span><span class="bt"><span class="bf" style="width:${x.n / maxD * 100}%;display:block;background:${DEC[x.d].c}"></span></span><span class="bv">${x.n}</span></div>`).join('')}</div></section>
     ${syms.length ? `<section class="card"><h2>I simboli dell’anno</h2><p class="cap">I segni comparsi in più titoli.</p>${syms.map(x => `<div class="lg-row">${ico(x.s.k)}<span>${esc(x.s.n)}</span><span class="n">${titoliN(x.n)}</span></div>`).join('')}</section>` : ''}
@@ -2369,7 +2655,9 @@ function progettoHTML(){
   <div class="grid2">
     <section class="card"><h2>Cos’è</h2>
       <p>Un archivio personale di cinema: film e serie giudicati uno per uno e messi in ordine di visione.</p>
-      <p>Accanto al giudizio ci sono simboli, appunti e recensioni, insieme a classifiche, liste di film accomunati da un tema e le pagine dei registi.</p></section>
+      <p>Accanto al giudizio ci sono simboli, appunti e recensioni, insieme a classifiche, liste di film accomunati da un tema e le pagine dei registi.</p>
+      <p>“Stasera voglio…” propone tre film partendo da una sensazione e dal tempo a disposizione.</p>
+      <div class="frow"><a class="btn small" href="#stasera">Stasera voglio…</a></div></section>
     <section class="card"><h2>Il metodo</h2>
       <p>Ogni visione riceve un giudizio su una scala a 12 gradini, da “${esc(SCALA[0].t)}” a “${esc(SCALA[11].t)}”: stelle da zero a cinque, i segni + e − per le sfumature, un quadrato verde per i capolavori.</p>
       <p>I simboli dicono cosa colpisce e cosa non funziona: il mestiere, l’effetto, il rapporto con il film, i difetti. Il Premio barattolo va ai film tanto stratificati da divertirsi oltre il film.</p>
@@ -2389,7 +2677,7 @@ function progettoHTML(){
       <p>Idea, giudizi, testi e classifiche: Ethan.</p>
       <p>Caratteri: IBM Plex. Dati sui film: Wikidata. Locandine: Wikipedia, Wikimedia Commons e TMDB.</p>
       <p>Questo sito usa le API di TMDB ma non è approvato né certificato da TMDB.</p></section>
-  </div></article>`;
+  </div>${window.cnrAuthor && window.cnrAuthor.on ? '' : '<p class="pj-aut"><button type="button" class="lkb" data-autore>Modalità autore</button></p>'}</article>`;
 }
 
 /* "In archivio": i film del diario più quelli nominati nel sito senza voce nel diario (classifiche, liste, recensioni di Letterboxd non abbinate) */
@@ -2425,23 +2713,26 @@ function cercaRes(q){
   const n = normT(q).trim();
   if (!n) {
     const A = anniDisponibili(), y = A.length ? A[A.length - 1].y : null;
-    const pag = [...(rassegne().length ? [['rassegne', 'Rassegne']] : []), ...(anniPremi().length ? [['premi/' + anniPremi().slice(-1)[0], 'I premi dell’anno']] : []), ['registi', 'Registi'], ...(y ? [['anno/' + y, 'Il ' + y + ' in CiNegative']] : []), ['classifiche', 'Classifiche'], ['liste', 'Film accomunati da…'], ['statistiche', 'Statistiche'], ['opinioni', 'Opinioni passate'], ['legenda', 'Legenda'], ['progetto', 'Il progetto']];
+    const pag = [['stasera', 'Stasera voglio…'], ...(rassegne().length ? [['rassegne', 'Rassegne']] : []), ...(anniPremi().length ? [['premi/' + anniPremi().slice(-1)[0], 'I premi dell’anno']] : []), ['registi', 'Registi'], ...(y ? [['anno/' + y, 'Il ' + y + ' in CiNegative']] : []), ['classifiche', 'Classifiche'], ['liste', 'Film accomunati da…'], ['statistiche', 'Statistiche'], ['opinioni', 'Opinioni passate'], ['legenda', 'Legenda'], ['progetto', 'Il progetto']];
     box.innerHTML = `<div class="cr-g"><h4>Pagine</h4><div class="cr-chips">${pag.map(([h, l]) => `<button type="button" class="cr-chip" data-gohash="${esc(h)}">${esc(l)}</button>`).join('')}</div></div>`;
     return;
   }
-  const P = n.split(/\s+/), ok = s => P.every(p => s.includes(p));
-  const film = live().filter(e => ok(normT(e.titolo + ' ' + (e.anno || '')))).sort((a, b) => (normT(a.titolo).startsWith(n) ? 0 : 1) - (normT(b.titolo).startsWith(n) ? 0 : 1) || b._grado - a._grado).slice(0, 8);
+  const P = n.split(/\s+/), ok = s => P.every(p => s.includes(p)), tit = trovaTitolo(q), pq = puliT(q), rango = e => { const t = puliT(e.titolo); return t.startsWith(pq) ? 0 : t.includes(pq) ? 1 : 2; };
+  const film = live().filter(tit).sort((a, b) => rango(a) - rango(b) || b._grado - a._grado).slice(0, 8);
   const visti = new Set(film.map(e => e.id));
-  const testo = n.length >= 3 ? live().filter(e => !visti.has(e.id) && ok(normT(e._search))).sort((a, b) => b._grado - a._grado).slice(0, 4) : [];
+  const testo = n.length >= 3 ? live().filter(e => !visti.has(e.id) && ok(testoN(e))).sort((a, b) => b._grado - a._grado).slice(0, 4) : [];
   const reg = S.schede ? registiIdx().list.filter(r => ok(normT(r.nome))).slice(0, 5) : [];
   const cls = (S.classifiche || []).filter(c => ok(normT(c.nome + ' ' + (c.tag || '')))).slice(0, 5);
   const lst = (S.liste && S.liste.liste ? S.liste.liste : []).filter(L => ok(normT(L.nome + ' ' + (L.descr || '')))).slice(0, 5);
   const ras = rassegne().filter(R => ok(normT(R.nome + ' ' + (R.testo || '')))).slice(0, 5);
   if (/^\d{1,4}$/.test(n)) { const e = live().find(x => x.seq === +n); if (e && !film.includes(e)) film.unshift(e); }
   const g = (t, a) => a ? `<div class="cr-g"><h4>${t}</h4>${a}</div>` : '';
+  const forse = !film.length && !reg.length ? (f => f ? live().filter(f).sort((a, b) => b._grado - a._grado).slice(0, 6) : [])(trovaSimili(q)) : [];
+  const forseR = !film.length && !reg.length && S.schede ? (f => f ? registiIdx().list.filter(r => f(r.nome)).slice(0, 4) : [])(trovaSimili(q)) : [];
   const itF = e => `<button type="button" class="cr" data-cr="f:${e.id}">${posterHTML(e, 92, 'ps')}<span class="cr-t">${esc(e.titolo)}</span><span class="cr-m"><span class="mono">N° ${pad(e.seq)}</span><span class="mono">${e.anno || ''}</span>${starsHTML(e)}</span></button>`;
-  const html = g('Film e serie', film.map(itF).join(''))
-    + g('Registi', reg.map(r => `<button type="button" class="cr" data-cr="r:${esc(r.slug)}"><span class="cr-i">${svgI('i-regia')}</span><span class="cr-t">${esc(r.nome)}</span><span class="cr-m">${titoliN(r.voci.length)} · grado ${fmt(r.media)}</span></button>`).join(''))
+  const itR = r => `<button type="button" class="cr" data-cr="r:${esc(r.slug)}"><span class="cr-i">${svgI('i-ciak')}</span><span class="cr-t">${esc(r.nome)}</span><span class="cr-m">${titoliN(r.voci.length)} · grado medio ${fmt(r.media)}</span></button>`;
+  const html = g('Film e serie', film.map(itF).join('')) + g('Forse cercavi', forse.map(itF).join('') + forseR.map(itR).join(''))
+    + g('Registi', reg.map(itR).join(''))
     + g('Classifiche', cls.map(c => `<button type="button" class="cr" data-cr="c:${esc(clsSlug(c.nome))}"><span class="cr-i">${svgI('i-coppa')}</span><span class="cr-t">Classifica ${esc(c.nome)}</span><span class="cr-m">${titoliN(c.voci.length)}</span></button>`).join(''))
     + g('Rassegne', ras.map(R => `<button type="button" class="cr" data-cr="s:${esc(clsSlug(R.nome))}"><span class="cr-i">${svgI('i-liste')}</span><span class="cr-t">${esc(R.nome)}</span><span class="cr-m">${R.voci.length} film</span></button>`).join(''))
     + g('Film accomunati da…', lst.map(L => `<button type="button" class="cr" data-cr="l:${esc(L.slug)}"><span class="cr-i">${svgI('i-liste')}</span><span class="cr-t">${esc(L.nome)}</span><span class="cr-m">${L.voci.length} film</span></button>`).join(''))
@@ -2603,7 +2894,7 @@ function controcorrente(){
 }
 function ccRiga(x, i){
   const e = x.e, s = (S.medie && S.medie.s || {})[e.id];
-  return `<div class="ccr" data-id="${esc(e.id)}" tabindex="0"><span class="ccr-n">${i + 1}</span>${posterHTML(e, 92, 'ps')}<span class="ccr-t"><b>${esc(e.titolo)}</b><span class="ccr-m">${esc(e.anno || '')}</span><span class="ccr-v"><span class="ccr-e">Ethan ${starsHTML(e)}</span><span class="ccr-lb">Letterboxd <b>${x.lb.toLocaleString('it-IT', {minimumFractionDigits:1, maximumFractionDigits:1})}</b> <i>· ${x.voti.toLocaleString('it-IT')} voti</i></span></span></span><span class="ccr-d ${x.d > 0 ? 'su' : 'giu'}">${x.d > 0 ? '+' : '−'}${Math.abs(x.d).toLocaleString('it-IT', {minimumFractionDigits:1, maximumFractionDigits:1})}</span></div>`;
+  return `<div class="ccr" data-id="${esc(e.id)}" tabindex="0"><span class="ccr-n">${i + 1}</span>${posterHTML(e, 92, 'ps')}<span class="ccr-t"><b>${esc(e.titolo)}</b><span class="ccr-m">${esc(e.anno || '')}</span><span class="ccr-v"><span class="ccr-e">Ethan ${starsHTML(e)}</span><span class="ccr-lb">Letterboxd <b>${x.lb.toLocaleString('it-IT', {minimumFractionDigits:1, maximumFractionDigits:1})}</b> <i>· ${votiCorti(x.voti)} voti</i></span></span></span><span class="ccr-d ${x.d > 0 ? 'su' : 'giu'}">${x.d > 0 ? '+' : '−'}${Math.abs(x.d).toLocaleString('it-IT', {minimumFractionDigits:1, maximumFractionDigits:1})}</span></div>`;
 }
 function controcorrenteHTML(){
   if (!S.medie) return stateHTML('Caricamento', 'Un attimo.');
@@ -2774,19 +3065,20 @@ function sezKey(){
   if (v === 'classifiche') return UI.cls ? null : 'classifiche';
   if (['registi','anno','rassegne'].includes(v)) return v + (UI.sub ? '/' + UI.sub : '');
   if (v === 'premi') return null;
+  if (v === 'stasera') return 'stasera' + (UI.sub ? '/' + UI.sub : '');
   return v;
 }
 function sezPath(){
   if (UI.view === 'premi') return pzPath();
   if (UI.view === 'classifiche' && UI.cls && (S.classifiche || []).some(c => clsSlug(c.nome) === UI.cls)) return APP + 'classifica/' + encodeURIComponent(UI.cls) + '.html#classifiche/' + encodeURIComponent(UI.cls);
   const k = sezKey(), pv = (S.sito && S.sito.pv) || {};
-  return k && pv[k] ? APP + 'pagina/' + k.split('/').map(encodeURIComponent).join('--') + '.html#' + k.split('/').map(encodeURIComponent).join('/') : null;
+  return k && pv[k] ? APP + 'pagina/' + k.split('/').map(encodeURIComponent).join('--') + '.html#' + (UI.view === 'stasera' ? stHash() : k.split('/').map(encodeURIComponent).join('/')) : null;
 }
 /* per lo script delle anteprime (anteprime.py): l'elenco delle sezioni con titolo, sottotitolo e locandine */
 window.__istantanea = function(){
   const m = $('#main'), h = m && m.querySelector('.hero'); if (!h || !S.gotData || UI.view !== 'diario') return null;
   const b = m.querySelector('.ybands');
-  return {giorno: today(), html: h.outerHTML + (b ? b.outerHTML : '')};
+  return {giorno: today(), html: h.outerHTML + (b ? '<div class="evi">' + b.outerHTML + '</div>' : '')};
 };
 window.__sezioni = function(){
   if (!S.entries || !S.entries.size) return null;
@@ -2802,6 +3094,8 @@ window.__sezioni = function(){
   out.push({k:'legenda', kick:'Legenda', t:'Stelle, colori e simboli', s:'Come si legge un giudizio di CiNegative: la scala delle stelle, i colori e i simboli.', v:sparsi(per(all))});
   out.push({k:'opinioni', kick:'Opinioni settimanali', t:'Le opinioni passate', s:corto(S.opinione && S.opinione.testo), v:top([...all].filter(e => e.recensioni.length).sort((a, b) => b.seq - a.seq).slice(8))});
   out.push({k:'progetto', kick:'Il progetto', t:'CiNegative Film Room Database', s:'Il diario dei film visti, con giudizi e recensioni. Creato da Ethan.', v:top([...all].sort((a, b) => b.seq - a.seq))});
+  out.push({k:'stasera', kick:'Stasera voglio…', t:'Stasera voglio…', s:'Una sensazione, il tempo a disposizione e tre film dal diario di Ethan.', v:top(stOrdine('', null))});
+  for (const x of STASERA) if (x[1]) { const L = stRosa(x[0], null); if (L.length >= 3) out.push({k:'stasera/' + x[0], kick:'Stasera voglio…', t:x[2], s:L.length + ' film nel diario · tre proposte per la serata', v:top(per(L))}); }
   if (S.schede) {
     const R = registiIdx();
     out.push({k:'registi', kick:'Registi', t:'I registi del diario', s:R.list.slice(0, 5).map(r => r.nome).join(' · ') + ' e gli altri', v:top(R.list.slice(0, 8).map(r => r.voci[0]))});
@@ -2820,13 +3114,151 @@ window.__sezioni = function(){
   return out;
 };
 
+/* ---------- Ricerca tollerante: titolo del diario, titolo originale (Letterboxd), refusi ---------- */
+function puliT(s){ return normT(s).replace(/[^a-z0-9]+/g, ' ').trim(); }
+function minuscola(s){ return s ? s[0].toLowerCase() + s.slice(1) : s; }
+function chiavi(e){   // parole con cui si trova un titolo, anche quello originale
+  const v = S.ver || 0; if (e._kv === v) return e._k;
+  const s = schedaDi(e), sl = ((S.medie && S.medie.s) || {})[e.id];
+  e._k = ' ' + puliT([e.titolo, e.anno || '', sl || '', (s && s.l) || '', ...e.recensioni.map(r => (r.titolo_lb || '') + ' ' + (r.slug || ''))].join(' ')) + ' ';
+  e._kc = [puliT(e.titolo), puliT(sl || ''), puliT((s && s.l) || '')].map(x => x.replace(/ /g, '')).join('|'); e._kv = v; return e._k;
+}
+function testoN(e){ if (e._sn === undefined) e._sn = normT(e._search); return e._sn; }
+function trovaTitolo(q){
+  const P = puliT(q).split(' ').filter(Boolean), C = P.join('');
+  if (!P.length) return () => false;
+  return e => { const k = chiavi(e); return P.every(p => k.includes(p.length < 3 ? ' ' + p : p)) || (C.length >= 4 && e._kc.includes(C)); };
+}
+function trovaTesto(q){ const t = trovaTitolo(q), n = normT(q).trim(); return e => t(e) || (!!n && testoN(e).includes(n)); }
+function distanza(a, b, max){   // quante lettere cambiano tra due parole (scambi compresi)
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let p2 = null, p = Array.from({length:b.length + 1}, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const c = [i]; let m = i;
+    for (let j = 1; j <= b.length; j++) {
+      let v = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, p2[j - 2] + 1);
+      c.push(v); if (v < m) m = v;
+    }
+    if (m > max) return max + 1; p2 = p; p = c;
+  }
+  return p[b.length];
+}
+function trovaSimili(q){
+  const P = puliT(q).split(' ').filter(Boolean); if (!P.some(p => p.length >= 4)) return null;
+  const vicina = (p, w) => { if (p === w) return true; const m = p.length >= 8 ? 2 : p.length >= 4 ? 1 : 0; return m > 0 && (distanza(p, w, m) <= m || (w.length > p.length && distanza(p, w.slice(0, p.length), m) <= m)); };
+  return x => { const W = (typeof x === 'string' ? puliT(x) : chiavi(x).trim()).split(' '); return P.every(p => W.some(w => vicina(p, w))); };
+}
+function votiCorti(n){ return n >= 1e6 ? fmt(n / 1e6, 1) + ' mln di' : n >= 1e4 ? Math.round(n / 1000) + ' mila' : n.toLocaleString('it-IT'); }
+function calVai(){   // calendario: sul telefono si apre sulle visioni più recenti
+  const c = document.querySelector('.cal-scroll'); if (!c || c.scrollWidth <= c.clientWidth + 4) return;
+  const a = [...c.querySelectorAll('.cal-c.l1,.cal-c.l2,.cal-c.l3,.cal-c.l4')].pop(); if (a) c.scrollLeft = Math.max(0, a.offsetLeft - c.offsetLeft - c.clientWidth + 48);
+}
+function premioCarta(){   // solo sul telefono: il premio barattolo nella striscia
+  const n = live().filter(e => e._syms.some(([k]) => k === PREMIO)).length; if (!n) return '';
+  return `<button type="button" class="pb-c" data-premio-db><span class="yb-k">Premio barattolo</span><b>${canImg()} ${n} film premiati</b><span class="yb-m">${esc(SYM[PREMIO].ds)}</span></button>`;
+}
+
+/* ---------- Classifiche: indice per gruppi e pagina singola ---------- */
+function gruppoCls(c){
+  const E = c.voci.map(v => v.rif && S.entries.get(v.rif)).filter(e => e && !e.eliminato);
+  if (E.length && E.filter(e => e.tipo === 'serie').length / E.length >= .5) return 'serie';
+  const tk = puliT(c.nome).split(' ').filter(x => x.length > 2), n = new Map();
+  for (const e of E) for (const q of ((schedaDi(e) || {}).r || [])) n.set(q, (n.get(q) || 0) + 1);
+  for (const [q, k] of n) if (k / E.length >= .4 && puliT(nomeWD(q)).split(' ').some(t => tk.includes(t))) return 'registi';
+  return 'saghe';
+}
+const GRUPPI_CLS = [['registi', 'Registi'], ['saghe', 'Saghe e altro'], ['serie', 'Serie']];
+function perGruppo(L){ return GRUPPI_CLS.map(([k, t]) => [t, L.filter(c => c.voci.length && gruppoCls(c) === k)]).filter(([, a]) => a.length); }
+function voceCls(v){ return voceDi(v) || {titolo:v.titolo, poster:v.poster || '', poster_w:v.poster_w || 0}; }
+function classificheIndice(L){
+  const G = perGruppo(L), tot = L.reduce((n, c) => n + c.voci.length, 0);
+  return `<header class="ls-head"><div><p class="ls-kick">Classifiche</p><h2>Dal primo posto all’ultimo</h2>
+      <p class="ls-sub">Registi, saghe e serie messi in ordine da Ethan, titolo per titolo.</p></div>
+    <div class="ls-meta"><dl class="ls-nums"><div><dt>Classifiche</dt><dd>${L.length}</dd></div><div><dt>Titoli</dt><dd>${tot}</dd></div></dl></div></header>
+  ${G.map(([t, a]) => `<h3 class="rk-gr">${t}<small>${a.length}</small></h3><div class="rk-idx">${a.map(c => `<a class="rk-c" href="#classifiche/${encodeURIComponent(clsSlug(c.nome))}"><span class="rk-c-p" aria-hidden="true">${c.voci.slice(0, 3).map(v => posterHTML(voceCls(v), 120, 'ps')).join('')}</span><span class="rk-c-t"><b>${esc(c.nome)}</b><span>1. ${esc(c.voci[0].titolo)}</span><small>${titoliN(c.voci.length)}</small></span></a>`).join('')}</div>`).join('')}`;
+}
+function classificaHTML(c, L){
+  if (!UI.open) document.title = 'Classifica ' + c.nome + ' · ' + TITOLO0;
+  const sl = clsSlug(c.nome), E = c.voci.map(voceDi).filter(Boolean), media = E.length ? E.reduce((n, e) => n + e._grado, 0) / E.length : null;
+  const podio = c.voci.length >= 5 ? c.voci.slice(0, 3) : [], resto = c.voci.slice(podio.length);
+  const reg = S.schede && gruppoCls(c) === 'registi' ? registiIdx().list.find(r => { const m = c.voci.filter(v => r.voci.some(e => e.id === v.rif)).length; return m >= 3 && m / E.length >= .4; }) : null;
+  const riga = (v, i) => { const e = voceDi(v); return `<li><span class="p">${i + 1}</span>${posterHTML(voceCls(v), 120, 'ps')}<span class="nm">${e ? `<button type="button" class="st-open" data-id="${e.id}">${esc(v.titolo)}</button>` : `<b>${esc(v.titolo)}</b><small>film visto ma non recensito nel diario</small>`}${e && e.anno ? `<small>${e.anno}</small>` : ''}</span><span class="s">${e ? starsHTML(e) : ''}</span></li>`; };
+  return `<header class="ls-head"><div><p class="ls-kick"><a href="#classifiche">${svgI('i-sx')} Tutte le classifiche</a></p><h2>${esc(c.nome)}</h2><p class="ls-sub">${titoliN(c.voci.length)}, dal primo posto all’ultimo.</p></div>
+    <div class="ls-meta">${media !== null ? `<dl class="ls-nums"><div><dt>Titoli</dt><dd>${c.voci.length}</dd></div><div><dt>Nel diario</dt><dd>${E.length}</dd></div><div><dt>Grado medio</dt><dd>${fmt(media)}</dd></div></dl>` : ''}
+      ${reg ? `<a class="btn small" href="#registi/${encodeURIComponent(reg.slug)}">${svgI('i-ciak')} ${esc(reg.nome)}</a>` : ''}<button class="btn small" data-copia-cls="${esc(sl)}">${svgI('i-link')} Copia link</button></div></header>
+  <div class="${podio.length ? 'rk-2' : ''}">${podio.length ? `<div class="rk-podio num">${podio.map((v, i) => tileVoce(v, i)).join('')}</div>` : ''}
+  <ol class="rk-lista" start="${podio.length + 1}">${resto.map((v, i) => riga(v, i + podio.length)).join('')}</ol></div>
+  <nav class="rk-altre" aria-label="Altre classifiche"><h3>Altre classifiche</h3>${perGruppo(L).map(([t, a]) => { const x = a.filter(y => y !== c); return x.length ? `<h4>${t}</h4><div>${x.map(y => `<a href="#classifiche/${encodeURIComponent(clsSlug(y.nome))}">${esc(y.nome)}</a>`).join('')}</div>` : ''; }).join('')}</nav>`;
+}
+
+/* ---------- Stasera voglio…: una sensazione, il tempo, tre film ---------- */
+function stVoce(sl){ return STASERA.find(x => x[0] === sl) || STASERA[0]; }
+function stHash(){ return 'stasera' + (UI.sub || UI.tempo ? '/' + (UI.sub || 'sorpresa') : '') + (UI.tempo ? '/' + UI.tempo : ''); }
+function stLink(sl, t){ return '#stasera' + (sl && sl !== 'sorpresa' || t ? '/' + (sl || 'sorpresa') : '') + (t ? '/' + t : ''); }
+function stRosa(sl, tempo){   // tutti i film che vanno bene
+  const k = stVoce(sl)[1], min = !k ? 4 : k === '🔷' ? -1 : 3;
+  return live().filter(e => {
+    if ((tempo === 'serie') !== (e.tipo === 'serie')) return false;
+    if (k && !e._syms.some(([x]) => x === k)) return false;
+    if (e._grado < min) return false;
+    if (tempo && tempo !== 'serie') { const d = durataMin(e); if (!d || d > +tempo) return false; }
+    return true;
+  });
+}
+function stCaso(s){ let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } h ^= h >>> 16; h = Math.imul(h, 2246822507); h ^= h >>> 13; h = Math.imul(h, 3266489909); h ^= h >>> 16; return ((h >>> 0) + 1) / 4294967297; }
+function stOrdine(sl, tempo){   // ordine del giorno: chi ha giudizio più alto e simbolo più intenso esce prima, tre registi diversi per volta
+  const k = stVoce(sl)[1], g = dayISO(new Date()) + '|' + (sl || 'sorpresa') + '|';
+  const R = stRosa(sl, tempo).map(e => {
+    const n = k ? (e._syms.find(([x]) => x === k) || [0, 1])[1] : 1;
+    const w = Math.pow(Math.max(.5, e._grado - 1.8), 1.6) * (1 + .22 * (Math.min(n, 6) - 1)) * (e.recensioni.some(r => !r.spoiler) ? 1.35 : 1) * (e.poster ? 1 : .4);
+    return {e, r:chiFirma(e, schedaDi(e)).q, v:Math.pow(stCaso(g + e.id), 1 / w)};
+  }).sort((a, b) => b.v - a.v);
+  const out = [];
+  while (R.length) { const tre = out.slice(out.length - out.length % 3); let i = R.findIndex(x => !x.r.some(q => tre.some(y => y.r.includes(q)))); if (i < 0) i = 0; out.push(R.splice(i, 1)[0]); }
+  return out.map(x => x.e);
+}
+function stChip(x, qui, n){ return `<a class="st-chip" href="${stLink(x[0], n === undefined ? null : UI.tempo)}" data-st="${x[0]}"${qui ? ' aria-current="true"' : ''}${n === 0 ? ' aria-disabled="true" tabindex="-1"' : ''}>${x[1] ? ico(x[1]) : svgI('i-dado')}${esc(x[2])}${n === undefined ? '' : `<span class="n">${n}</span>`}</a>`; }
+function staseraBox(){   // nella home, sotto le ultime visioni
+  return `<section class="h-stas" aria-labelledby="h-stas-t"><div class="h-stas-h"><h3 id="h-stas-t"><a href="#stasera">Stasera voglio…</a></h3><a href="#stasera">Tutte le sensazioni ›</a></div><div class="st-chips">${STASERA.slice(1, 10).map(x => stChip(x, false)).join('')}</div></section>`;
+}
+function stCarta(e, k){
+  const s = schedaDi(e), f = chiFirma(e, s), chi = f.q.slice(0, 2).map(nomeWD).filter(Boolean).join(', '), d = s && s.d ? s.d + ' min' + (e.tipo === 'serie' ? ' a episodio' : '') : '';
+  const r = e.recensioni.find(x => !x.spoiler && String(x.testo || '').trim().length >= 40), n = k ? (e._syms.find(([x]) => x === k) || [0, 0])[1] : 0;
+  const altri = [...e._syms].filter(([x]) => x !== k && SYM[x] && SYM[x].f !== 'difetti').sort((a, b) => b[1] - a[1]).slice(0, 4).map(([x]) => minuscola(SYM[x].n));
+  return `<article class="st-f"><button type="button" class="ptile" data-id="${e.id}" aria-label="Apri la scheda di ${esc(e.titolo)}">${posterHTML(e, 250, 'vp')}</button>
+    <div class="st-tx"><button type="button" class="st-t st-open" data-id="${e.id}">${esc(e.titolo)}</button><span class="st-m">${esc([e.anno || '', chi, d].filter(Boolean).join(' · '))}</span>
+      <span class="st-g">${starsHTML(e)}<span>${esc(SCALA[e._gradino].t)}</span></span>
+      ${n ? `<span class="st-s">${ico(k)}<span>${esc(SYM[k].n)}</span>${n > 1 ? (k === PREMIO ? cansHTML(n, 5) : `<span class="dots f-${SYM[k].f}" role="img" aria-label="intensità ${n}">${'<i></i>'.repeat(Math.min(n, 8))}</span>`) : ''}</span>` : ''}
+      ${r ? `<p class="st-x">«${esc(estrattoT(r.testo, 230))}»</p>` : altri.length ? `<p class="st-x">Anche: ${esc(altri.join(', '))}.</p>` : ''}</div>
+    <div class="st-b"><button type="button" class="btn small st-open" data-id="${e.id}">Apri la scheda</button><a class="btn small" href="https://www.justwatch.com/it/cerca?q=${encodeURIComponent(titoloRicerca(e))}" target="_blank" rel="noopener" title="Dove vederlo in streaming in Italia (JustWatch)">Dove vederlo ${svgI('i-esterno')}</a></div></article>`;
+}
+function staseraHTML(){
+  const x = stVoce(UI.sub), k = x[1], L = stOrdine(UI.sub, UI.tempo), giri = Math.max(1, Math.ceil(L.length / 3)), g = (UI.stg || 0) % giri;
+  let tre = L.slice(g * 3, g * 3 + 3); if (tre.length < 3 && L.length > 3) tre = tre.concat(L.slice(0, 3 - tre.length));
+  const cosa = UI.tempo === 'serie' ? (L.length === 1 ? 'serie' : 'serie') : 'film', t = ST_TEMPI.find(y => y[0] === (UI.tempo || ''));
+  return `<header class="ls-head"><div><p class="ls-kick">Cosa guardare</p><h2>Stasera voglio…</h2>
+      <p class="ls-sub">Si sceglie una sensazione e quanto tempo c’è: escono tre film visti e giudicati da Ethan.</p></div></header>
+  <section class="st-box"><h3 id="st-c">La sensazione</h3><div class="st-chips st-tutte" role="group" aria-labelledby="st-c">${STASERA.map(y => stChip(y, y[0] === x[0], stRosa(y[0], UI.tempo).length)).join('')}</div>
+    <div class="st-tempo"><h3 id="st-q">Il tempo</h3><div class="seg" role="group" aria-labelledby="st-q">${ST_TEMPI.map(([v, l]) => `<button type="button" data-gohash="${stLink(x[0], v).slice(1)}" data-stt="${v}" aria-pressed="${(UI.tempo || '') === v}">${l}</button>`).join('')}</div></div></section>
+  <div class="st-ris" aria-live="polite"><div><h3>${esc(x[2])}</h3><p>${L.length ? `${tre.length} proposte su ${L.length} ${cosa}${UI.tempo && UI.tempo !== 'serie' ? ', ' + minuscola(t[1]) : ''}` : 'Nessuna proposta'}</p></div>${L.length > 3 ? `<button type="button" class="btn primary" data-stgiro>${svgI('i-dado')} ${UI.tempo === 'serie' ? 'Altre tre' : 'Altri tre'}</button>` : ''}</div>
+  ${tre.length ? `<div class="st-3">${tre.map(e => stCarta(e, k)).join('')}</div>` : `<p class="st-vuoto">Con questo limite di tempo non c’è niente nel diario. ${UI.tempo ? `<a href="${stLink(x[0], '')}">Togliere il limite</a>` : ''}</p>`}
+  <p class="st-nota">Le proposte cambiano ogni giorno. ${k === '🔷' ? 'Qui il giudizio non fa da filtro: contano i film che piacciono lo stesso. Chi' : k ? 'Escono solo titoli giudicati almeno «Buon film»; chi' : 'Per la sorpresa escono solo titoli da quattro stelle in su; chi'} ha il giudizio più alto e il simbolo più intenso esce più spesso. Le durate arrivano da Wikidata: un film senza durata compare solo senza limiti.</p>`;
+}
+function renderStasera(main, banner){
+  const a = document.activeElement, at = a && a.dataset ? (a.dataset.st !== undefined ? `[data-st="${a.dataset.st}"]` : a.dataset.stt !== undefined ? `[data-stt="${a.dataset.stt}"]` : a.dataset.stgiro !== undefined ? '[data-stgiro]' : '') : '', v = main.querySelector('.st-tutte'), x = v ? v.scrollLeft : null;
+  main.innerHTML = banner + staseraHTML();
+  const n = main.querySelector('.st-tutte'); if (n && x !== null) n.scrollLeft = x; else if (n) { const c = n.querySelector('[aria-current]'); if (c) n.scrollLeft = Math.max(0, c.offsetLeft - n.offsetLeft - 60); }
+  if (at) { const f = main.querySelector(at); if (f) f.focus({preventScroll:true}); }
+}
+
 /* ---------- Legenda ---------- */
 function legendaHTML(){
   const all = live();
   const use = new Map(); for (const e of all) for (const [k] of e._syms) use.set(k, (use.get(k) || 0) + 1);
   const altri = [...use.entries()].filter(([k]) => !SYM[k]);
   const del = [...S.entries.values()].filter(e => e.eliminato);
-  return `<div class="legend">
+  return `<header class="ls-head"><div><p class="ls-kick">Legenda</p><h2>Come si legge un giudizio</h2><p class="ls-sub">Le stelle dicono quanto, i simboli perché, i colori il decennio e il posto nel cuore.</p></div></header><div class="legend">
     ${FAMORD.map(f => `<section class="card"><h2>${FAM[f]}</h2><p class="cap">${f === 'premio' ? esc(SYM[PREMIO].ds) + '. Più barattoli, più premio.' : f === 'difetti' ? 'Cosa non funziona.' : f === 'mestiere' ? 'Il lavoro tecnico che colpisce.' : f === 'effetto' ? 'L’effetto che il film fa.' : 'Come rapportarsi al film.'} Ripetere un simbolo ne aumenta l’intensità.</p>
       ${SIMBOLI.filter(s => s.f === f).map(s => `<div class="lg-row">${ico(s.k)}<span>${esc(s.n)}</span><span class="n">${use.get(s.k) || 0} film</span></div>`).join('')}</section>`).join('')}
     <section class="card"><h2>La scala</h2><p class="cap">Il giudizio a 12 gradini. + e − valgono mezzo gradino, ogni segno in più un decimo; il quadrato verde (capolavoro) vale un gradino sopra le cinque stelle.</p>
@@ -2835,11 +3267,11 @@ function legendaHTML(){
       ${CATORD.map(c => `<div class="lg-row"><span class="sw" style="width:20px;height:20px;border-radius:5px;background:var(${CAT[c].v})"></span><span>${CAT[c].l}</span><span class="n">${all.filter(e => e.cat === c).length}</span></div>`).join('')}
       ${DECORD.map(d => `<div class="lg-row"><span class="sw" style="width:20px;height:20px;border-radius:5px;background:${DEC[d].c}"></span><span>${DEC[d].l}</span><span class="n">${all.filter(e => e._dec === d).length}</span></div>`).join('')}
       <div class="lg-row"><span style="color:#b38600;display:inline-flex">${svgI('i-pref')}</span><span>Potrebbe rientrare tra i preferiti in assoluto (una o più stelle)</span><span class="n">${all.filter(e => e.pref).length}</span></div></section>
-    ${altri.length ? `<section class="card"><h2>Simboli extra</h2><p class="cap">Segni usati di rado per dire qualcos’altro: compaiono tutti con lo stesso segno ${ico('?')}.</p>${altri.map(([k, n]) => `<div class="lg-row">${ico(k)}<span>Extra</span><span class="n">${n} film</span></div>`).join('')}</section>` : ''}
+    ${altri.length ? `<section class="card"><h2>Simboli extra</h2><p class="cap">Segni usati di rado per dire qualcos’altro: compaiono tutti con lo stesso segno ${ico('?')}.</p><p class="lg-raro">${altri.length} segni diversi, in ${all.filter(e => e._syms.some(([k]) => !SYM[k])).length} film.</p></section>` : ''}
     <section class="card"><h2>Locandine</h2><p class="cap">Ogni locandina è un rimando all’immagine su Wikipedia o Wikimedia Commons, trovata abbinando titolo e anno a Wikidata; quando lì manca, la locandina arriva da TMDB (The Movie Database). Un titolo senza immagine mostra una copertina con titolo e anno.</p>
       <div class="lg-row"><span></span><span>Voci con locandina</span><span class="n">${all.filter(e => e.poster).length} su ${all.length}</span></div>
       <div class="lg-row"><span></span><span>Voci con collegamento a Wikipedia</span><span class="n">${all.filter(e => e.wd).length} su ${all.length}</span></div></section>
-    ${S.lb && (S.lb.non_abbinate || []).length ? `<section class="card" style="grid-column:1/-1"><h2>Film visti ma non recensiti nel diario</h2><p class="cap">Hanno una recensione su Letterboxd ma non ancora una voce nel diario. ${CAN_EDIT ? 'Con “Aggiungi al diario” si crea la voce con la recensione già dentro: restano da mettere solo stelle e simboli.' : ''}</p>
+    ${S.lb && (S.lb.non_abbinate || []).length ? `<section class="card"><h2>Film visti ma non recensiti nel diario</h2><p class="cap">Hanno una recensione su Letterboxd ma non ancora una voce nel diario. ${CAN_EDIT ? 'Con “Aggiungi al diario” si crea la voce con la recensione già dentro: restano da mettere solo stelle e simboli.' : ''}</p>
       ${S.lb.non_abbinate.slice().sort((a, b) => (b.data || '').localeCompare(a.data || '')).map(r => `<details class="lbx"><summary><b>${esc(r.titolo_lb)}</b><span class="muted mono">${r.anno_lb || ''}</span><span class="muted">· ${esc(fmtData(r.data))}</span></summary>${revHTML(r)}${CAN_EDIT ? `<div style="margin-top:8px"><button class="btn small primary" data-lb-add="${esc(r.id)}">Aggiungi al diario</button></div>` : ''}</details>`).join('')}</section>` : ''}
     <section class="card"><h2>Esporta</h2><p class="cap">Una copia completa del diario: CSV per Numbers o Excel, JSON come backup.</p>
       <div class="frow"><button class="btn" data-export="csv">Scarica CSV</button><button class="btn" data-export="json">Scarica JSON</button></div>
@@ -2920,6 +3352,7 @@ document.addEventListener('click', ev => {
     (navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast('Link copiato'), () => toast(vecchio() ? 'Link copiato' : 'Copia il link dalla barra degli indirizzi'));
     return;
   }
+  if (ds.stgiro !== undefined) { UI.stg = (UI.stg || 0) + 1; render(); const b = $('.st-ris'); if (b) { const y = b.getBoundingClientRect().top; if (y < 60 || y > innerHeight * .6) window.scrollTo({top:y + window.scrollY - 86, behavior:'smooth'}); } return; }
   if (ds.lsf) { UI.lsf = ds.lsf; render(); return; }
   if (ds.act) {
     const e = S.entries.get(UI.open); if (!e) return;
@@ -2932,7 +3365,7 @@ document.addEventListener('click', ev => {
   }
   if (ds.gotoDb !== undefined) { const d = document.querySelector('.db'); if (d) window.scrollTo({top: d.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth'}); return; }
   if (ds.car) { const c = $('#car'); if (c) c.scrollBy({left: +ds.car * Math.max(180, c.clientWidth * .8), behavior: 'smooth'}); return; }
-  if (ds.id && (t.classList.contains('row') || t.classList.contains('vcard') || t.classList.contains('h-best') || t.classList.contains('ptile') || t.classList.contains('prc') || t.classList.contains('ccr') || t.classList.contains('ccr-li') || t.classList.contains('sim-c') || t.classList.contains('ac-li') || t.classList.contains('ccr-mini') || t.classList.contains('cal-c') || t.closest('.rk'))) { openDetail(ds.id); return; }
+  if (ds.id && (t.classList.contains('row') || t.classList.contains('vcard') || t.classList.contains('h-best') || t.classList.contains('ptile') || t.classList.contains('prc') || t.classList.contains('ccr') || t.classList.contains('ccr-li') || t.classList.contains('sim-c') || t.classList.contains('ac-li') || t.classList.contains('ccr-mini') || t.classList.contains('st-open') || t.classList.contains('cal-c') || t.closest('.rk'))) { openDetail(ds.id); return; }
   if (ds.prc) { const s = $('#pr-strip'); if (s) s.scrollBy({left:+ds.prc * Math.max(200, s.clientWidth * .8), behavior:'smooth'}); return; }
   if (ds.premioDb !== undefined) { UI.sym = PREMIO; UI.sort = 'sym'; UI.limit = 150; render(); const d = $('.db'); if (d) d.scrollIntoView({behavior:'smooth', block:'start'}); return; }
   if (t.id === 'more') { UI.limit += 150; renderList(); return; }
@@ -3041,11 +3474,11 @@ boot();
     const br = document.querySelector('.brand h1').getBoundingClientRect();
     const nv = document.querySelector('nav.tabs').getBoundingClientRect();
     const mn = document.querySelector('#main'), mr = mn.getBoundingClientRect(), cs = getComputedStyle(mn);
-    const hB = hd.bottom + sy, top = mr.top + sy + (parseFloat(cs.paddingTop) || 0);
+    const hB = hd.bottom + sy, inizio = mr.top + sy + (parseFloat(cs.paddingTop) || 0), top = document.querySelector('.hero') ? inizio : Math.min(inizio, hB + (vw > 760 ? 20 : 12));   // fuori dalla home la colata si ferma sopra il titolo
     const inL = mr.left + (parseFloat(cs.paddingLeft) || 0), inR = mr.right - (parseFloat(cs.paddingRight) || 0);
     const lipY = Math.min(top - 3, hB + (top - hB) * .6), cos = Math.cos(TILT * Math.PI / 180), sin = Math.sin(TILT * Math.PI / 180);
     const gap = nv.left - br.right, stacked = nv.top >= br.bottom - 2;
-    let H = Math.min(106, (gap - 36) / AR), dir = 1, fisso = true;
+    let H = Math.min(106, (gap - 36) / AR, (hB + 6) / .81), dir = 1, fisso = true;
     if (stacked || H < 64) { H = 58; dir = -1; fisso = false; }                 // poco spazio: versa da destra, poi scende nell'angolo del benvenuto
     const W = H * AR, Hb = BH * H, pivotY = lipY + Hb * cos, y = pivotY - BB * H;
     const x = fisso ? br.right + (gap - W) / 2 : vw - W - 10;
@@ -3236,6 +3669,41 @@ boot();
   }).observe(ovEl, {childList:true});
   let srt = 0, sW = document.documentElement.clientWidth;
   window.addEventListener('resize', () => { const w = document.documentElement.clientWidth; if (w === sW) return; sW = w; clearTimeout(srt); srt = setTimeout(() => { if (sId) sFinale(); }, 150); });
+})();
+</script>
+<script>
+/* Menu a tendina della testata: si aprono al passaggio, al clic e da tastiera */
+(function(){
+  const nav = document.querySelector('nav.tabs'); if (!nav) return;
+  const B = [...nav.querySelectorAll('[data-menu]')], P = b => document.getElementById('menu-' + b.dataset.menu);
+  let ap = null, fisso = false, tC = 0, tA = 0;
+  function posa(b){
+    const p = P(b), r = b.getBoundingClientRect(), h = document.querySelector('header.top').getBoundingClientRect(), w = document.documentElement.clientWidth;
+    p.style.top = Math.round(h.bottom - 3) + 'px'; p.style.left = Math.round(Math.max(8, Math.min(r.left - 6, w - 326 - 8))) + 'px';
+  }
+  function chiudi(){ clearTimeout(tC); clearTimeout(tA); if (!ap) return; ap.setAttribute('aria-expanded', 'false'); P(ap).hidden = true; ap = null; fisso = false; }
+  function apri(b, f){ clearTimeout(tC); if (ap && ap !== b) chiudi(); ap = b; fisso = !!f; P(b).hidden = false; b.setAttribute('aria-expanded', 'true'); posa(b); }
+  const topo = e => e.pointerType === 'mouse', dopo = () => { clearTimeout(tC); tC = setTimeout(() => { if (!fisso) chiudi(); }, 220); };
+  for (const b of B) {
+    b.addEventListener('pointerenter', e => { if (!topo(e)) return; clearTimeout(tC); clearTimeout(tA); if (ap && ap !== b) apri(b, false); else if (!ap) tA = setTimeout(() => apri(b, false), 90); });
+    b.addEventListener('pointerleave', e => { if (topo(e)) { clearTimeout(tA); dopo(); } });
+    b.addEventListener('click', () => { if (ap === b && fisso) chiudi(); else apri(b, true); });
+    b.addEventListener('keydown', e => { if (e.key === 'ArrowDown') { e.preventDefault(); apri(b, true); voci(b)[0].focus(); } else if (e.key === 'Tab' && !e.shiftKey && ap === b) { e.preventDefault(); voci(b)[0].focus(); } });
+    const p = P(b);
+    p.addEventListener('pointerenter', () => clearTimeout(tC)); p.addEventListener('pointerleave', e => { if (topo(e)) dopo(); });
+    p.addEventListener('click', e => { if (e.target.closest('a')) chiudi(); });
+    p.addEventListener('keydown', e => {
+      const V = voci(b), i = V.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); V[(i + 1) % V.length].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); if (i <= 0) b.focus(); else V[i - 1].focus(); }
+      else if (e.key === 'Tab') { if (e.shiftKey && i === 0) { e.preventDefault(); b.focus(); } else if (!e.shiftKey && i === V.length - 1) { e.preventDefault(); chiudi(); (b.nextElementSibling || document.querySelector('.hcerca')).focus(); } }
+    });
+  }
+  function voci(b){ return [...P(b).querySelectorAll('a:not([hidden])')]; }
+  document.addEventListener('pointerdown', e => { if (ap && !e.target.closest('.menu-p, nav.tabs [data-menu]')) chiudi(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && ap) { const b = ap; chiudi(); b.focus(); } });
+  window.addEventListener('resize', chiudi); window.addEventListener('hashchange', chiudi);
+  window.addEventListener('scroll', () => { if (ap && !fisso) chiudi(); }, {passive:true});
 })();
 </script>
 <script>

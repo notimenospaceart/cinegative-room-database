@@ -3094,7 +3094,7 @@ window.__sezioni = function(){
   out.push({k:'legenda', kick:'Legenda', t:'Stelle, colori e simboli', s:'Come si legge un giudizio di CiNegative: la scala delle stelle, i colori e i simboli.', v:sparsi(per(all))});
   out.push({k:'opinioni', kick:'Opinioni settimanali', t:'Le opinioni passate', s:corto(S.opinione && S.opinione.testo), v:top([...all].filter(e => e.recensioni.length).sort((a, b) => b.seq - a.seq).slice(8))});
   out.push({k:'progetto', kick:'Il progetto', t:'CiNegative Film Room Database', s:'Il diario dei film visti, con giudizi e recensioni. Creato da Ethan.', v:top([...all].sort((a, b) => b.seq - a.seq))});
-  out.push({k:'stasera', kick:'Stasera voglio…', t:'Stasera voglio…', s:'Una sensazione, il tempo a disposizione e tre film dal diario di Ethan.', v:top(stOrdine('', null))});
+  out.push({k:'stasera', kick:'Stasera voglio…', t:'Stasera voglio…', s:'Una sensazione, il tempo a disposizione e tre film dal diario di Ethan.', v:top(per(stRosa('', null)))});
   for (const x of STASERA) if (x[1]) { const L = stRosa(x[0], null); if (L.length >= 3) out.push({k:'stasera/' + x[0], kick:'Stasera voglio…', t:x[2], s:L.length + ' film nel diario · tre proposte per la serata', v:top(per(L))}); }
   if (S.schede) {
     const R = registiIdx();

@@ -1905,7 +1905,8 @@ function routeFromHash(){ const h = location.hash.replace('#', ''); const [v, ..
 window.addEventListener('hashchange', () => { if (UI.skipHashUntil && Date.now() < UI.skipHashUntil && location.hash === (UI.hashAtOpen || '')) { UI.skipHashUntil = 0; return; } if (location.pathname !== APP && location.pathname !== APP + 'index.html') setURL(APP + location.hash); const pv = UI.view; routeFromHash(); render(); if (!UI.open && !(pv === 'stasera' && UI.view === 'stasera')) window.scrollTo(0, 0); });
 const TITOLO0 = document.title;
 const APP = location.pathname.replace(/[^/]*$/, '');                     // cartella del sito
-const filmPath = id => APP + 'film/' + encodeURIComponent(id) + '.html';  // pagina di anteprima del film
+const filmPath = id => APP + (id === idDelGiorno() ? 'giorno/' : 'film/') + encodeURIComponent(id) + '.html';   // oggi il film del giorno ha la sua anteprima, con la scritta grande
+function idDelGiorno(){ const e = filmDelGiorno(); return e ? e.id : ''; }  // pagina di anteprima del film
 const filmURL = id => new URL(filmPath(id), location.href).href;
 const pzPath = () => { const ap = anniPremi(), y = UI.sub || ap[ap.length - 1]; return y && ap.includes(String(y)) ? APP + 'premi/' + encodeURIComponent(y) + '.html#premi/' + encodeURIComponent(y) : null; };   // i premi hanno la loro pagina di anteprima: la barra mostra quella, così il link copiato da lì ha l'anteprima giusta
 const baseURL = () => sezPath() || APP + (UI.view === 'diario' ? '' : UI.view === 'stasera' ? '#' + stHash() : '#' + UI.view + (UI.view === 'liste' && UI.lista ? '/' + encodeURIComponent(UI.lista) : '') + (UI.view === 'classifiche' && UI.cls ? '/' + encodeURIComponent(UI.cls) : '') + (['registi','anno','rassegne','premi'].includes(UI.view) && UI.sub ? '/' + encodeURIComponent(UI.sub) : ''));
@@ -2142,7 +2143,7 @@ function chiudiScheda(){ if (UI.open && history.state && history.state.cnrSheet)
 window.addEventListener('popstate', ev => {
   const st = ev.state || {};
   if (UI.open && !st.cnrSheet) { UI.skipHashUntil = Date.now() + 1200; closeOverlay(); return; }
-  if (!UI.open && st.cnrSheet) { const m = /film\/(f\d{4})\.html$/.exec(location.pathname); if (m && S.entries.get(m[1])) { UI.open = m[1]; refreshDetail(true); } }
+  if (!UI.open && st.cnrSheet) { const m = /(?:film|giorno)\/(f\d{4})\.html$/.exec(location.pathname); if (m && S.entries.get(m[1])) { UI.open = m[1]; refreshDetail(true); } }
 });
 function closeOverlay(){ UI.open = null; $('#overlay').innerHTML = ''; document.body.style.overflow = ''; if (location.pathname !== APP || location.hash.indexOf('#film/') === 0) setURL(baseURL()); document.title = titoloVista(); }
 function refreshDetail(first){
@@ -3586,7 +3587,7 @@ boot();
   function parti(){
     // pagina aperta (o ricaricata) direttamente sulla scheda di un film: il barattolo grande aspetta che la scheda
     // si chiuda, altrimenti verserebbe dietro la scheda senza che nessuno lo veda
-    const ov = document.getElementById('overlay'), aFilm = location.hash.indexOf('#film/') === 0 || /\/film\/f\d+\.html$/.test(location.pathname);
+    const ov = document.getElementById('overlay'), aFilm = location.hash.indexOf('#film/') === 0 || /\/(?:film|giorno)\/f\d+\.html$/.test(location.pathname);
     if (ov && ov.querySelector('.sheet')) {
       const mo = new MutationObserver(() => { if (!ov.querySelector('.sheet')) { mo.disconnect(); setTimeout(parti, 120); } });
       mo.observe(ov, {childList: true}); return;

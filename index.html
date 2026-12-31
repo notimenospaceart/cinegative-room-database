@@ -1907,7 +1907,8 @@ const TITOLO0 = document.title;
 const APP = location.pathname.replace(/[^/]*$/, '');                     // cartella del sito
 const filmPath = id => APP + (id === idDelGiorno() ? 'giorno/' : 'film/') + encodeURIComponent(id) + '.html';   // oggi il film del giorno ha la sua anteprima, con la scritta grande
 function idDelGiorno(){ const e = filmDelGiorno(); return e ? e.id : ''; }  // pagina di anteprima del film
-const filmURL = id => new URL(filmPath(id), location.href).href;
+const filmBarra = id => filmPath(id) + (id === idDelGiorno() ? '?g=' + dayISO(new Date()).replace(/-/g, '') : '');   // la data rende il link nuovo ogni giorno: Telegram rilegge l'anteprima
+const filmURL = id => new URL(filmBarra(id), location.href).href;
 const pzPath = () => { const ap = anniPremi(), y = UI.sub || ap[ap.length - 1]; return y && ap.includes(String(y)) ? APP + 'premi/' + encodeURIComponent(y) + '.html#premi/' + encodeURIComponent(y) : null; };   // i premi hanno la loro pagina di anteprima: la barra mostra quella, così il link copiato da lì ha l'anteprima giusta
 const baseURL = () => sezPath() || APP + (UI.view === 'diario' ? '' : UI.view === 'stasera' ? '#' + stHash() : '#' + UI.view + (UI.view === 'liste' && UI.lista ? '/' + encodeURIComponent(UI.lista) : '') + (UI.view === 'classifiche' && UI.cls ? '/' + encodeURIComponent(UI.cls) : '') + (['registi','anno','rassegne','premi'].includes(UI.view) && UI.sub ? '/' + encodeURIComponent(UI.sub) : ''));
 const clsSlug = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');   // nome della classifica → indirizzo
@@ -2137,8 +2138,8 @@ function rowHTML(e){
 
 /* ---------- Scheda film ---------- */
 function openDetail(id){ const era = UI.open; UI.open = id; refreshDetail(true);
-  if (!era && location.hash.indexOf('#film/') !== 0 && location.pathname !== filmPath(id)) { try { UI.hashAtOpen = location.hash; history.pushState({cnrSheet:1}, '', filmPath(id)); } catch (e) { setURL('#film/' + encodeURIComponent(id)); } }
-  else if (location.pathname !== filmPath(id) && !setURL(filmPath(id))) setURL('#film/' + encodeURIComponent(id)); const e = S.entries.get(id); if (e) document.title = e.titolo + ' · ' + TITOLO0; }
+  if (!era && location.hash.indexOf('#film/') !== 0 && location.pathname !== filmPath(id)) { try { UI.hashAtOpen = location.hash; history.pushState({cnrSheet:1}, '', filmBarra(id)); } catch (e) { setURL('#film/' + encodeURIComponent(id)); } }
+  else if (location.pathname !== filmPath(id) && !setURL(filmBarra(id))) setURL('#film/' + encodeURIComponent(id)); const e = S.entries.get(id); if (e) document.title = e.titolo + ' · ' + TITOLO0; }
 function chiudiScheda(){ if (UI.open && history.state && history.state.cnrSheet) { UI.skipHashUntil = Date.now() + 1200; history.back(); return; } closeOverlay(); }
 window.addEventListener('popstate', ev => {
   const st = ev.state || {};
@@ -3361,7 +3362,7 @@ document.addEventListener('click', ev => {
   if (ds.copia || ds.copiaCls || ds.copiaPz) {
     const u = ds.copia ? filmURL(ds.copia) : ds.copiaCls ? clsURL(ds.copiaCls) : pzURL(ds.copiaPz);
     const vecchio = () => { const ta = document.createElement('textarea'); ta.value = u; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0'; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} ta.remove(); return ok; };
-    (navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast('Link copiato'), () => toast(vecchio() ? 'Link copiato' : 'Copia il link dalla barra degli indirizzi'));
+    (navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast(ds.copia && ds.copia === idDelGiorno() ? 'Link del film del giorno copiato' : 'Link copiato'), () => toast(vecchio() ? 'Link copiato' : 'Copia il link dalla barra degli indirizzi'));
     return;
   }
   if (ds.stgiro !== undefined) { UI.stg = (UI.stg || 0) + 1; render(); const b = $('.st-ris'); if (b) { const y = b.getBoundingClientRect().top; if (y < 60 || y > innerHeight * .6) window.scrollTo({top:y + window.scrollY - 86, behavior:'smooth'}); } return; }
@@ -3901,7 +3902,7 @@ boot();
     if (ora - (+(sessionStorage.getItem(K) || 0)) < 120000) return;
     var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {}, dim = nav.decodedBodySize || 0;
     var mia = Date.parse(document.lastModified) || 0;
-    var dirSito = location.pathname.replace(/(premi|film|classifica|pagina)\/[^/]*$/, '').replace(/[^/]*$/, '');
+    var dirSito = location.pathname.replace(/(premi|film|giorno|classifica|pagina)\/[^/]*$/, '').replace(/[^/]*$/, '');
     setTimeout(function(){
       fetch(dirSito + 'index.html?v=' + Date.now(), { method: 'HEAD', cache: 'no-store' }).then(function(r){
         if (!r.ok) return;
